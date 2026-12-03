@@ -22,3 +22,4 @@
 - Restaurado o fundo branco da logomarca no cabeçalho da capa.
 - Documentado o fluxo de testes, commit e push para a branch `main` no GitHub. O acervo bruto e as versões de imagem fora de uso permanecem na cópia de trabalho local.
 - Renomeado o modelo Pérola para Micro Pérola no catálogo, orçamento e texto do WhatsApp. Os nomes das cores e os identificadores dos rascunhos foram preservados.
+- Aplicada a numeração oficial às nove fotos da Micro Pérola, com ordem numérica e os mesmos identificadores internos. As cores 16, 19 e 45 foram cadastradas como pendentes de foto e ficam fora da grade e do contador até receberem seus arquivos originais.

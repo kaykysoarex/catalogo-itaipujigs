@@ -35,7 +35,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 1. Salve os arquivos fornecidos em `assets/originals/`. Coloque os arquivos web nas pastas de logotipos, banners e produtos que correspondem à linha. Cada objeto de imagem tem `src` com caminho relativo à raiz do site, `width` e `height` com dimensões reais em pixels e `alt` com texto alternativo descritivo.
 2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo para a linha, preencha `name`, `logo`, `showcase`, `specs.weights`, `specs.hooks` e `colors`. Use letras minúsculas sem acento, números e hífens nos identificadores. Mantenha `status` como `pending` até que a linha possa ser exibida. Use `available` para ativá-la.
-3. Em `colors`, cadastre um `id` exclusivo na linha, o `label` descritivo, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Use `officialNumber: null` enquanto faltar a identificação oficial. Grave a numeração confirmada como texto, mantendo eventuais zeros à esquerda. A ordem do JSON controla a apresentação e é independente da numeração comercial.
+3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Para reservar uma cor enquanto falta a foto original, use `image: null`, `available: false`, `variants: []` e omita `thumbnail`. A cor só entra na grade e no contador quando houver uma foto cadastrada.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
 Micro Pérola usa 6, 8, 10 e 12 g e anzóis N2, N4, 1/0 e 2/0 na apresentação da linha. Peninha e Vyper estão cadastradas como linhas pendentes. As listas gerais em `specs` servem à apresentação e cada combinação selecionável precisa de seu próprio registro em `variants`.
@@ -50,7 +50,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
 - A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
-- Confirme a numeração das nove cores, a matriz de combinações e se o tamanho do anzol altera o código. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
+- Confirme a matriz de combinações e se o tamanho do anzol altera o código. As cores 16, 19 e 45 da Micro Pérola aguardam fotos individuais originais. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
 
 ## Preparar publicação na Vercel
 

@@ -33,47 +33,9 @@
       },
       "colors": [
         {
-          "id": "foto-01",
-          "label": "Cromada / Pérola",
-          "officialNumber": null,
-          "image": {
-            "src": "assets/produtos/perola/cor-local-01.webp",
-            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
-            "width": 1280,
-            "height": 963
-          },
-          "thumbnail": {
-            "src": "assets/produtos/perola/cor-local-01-thumb.webp",
-            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
-            "width": 560,
-            "height": 421
-          },
-          "available": true,
-          "variants": []
-        },
-        {
-          "id": "foto-02",
-          "label": "Branca / Pérola",
-          "officialNumber": null,
-          "image": {
-            "src": "assets/produtos/perola/cor-local-02.webp",
-            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
-            "width": 1280,
-            "height": 963
-          },
-          "thumbnail": {
-            "src": "assets/produtos/perola/cor-local-02-thumb.webp",
-            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
-            "width": 560,
-            "height": 421
-          },
-          "available": true,
-          "variants": []
-        },
-        {
           "id": "foto-03",
-          "label": "Verde / Limão",
-          "officialNumber": null,
+          "label": "Cor 01",
+          "officialNumber": "01",
           "image": {
             "src": "assets/produtos/perola/cor-local-03.webp",
             "alt": "Isca Micro Pérola com cabeça verde e fibras verde-limão iridescentes",
@@ -90,56 +52,18 @@
           "variants": []
         },
         {
-          "id": "foto-04",
-          "label": "Laranja / Pérola",
-          "officialNumber": null,
+          "id": "foto-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
           "image": {
-            "src": "assets/produtos/perola/cor-local-04.webp",
-            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
+            "src": "assets/produtos/perola/cor-local-02.webp",
+            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
-            "src": "assets/produtos/perola/cor-local-04-thumb.webp",
-            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
-            "width": 560,
-            "height": 421
-          },
-          "available": true,
-          "variants": []
-        },
-        {
-          "id": "foto-05",
-          "label": "Rosa / Pérola",
-          "officialNumber": null,
-          "image": {
-            "src": "assets/produtos/perola/cor-local-05.webp",
-            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
-            "width": 1280,
-            "height": 963
-          },
-          "thumbnail": {
-            "src": "assets/produtos/perola/cor-local-05-thumb.webp",
-            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
-            "width": 560,
-            "height": 421
-          },
-          "available": true,
-          "variants": []
-        },
-        {
-          "id": "foto-06",
-          "label": "Cromada / Limão",
-          "officialNumber": null,
-          "image": {
-            "src": "assets/produtos/perola/cor-local-06.webp",
-            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
-            "width": 1280,
-            "height": 963
-          },
-          "thumbnail": {
-            "src": "assets/produtos/perola/cor-local-06-thumb.webp",
-            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "src": "assets/produtos/perola/cor-local-02-thumb.webp",
+            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
             "width": 560,
             "height": 421
           },
@@ -148,8 +72,8 @@
         },
         {
           "id": "foto-07",
-          "label": "Limão",
-          "officialNumber": null,
+          "label": "Cor 04",
+          "officialNumber": "04",
           "image": {
             "src": "assets/produtos/perola/cor-local-07.webp",
             "alt": "Isca Micro Pérola com cabeça e fibras em tom verde-limão iridescente",
@@ -166,9 +90,85 @@
           "variants": []
         },
         {
+          "id": "foto-05",
+          "label": "Cor 05",
+          "officialNumber": "05",
+          "image": {
+            "src": "assets/produtos/perola/cor-local-05.webp",
+            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-05-thumb.webp",
+            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-04",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": {
+            "src": "assets/produtos/perola/cor-local-04.webp",
+            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-04-thumb.webp",
+            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-01",
+          "label": "Cor 11",
+          "officialNumber": "11",
+          "image": {
+            "src": "assets/produtos/perola/cor-local-01.webp",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-01-thumb.webp",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-06",
+          "label": "Cor 12",
+          "officialNumber": "12",
+          "image": {
+            "src": "assets/produtos/perola/cor-local-06.webp",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-06-thumb.webp",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
           "id": "foto-08",
-          "label": "Rosa",
-          "officialNumber": null,
+          "label": "Cor 15",
+          "officialNumber": "15",
           "image": {
             "src": "assets/produtos/perola/cor-local-08.webp",
             "alt": "Isca Micro Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
@@ -185,9 +185,36 @@
           "variants": []
         },
         {
+          "id": "cor-16",
+          "label": "Cor 16",
+          "officialNumber": "16",
+          "description": "Laranja",
+          "image": null,
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-19",
+          "label": "Cor 19",
+          "officialNumber": "19",
+          "description": "Azul",
+          "image": null,
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-45",
+          "label": "Cor 45",
+          "officialNumber": "45",
+          "description": "Rosa e verde-limão",
+          "image": null,
+          "available": false,
+          "variants": []
+        },
+        {
           "id": "foto-09",
-          "label": "Vermelha / Limão",
-          "officialNumber": null,
+          "label": "Cor 56",
+          "officialNumber": "56",
           "image": {
             "src": "assets/produtos/perola/cor-local-09.webp",
             "alt": "Isca Micro Pérola com cabeça vermelha e fibras verde-limão iridescentes",
