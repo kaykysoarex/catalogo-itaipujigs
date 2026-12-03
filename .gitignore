@@ -1,0 +1,30 @@
+# Configuração local de hospedagem e editor
+.vercel/
+.idea/
+.vscode/
+
+# Arquivos do sistema e temporários
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+__pycache__/
+
+# Dependências e saídas locais de verificação
+node_modules/
+playwright-report/
+test-results/
+
+# Acervo local e versões de imagem que a página não utiliza
+/assets/originals/
+/assets/hero/capa-pescador.webp
+/assets/hero/capa-pescador-mobile.webp
+/assets/banners/perola-em-acao.webp
+
+# Credenciais e configuração pessoal
+.env
+.env.*
+*.key
+*.pem
+*.pfx

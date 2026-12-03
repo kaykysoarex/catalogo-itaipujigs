@@ -1,0 +1,183 @@
+.hero,
+.brand-values {
+  color: var(--white);
+}
+
+.hero {
+  background: var(--ink);
+}
+
+.brand-values {
+  background: var(--graphite);
+}
+
+.hero-frame {
+  margin-inline: auto;
+}
+
+.hero-media img {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.hero-actions {
+  display: flex;
+  justify-content: center;
+  padding: 0.4rem max(env(safe-area-inset-left), env(safe-area-inset-right)) 0.6rem;
+  background-color: var(--ink);
+}
+
+.hero-cta {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  inline-size: min(74%, 20rem);
+  min-block-size: clamp(2.9rem, 12.6vw, 3.25rem);
+  gap: clamp(0.4rem, 2.1vw, 0.75rem);
+  padding-inline: clamp(0.6rem, 3.3vw, 1.1rem);
+  border-color: var(--olive);
+  border-radius: 1.15rem;
+  background: linear-gradient(var(--olive-dark), var(--olive-ink));
+  color: var(--white);
+  font-size: clamp(0.9375rem, 4.2vw, 1.05rem);
+  box-shadow: 0 3px 9px rgb(21 21 21 / 27%);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.hero-cta .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.hero-cta .hero-cta-catalog {
+  inline-size: 1.2rem;
+  block-size: 1.2rem;
+}
+
+.hero-cta:focus-visible {
+  outline-color: var(--olive-light);
+}
+
+.hero-cta:active {
+  box-shadow: 0 1px 3px rgb(21 21 21 / 30%);
+  transform: translateY(1px);
+}
+
+@media (hover: hover) {
+  .hero-cta:hover {
+    border-color: var(--olive-light);
+  }
+}
+
+.hero-divider {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(0.7rem, 4vw, 1.1rem);
+  background-color: var(--ink);
+  fill: none;
+  stroke: var(--olive);
+  stroke-width: 1.4;
+}
+
+.hero-divider-fill {
+  fill: var(--graphite);
+  stroke: none;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.15rem, calc(7svh - 1.65rem), 2.1rem) 1rem;
+  padding-inline: 0;
+  padding-block-start: clamp(0.9rem, 2svh, 1.125rem);
+  padding-block-end: max(clamp(1.5rem, calc(12svh - 3.4rem), 3.6rem), env(safe-area-inset-bottom));
+  list-style: none;
+}
+
+.values-grid li {
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+}
+
+.value-icon {
+  inline-size: clamp(2.55rem, 11.8vw, 3rem);
+  block-size: clamp(2.55rem, 11.8vw, 3rem);
+  padding: 0.6rem;
+  border-radius: 50%;
+  background: var(--olive);
+  color: var(--white);
+}
+
+.values-grid h2 {
+  font-size: clamp(0.94rem, 4vw, 1.0625rem);
+  line-height: 1.25;
+}
+
+.values-grid p {
+  margin-block-start: 0.25rem;
+  color: var(--on-dark-muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+@media (width < 48rem) {
+  .catalog-opening {
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100vh;
+    min-block-size: 100svh;
+  }
+
+  .brand-values {
+    display: grid;
+    flex-grow: 1;
+  }
+
+  .values-grid {
+    align-content: space-evenly;
+  }
+}
+
+@media (width < 48rem) and (max-height: 46rem) {
+  .values-grid {
+    gap: 0.95rem 0.75rem;
+    padding-block: 0.75rem max(1.125rem, env(safe-area-inset-bottom));
+  }
+
+  .values-grid li {
+    gap: 0.4rem;
+  }
+
+  .value-icon {
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero-frame {
+    inline-size: min(100%, clamp(35rem, 78svh, 57rem));
+  }
+
+  .hero-actions {
+    padding-block: 0.35rem 0.55rem;
+  }
+
+  .values-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    padding-block: 1rem 1.2rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .values-grid li {
+    display: flex;
+    align-items: start;
+    gap: 0.75rem;
+    text-align: start;
+  }
+}

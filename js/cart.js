@@ -1,0 +1,192 @@
+import { colorLabel, resolveSelection } from './catalog.js';
+import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js';
+import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js';
+import { prepareWhatsApp } from './whatsapp.js';
+
+function totalUnits(items) {
+  return items.reduce((total, item) => total + item.quantity, 0);
+}
+
+function entryDetails({ item, color, variant }) {
+  if (item.weight === null) {
+    if (color?.available && color.variants.some(option => option.available)) return 'Escolha uma configuração no catálogo';
+    return 'Configuração a confirmar';
+  }
+  const specs = [`${item.weight} g`, item.hook].filter(Boolean);
+  if (!variant) specs.push('Disponibilidade a confirmar');
+  else if (!color?.officialNumber || !variant.commercialCode) specs.push('Referência a confirmar');
+  else specs.push(`Código ${variant.commercialCode}`);
+  return specs.join(' · ');
+}
+
+function renderCartItem(entry, index) {
+  const { item, line, color } = entry;
+  const title = color ? colorLabel(color) : 'Variação indisponível';
+  const accessibleTitle = escapeHtml(title);
+
+  return `<li class="cart-item" data-cart-row="${index}">
+    ${color ? imageMarkup(color.thumbnail ?? color.image, { className: 'cart-item__image' }) : ''}
+    <div class="cart-item__info">
+      <p class="cart-item__line">${line ? `Linha ${escapeHtml(line.name)}` : 'Item salvo'}</p>
+      <h3>${accessibleTitle}</h3>
+      <p class="cart-item__spec">${escapeHtml(entryDetails(entry))}</p>
+    </div>
+    <div class="cart-item__actions">
+      <div class="quantity-control">
+        <button type="button" data-cart-action="decrease" aria-label="Diminuir quantidade de ${accessibleTitle}" ${item.quantity === 1 ? 'disabled' : ''}>${icon('minus')}</button>
+        <input type="number" data-cart-action="quantity" aria-label="Quantidade de ${accessibleTitle}" min="1" step="1" inputmode="numeric" value="${item.quantity}">
+        <button type="button" data-cart-action="increase" aria-label="Aumentar quantidade de ${accessibleTitle}" ${item.quantity === Number.MAX_SAFE_INTEGER ? 'disabled' : ''}>${icon('plus')}</button>
+      </div>
+      <button type="button" class="cart-item__remove" data-cart-action="remove" aria-label="Remover ${accessibleTitle}">Remover</button>
+    </div>
+  </li>`;
+}
+
+function renderCart(entries, itemTotal, delivery, persistent) {
+  const deliveryNote = delivery.reason ? `<p class="dialog-note" id="whatsapp-status">${escapeHtml(delivery.reason)}</p>` : '';
+  const sendControl = delivery.url
+    ? `<a class="button button--primary" href="${escapeHtml(delivery.url)}" target="_blank" rel="noopener noreferrer">${icon('whatsapp')} Enviar pelo WhatsApp</a>`
+    : `<button class="button button--primary" type="button" ${delivery.reason ? 'aria-describedby="whatsapp-status"' : ''} disabled>${icon('whatsapp')} Enviar pelo WhatsApp</button>`;
+
+  return `${dialogHeader({ id: 'cart-title', title: 'Solicitação de orçamento', kicker: 'Itaipu Jigs', closeLabel: 'Fechar solicitação' })}
+    <div class="dialog-body cart-body">
+      <p class="dialog-note" data-storage-note ${persistent ? 'hidden' : ''}>O navegador bloqueou o armazenamento. A lista ficará disponível enquanto esta página estiver aberta.</p>
+      ${entries.length
+        ? `<ul class="cart-items">${entries.map(renderCartItem).join('')}</ul>`
+        : `<div class="cart-empty">${icon('bag')}<h3>Sua lista está vazia</h3><p>Selecione uma cor no catálogo para montar sua solicitação.</p><button class="button button--secondary" type="button" data-close-dialog>Continuar explorando</button></div>`}
+      <p class="dialog-note" data-cart-error role="alert" hidden></p>
+    </div>
+    <footer class="dialog-footer cart-footer">
+      <div class="cart-summary"><span>Total de iscas</span><strong data-cart-total>${new Intl.NumberFormat('pt-BR').format(itemTotal)}</strong></div>
+      ${deliveryNote}
+      ${sendControl}
+      ${entries.length ? '<button class="cart-clear" type="button" data-cart-action="clear">Limpar solicitação</button>' : ''}
+    </footer>`;
+}
+
+export function initCart({ dialog, content, config, announce, counters, cartButtons }) {
+  let { items, persistent } = loadDraft(config.storageKey);
+  let lines = new Map();
+  const open = mountDialog(dialog);
+
+  function updateCounters() {
+    const count = totalUnits(items);
+    counters.forEach(counter => { counter.textContent = count; });
+    cartButtons.forEach(button => button.setAttribute('aria-label', `Solicitação de orçamento, ${unitsLabel(count)}`));
+  }
+
+  function entriesForQuote() {
+    return items.map(item => ({ item, ...resolveSelection(lines, item) }));
+  }
+
+  function render() {
+    const entries = entriesForQuote();
+    const delivery = prepareWhatsApp(entries, config.whatsappNumber);
+    content.innerHTML = renderCart(entries, totalUnits(items), delivery, persistent);
+  }
+
+  function persist(refreshDialog = true) {
+    persistent = saveDraft(config.storageKey, items);
+    updateCounters();
+    if (refreshDialog && dialog.open) render();
+  }
+
+  function setLines(catalog) {
+    lines = catalog;
+    if (dialog.open) render();
+  }
+
+  function add(item) {
+    if (!isQuantity(totalUnits(items) + item.quantity)) return false;
+    const identifier = selectionKey(item);
+    const existing = items.find(entry => selectionKey(entry) === identifier);
+    if (existing) existing.quantity += item.quantity;
+    else items.push(item);
+    persist();
+    announce(`${unitsLabel(item.quantity)} ${item.quantity === 1 ? 'adicionada' : 'adicionadas'} à solicitação. Total de ${unitsLabel(totalUnits(items))}.`);
+    return true;
+  }
+
+  function show(trigger) {
+    render();
+    open(trigger);
+  }
+
+  function reportQuantityError() {
+    const error = content.querySelector('[data-cart-error]');
+    error.textContent = 'Informe uma quantidade inteira maior que zero dentro do limite da lista.';
+    error.hidden = false;
+  }
+
+  function changeQuantity(index, quantity, action) {
+    const item = items[index];
+    const row = content.querySelector(`[data-cart-row="${index}"]`);
+    const input = row.querySelector('input');
+    if (!isQuantity(quantity) || !isQuantity(totalUnits(items) - item.quantity + quantity)) {
+      input.value = item.quantity;
+      reportQuantityError();
+      return;
+    }
+    item.quantity = quantity;
+    persist(false);
+
+    input.value = quantity;
+    const decrease = row.querySelector('[data-cart-action="decrease"]');
+    const increase = row.querySelector('[data-cart-action="increase"]');
+    decrease.disabled = quantity === 1;
+    increase.disabled = quantity === Number.MAX_SAFE_INTEGER;
+    if ((action === 'decrease' && decrease.disabled) || (action === 'increase' && increase.disabled)) {
+      input.focus({ preventScroll: true });
+    }
+
+    content.querySelector('[data-cart-total]').textContent = new Intl.NumberFormat('pt-BR').format(totalUnits(items));
+    content.querySelector('[data-storage-note]').hidden = persistent;
+    content.querySelector('[data-cart-error]').hidden = true;
+    const sendLink = content.querySelector('.cart-footer a');
+    if (sendLink) sendLink.href = prepareWhatsApp(entriesForQuote(), config.whatsappNumber).url;
+  }
+
+  content.addEventListener('click', event => {
+    const control = event.target.closest('button[data-cart-action]');
+    if (!control) return;
+
+    const action = control.dataset.cartAction;
+    if (action === 'clear') {
+      items = [];
+      persist();
+      content.querySelector('.dialog-close').focus();
+      announce('Solicitação limpa.');
+      return;
+    }
+
+    const index = Number(control.closest('[data-cart-row]').dataset.cartRow);
+    if (action === 'remove') {
+      items.splice(index, 1);
+      persist();
+      const nextIndex = Math.min(index, items.length - 1);
+      const next = content.querySelector(`[data-cart-row="${nextIndex}"] [data-cart-action="remove"]`);
+      (next ?? content.querySelector('.dialog-close')).focus({ preventScroll: true });
+      announce(`Item removido. Total de ${unitsLabel(totalUnits(items))}.`);
+    } else {
+      const step = action === 'increase' ? 1 : -1;
+      changeQuantity(index, items[index].quantity + step, action);
+    }
+  });
+
+  content.addEventListener('change', event => {
+    const input = event.target.closest('[data-cart-action="quantity"]');
+    if (!input) return;
+    const index = Number(input.closest('[data-cart-row]').dataset.cartRow);
+    changeQuantity(index, input.valueAsNumber, 'quantity');
+  });
+
+  window.addEventListener('storage', event => {
+    if (event.key !== config.storageKey && event.key !== null) return;
+    ({ items, persistent } = loadDraft(config.storageKey));
+    updateCounters();
+    if (dialog.open) render();
+  });
+
+  updateCounters();
+  return { add, setLines, show };
+}

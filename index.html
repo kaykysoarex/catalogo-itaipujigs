@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#151515">
+  <title>Itaipu Jigs | Catálogo de produtos para lojistas</title>
+  <meta name="description" content="Conheça as iscas artesanais da Itaipu Jigs. Explore as cores da linha Pérola, consulte as especificações e monte sua solicitação de orçamento.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Itaipu Jigs">
+  <meta property="og:title" content="Itaipu Jigs | Catálogo de produtos">
+  <meta property="og:description" content="Iscas artesanais para pesca esportiva. Catálogo com venda exclusiva para lojistas.">
+  <meta property="og:image" content="./assets/hero/capa-painel.webp">
+  <meta property="og:image:width" content="1034">
+  <meta property="og:image:height" content="1008">
+  <meta property="og:image:alt" content="Pescador com camisa da Itaipu Jigs, segurando um tucunaré com uma isca artesanal.">
+  <link rel="icon" href="./assets/logos/itaipu-jigs.webp" type="image/webp">
+  <link rel="stylesheet" href="./css/variables.css?v=0.0.1-capa">
+  <link rel="stylesheet" href="./css/base.css?v=0.0.1-editorial">
+  <link rel="stylesheet" href="./css/layout.css?v=0.0.1-capa2">
+  <link rel="stylesheet" href="./css/components.css?v=0.0.1-logo-branca">
+  <link rel="stylesheet" href="./css/responsive.css?v=0.0.1-capa2">
+  <link rel="stylesheet" href="./css/hero.css?v=0.0.1-primeira-dobra">
+  <script type="module" src="./js/app.js?v=0.0.1-capa"></script>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </symbol>
+    <symbol id="icon-clipboard" viewBox="0 0 24 24">
+      <path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 12h6m-6 4h6"/>
+      <rect x="9" y="2" width="6" height="6" rx="1.4"/>
+    </symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14m-5-5 5 5 5-5"/>
+    </symbol>
+    <symbol id="icon-catalog" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.4"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.4"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.4"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.4"/>
+    </symbol>
+    <symbol id="icon-hand" viewBox="0 0 24 24">
+      <path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-4.5v-3a1.5 1.5 0 0 1 3 0v7m0-5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-8 8h-1c-2.2 0-4-1.2-5-3l-2.6-4.6a1.7 1.7 0 0 1 2.8-1.9L8 15"/>
+    </symbol>
+    <symbol id="icon-performance" viewBox="0 0 24 24">
+      <path d="m3 17 7-7 4 4 7-9m-6 0h6v6M3 21h18"/>
+    </symbol>
+    <symbol id="icon-fish" viewBox="0 0 24 24">
+      <path d="M6 12s3-5 8-5a9 9 0 0 1 7 5 9 9 0 0 1-7 5c-5 0-8-5-8-5Zm0 0L2 8v8l4-4Zm4-4 2-4 4 3m-6 9 2 4 4-3m1-5h.01"/>
+    </symbol>
+    <symbol id="icon-shop" viewBox="0 0 24 24">
+      <path d="M4 10V21h16V10M2 10l2-6h16l2 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0Zm7 11v-5h6v5"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="Itaipu Jigs, início">
+        <img src="./assets/logos/itaipu-jigs.png" alt="" width="440" height="238">
+      </a>
+      <nav class="site-menu" id="site-menu" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#nossas-linhas">Nossas linhas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button budget-button" type="button" data-cart-open aria-label="Abrir lista de orçamento" aria-haspopup="dialog">
+          <span class="header-control">
+            <svg class="icon" aria-hidden="true"><use href="#icon-clipboard"/></svg>
+            <span class="budget-label">Meu orçamento</span>
+            <span class="budget-count" data-cart-count>0</span>
+          </span>
+        </button>
+        <button class="icon-button menu-toggle" type="button" data-menu-toggle aria-label="Abrir menu" aria-controls="site-menu" aria-expanded="false">
+          <span class="header-control"><svg class="icon" aria-hidden="true"><use href="#icon-menu"/></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="catalog-opening">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title" class="visually-hidden">Catálogo de produtos</h1>
+        <div class="hero-frame">
+          <div class="hero-media">
+            <img src="./assets/hero/capa-painel.webp" width="1034" height="1008"
+              fetchpriority="high" alt="Pescador com camisa da Itaipu Jigs, segurando um tucunaré com uma isca artesanal em primeiro plano.">
+          </div>
+          <div class="hero-actions">
+            <a class="button hero-cta" href="#nossas-linhas">
+              <svg class="icon hero-cta-catalog" aria-hidden="true"><use href="#icon-catalog"/></svg>
+              <span>Explorar catálogo</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
+            </a>
+          </div>
+        </div>
+        <svg class="hero-divider" viewBox="0 0 1440 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path class="hero-divider-fill" d="M0 2C235 5 430 17 720 17S1205 5 1440 2V20H0Z"/>
+          <path d="M0 2C235 5 430 17 720 17S1205 5 1440 2" vector-effect="non-scaling-stroke"/>
+        </svg>
+      </section>
+
+      <section class="brand-values" aria-label="Diferenciais da Itaipu Jigs">
+        <ul class="shell values-grid">
+          <li>
+            <svg class="icon value-icon" aria-hidden="true"><use href="#icon-hand"/></svg>
+            <div><h2>Feito à mão</h2><p>Cada isca é única e exclusiva.</p></div>
+          </li>
+          <li>
+            <svg class="icon value-icon" aria-hidden="true"><use href="#icon-performance"/></svg>
+            <div><h2>Alta performance</h2><p>Desenvolvidas para gerar resultado.</p></div>
+          </li>
+          <li>
+            <svg class="icon value-icon" aria-hidden="true"><use href="#icon-fish"/></svg>
+            <div><h2>Testado e aprovado</h2><p>Pescadores e guias que vivem da pesca esportiva</p></div>
+          </li>
+          <li>
+            <svg class="icon value-icon" aria-hidden="true"><use href="#icon-shop"/></svg>
+            <div><h2>Venda exclusiva</h2><p>Para lojistas do segmento.</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="catalog shell" id="catalogo">
+      <section class="catalog-navigation" id="nossas-linhas" aria-labelledby="line-nav-title">
+        <h2 id="line-nav-title">Nossas linhas</h2>
+        <nav class="line-nav" id="line-nav" aria-label="Linhas de iscas"></nav>
+      </section>
+      <p class="catalog-status" id="catalog-status" role="status" hidden></p>
+      <noscript><p class="catalog-status">Ative o JavaScript para consultar as cores e montar sua solicitação.</p></noscript>
+      <div id="catalog-lines"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="shell">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#inicio" aria-label="Itaipu Jigs, voltar ao início">
+            <img src="./assets/logos/itaipu-jigs.webp" alt="" width="440" height="238" loading="lazy">
+          </a>
+          <p>Iscas artesanais para pesca esportiva.<br>Venda exclusiva para lojistas.</p>
+        </div>
+        <div class="footer-contact">
+          <h2>Contato comercial</h2>
+          <dl>
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><span data-pending-whatsapp>Número em confirmação</span><a data-contact-whatsapp hidden>Falar no WhatsApp</a></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd><span data-pending-instagram>@itaipujigs</span><a data-contact-instagram hidden>@itaipujigs</a></dd>
+            </div>
+            <div>
+              <dt>Facebook</dt>
+              <dd><span data-pending-facebook>@itaipujigs</span><a data-contact-facebook hidden>@itaipujigs</a></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <p class="footer-legal">© 2026 Itaipu Jigs. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <div class="visually-hidden" id="announcement" role="status" aria-atomic="true"></div>
+  <dialog id="product-dialog" class="site-dialog product-dialog" aria-labelledby="product-title">
+    <div id="product-content"></div>
+  </dialog>
+  <dialog id="cart-dialog" class="site-dialog cart-dialog" aria-labelledby="cart-title">
+    <div id="cart-content"></div>
+  </dialog>
+  <dialog id="zoom-dialog" class="site-dialog zoom-dialog" aria-labelledby="zoom-title">
+    <div id="zoom-content"></div>
+  </dialog>
+</body>
+</html>

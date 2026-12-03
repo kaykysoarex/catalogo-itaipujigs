@@ -1,0 +1,23 @@
+# Histórico de versões
+
+## v0.0.1 — Fundação do catálogo digital
+
+- Criada a base estática com HTML, CSS, JavaScript em módulos ES e dados JSON.
+- Adicionados cabeçalho responsivo, fotografia da capa oficial, faixa de diferenciais, navegação entre linhas e rodapé institucional com o perfil impresso na capa.
+- Implementada a linha Pérola com banner técnico, nove fotografias de cores, ampliação no modal e rodapé fotográfico com o tucunaré e a isca. Peninha e Vyper estão registradas como pendentes.
+- Implementada a lista de orçamento com edição de quantidades, soma de itens iguais, remoção, limpeza e persistência local. A seleção comercial é baseada nas combinações registradas pelo fabricante.
+- Preparada a mensagem para WhatsApp com referências comerciais. O envio depende do telefone oficial, da identificação oficial da cor e de combinação cadastrada com código para todos os itens.
+- Preservados os arquivos originais e criadas cópias WebP para o site. Os dados comerciais, os endereços dos perfis nas redes sociais e o telefone de WhatsApp seguem pendentes.
+- Documentadas a execução local, a manutenção do catálogo e a configuração futura na Vercel.
+- Ajustado o rodapé da linha Pérola para uma faixa panorâmica com o JPEG original e uma curva fina em verde oliva.
+- Refinada a capa para celular e desktop, com enquadramento da fotografia original, transição fina em verde oliva e ajustes no cabeçalho e nos diferenciais.
+- Reconstruída a abertura em blocos independentes para a imagem e o texto, com a imagem primeiro no celular, grade editorial no desktop e uma faixa própria de diferenciais.
+- Unificada a abertura em uma única fotografia com cabeçalho transparente, que assume fundo grafite após a capa. O botão de exploração fica sobre a imagem e a faixa de diferenciais começa após uma curva fina em verde oliva.
+- Ajustada a abertura móvel à altura da primeira dobra, com enquadramento da foto, botão de exploração centralizado e aplicação da marca oficial em PNG no cabeçalho.
+- Integradas a fotografia, a chamada para Nossas linhas e a faixa de diferenciais em uma abertura de altura natural. A logomarca transparente passa a aparecer diretamente sobre a foto.
+- A foto passa a ocupar toda a primeira tela nos celulares em pé, com um recorte vertical e o botão de catálogo sobre a imagem.
+- Recomposta a primeira dobra móvel com a fotografia inteira, o botão imediatamente abaixo e os quatro diferenciais após a curva. Em telas baixas, a grade usa espaçamentos mais compactos.
+- A abertura institucional preenche pelo menos a primeira tela no celular. A grade distribui o espaço disponível e respeita a área segura inferior antes de Nossas linhas.
+- Atualizada a descrição do diferencial “Testado e aprovado” na capa do catálogo.
+- Restaurado o fundo branco da logomarca no cabeçalho da capa.
+- Documentado o fluxo de testes, commit e push para a branch `main` no GitHub. O acervo bruto e as versões de imagem fora de uso permanecem na cópia de trabalho local.

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "lines": [
+    {
+      "id": "perola",
+      "name": "Pérola",
+      "status": "available",
+      "logo": {
+        "src": "assets/logos/perola.webp",
+        "alt": "Logotipo Pérola Itaipu Jigs",
+        "width": 600,
+        "height": 400
+      },
+      "showcase": {
+        "src": "assets/banners/perola-em-acao.jpg",
+        "alt": "Tucunaré com a isca Pérola de cabeça rosa e fibras iridescentes",
+        "width": 1600,
+        "height": 900
+      },
+      "specs": {
+        "weights": [
+          6,
+          8,
+          10,
+          12
+        ],
+        "hooks": [
+          "N2",
+          "N4",
+          "1/0",
+          "2/0"
+        ]
+      },
+      "colors": [
+        {
+          "id": "foto-01",
+          "label": "Cromada / Pérola",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-01.webp",
+            "alt": "Isca Pérola com cabeça cromada e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-01-thumb.webp",
+            "alt": "Isca Pérola com cabeça cromada e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-02",
+          "label": "Branca / Pérola",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-02.webp",
+            "alt": "Isca Pérola com cabeça branca e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-02-thumb.webp",
+            "alt": "Isca Pérola com cabeça branca e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-03",
+          "label": "Verde / Limão",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-03.webp",
+            "alt": "Isca Pérola com cabeça verde e fibras verde-limão iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-03-thumb.webp",
+            "alt": "Isca Pérola com cabeça verde e fibras verde-limão iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-04",
+          "label": "Laranja / Pérola",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-04.webp",
+            "alt": "Isca Pérola com cabeça laranja e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-04-thumb.webp",
+            "alt": "Isca Pérola com cabeça laranja e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-05",
+          "label": "Rosa / Pérola",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-05.webp",
+            "alt": "Isca Pérola com cabeça rosa e fibras brancas iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-05-thumb.webp",
+            "alt": "Isca Pérola com cabeça rosa e fibras brancas iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-06",
+          "label": "Cromada / Limão",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-06.webp",
+            "alt": "Isca Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-06-thumb.webp",
+            "alt": "Isca Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-07",
+          "label": "Limão",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-07.webp",
+            "alt": "Isca Pérola com cabeça e fibras em tom verde-limão iridescente",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-07-thumb.webp",
+            "alt": "Isca Pérola com cabeça e fibras em tom verde-limão iridescente",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-08",
+          "label": "Rosa",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-08.webp",
+            "alt": "Isca Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
+            "width": 1280,
+            "height": 961
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-08-thumb.webp",
+            "alt": "Isca Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": []
+        },
+        {
+          "id": "foto-09",
+          "label": "Vermelha / Limão",
+          "officialNumber": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-local-09.webp",
+            "alt": "Isca Pérola com cabeça vermelha e fibras verde-limão iridescentes",
+            "width": 1280,
+            "height": 963
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-local-09-thumb.webp",
+            "alt": "Isca Pérola com cabeça vermelha e fibras verde-limão iridescentes",
+            "width": 560,
+            "height": 421
+          },
+          "available": true,
+          "variants": []
+        }
+      ]
+    },
+    {
+      "id": "peninha",
+      "name": "Peninha",
+      "status": "pending"
+    },
+    {
+      "id": "vyper",
+      "name": "Vyper",
+      "status": "pending"
+    }
+  ]
+}

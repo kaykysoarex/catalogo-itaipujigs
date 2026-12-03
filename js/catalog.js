@@ -1,0 +1,144 @@
+import { escapeHtml, icon, imageMarkup } from './ui.js';
+
+const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const textValue = value => typeof value === 'string' && value.trim().length > 0;
+const identifier = value => typeof value === 'string' && identifierPattern.test(value);
+const weightValue = value => Number.isFinite(value) && value > 0;
+const optionalText = value => value === null || textValue(value);
+
+function validImage(image) {
+  return image && textValue(image.src) && textValue(image.alt) &&
+    Number.isSafeInteger(image.width) && image.width > 0 &&
+    Number.isSafeInteger(image.height) && image.height > 0;
+}
+
+function validColors(colors, specs) {
+  const ids = new Set();
+  return Array.isArray(colors) && colors.length > 0 && colors.every(color => {
+    if (!color || !identifier(color.id) || ids.has(color.id) ||
+        !textValue(color.label) || !optionalText(color.officialNumber) ||
+        !validImage(color.image) || (color.thumbnail && !validImage(color.thumbnail)) ||
+        typeof color.available !== 'boolean' || !Array.isArray(color.variants)) return false;
+
+    ids.add(color.id);
+    const keys = new Set();
+    return color.variants.every(variant => {
+      if (!variant || !specs.weights.includes(variant.weight) ||
+          (variant.hook !== null && !specs.hooks.includes(variant.hook)) ||
+          typeof variant.available !== 'boolean' || !optionalText(variant.commercialCode)) return false;
+
+      const key = JSON.stringify([variant.weight, variant.hook]);
+      if (keys.has(key)) return false;
+      keys.add(key);
+      return true;
+    });
+  });
+}
+
+export async function loadCatalog() {
+  const response = await fetch(new URL('../data/produtos.json', import.meta.url));
+  if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
+
+  const data = await response.json();
+  if (data?.schemaVersion !== 1 || !Array.isArray(data.lines)) throw new Error('Formato de catálogo inválido.');
+
+  const lines = new Map();
+  for (const line of data.lines) {
+    if (!line || !identifier(line.id) || !textValue(line.name) ||
+        lines.has(line.id) || !['available', 'pending'].includes(line.status)) {
+      throw new Error('Há uma linha de produtos inválida no catálogo.');
+    }
+
+    if (line.status === 'available') {
+      const { specs } = line;
+      if (!specs || !Array.isArray(specs.weights) || !specs.weights.every(weightValue) ||
+          !specs.weights.length || new Set(specs.weights).size !== specs.weights.length ||
+          !Array.isArray(specs.hooks) || !specs.hooks.every(textValue) || new Set(specs.hooks).size !== specs.hooks.length ||
+          !validImage(line.logo) || !validImage(line.showcase) || !validColors(line.colors, specs)) {
+        throw new Error(`Os dados da linha ${line.name} são inválidos.`);
+      }
+    }
+    lines.set(line.id, line);
+  }
+  return lines;
+}
+
+export function colorLabel(color) {
+  return color.officialNumber ? `Cor ${color.officialNumber} · ${color.label}` : color.label;
+}
+
+export function getColor(lines, lineId, colorId) {
+  const line = lines.get(lineId);
+  const color = line?.status === 'available' ? line.colors.find(item => item.id === colorId) : null;
+  return color ? { line, color } : null;
+}
+
+export function resolveSelection(lines, { lineId, colorId, weight, hook }) {
+  const product = getColor(lines, lineId, colorId);
+  const variant = product?.color.available && weight !== null
+    ? product.color.variants.find(candidate =>
+      candidate.available && candidate.weight === weight && candidate.hook === hook)
+    : null;
+  return { ...product, variant };
+}
+
+function renderSpecs({ weights, hooks }) {
+  return `<ul class="line-specs">
+    <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight} g`).join(' · '))}</span></span></li>
+    ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
+  </ul>`;
+}
+
+function productCard(line, color) {
+  const label = colorLabel(color);
+  const details = `data-product-open data-line-id="${line.id}" data-color-id="${color.id}" aria-haspopup="dialog"`;
+
+  return `<article class="product-card">
+    <button type="button" class="product-card__image" ${details} aria-label="Ver foto de ${escapeHtml(label)}">
+      ${imageMarkup(color.thumbnail ?? color.image, { lazy: true })}
+    </button>
+    <div class="product-card__footer">
+      <h4 class="product-card__title">${escapeHtml(label)}</h4>
+      <button type="button" class="product-card__details" ${details} aria-label="Ver detalhes de ${escapeHtml(label)}">Ver detalhes</button>
+    </div>
+  </article>`;
+}
+
+function lineSection(line) {
+  const count = line.colors.length;
+  return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
+    <header class="line-banner">
+      ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
+      <div class="line-banner__content">
+        <h2 class="line-banner__title" id="titulo-${line.id}">Linha ${escapeHtml(line.name)}</h2>
+        ${renderSpecs(line.specs)}
+      </div>
+    </header>
+    <div class="line-colors">
+      <header class="line-colors__header">
+        <div>
+          <h3 class="line-colors__title">Variações de cores</h3>
+          <p class="line-colors__description">Selecione uma cor para ver a isca de perto e montar sua solicitação.</p>
+        </div>
+        <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}</p>
+      </header>
+      <div class="product-grid">${line.colors.map(color => productCard(line, color)).join('')}</div>
+    </div>
+    <figure class="line-photo">
+      ${imageMarkup(line.showcase, { lazy: true })}
+      <svg class="line-photo__edge" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="line-photo__edge-fill" d="M0 0H1000V2C875 7 695 13 500 13S125 7 0 2Z"/>
+        <path class="line-photo__edge-stroke" d="M0 2C125 7 305 13 500 13S875 7 1000 2" vector-effect="non-scaling-stroke"/>
+      </svg>
+    </figure>
+  </section>`;
+}
+
+export function renderCatalog(lines, navigation, sections) {
+  const lineList = [...lines.values()];
+  navigation.innerHTML = lineList.map(line => line.status === 'available'
+    ? `<a class="line-link" href="#linha-${line.id}"><span class="line-link__label">${escapeHtml(line.name)}</span></a>`
+    : `<span class="line-link line-link--pending"><span class="line-link__label">${escapeHtml(line.name)}</span><span class="line-link__status">Em breve</span></span>`
+  ).join('');
+  sections.innerHTML = lineList.filter(line => line.status === 'available').map(lineSection).join('');
+}

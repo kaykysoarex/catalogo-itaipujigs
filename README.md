@@ -1,0 +1,67 @@
+# Itaipu Jigs — Catálogo Digital
+
+**v0.0.1 — Fundação do catálogo digital**
+
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A linha Pérola apresenta nove cores com suas fotografias originais. É possível inspecionar cada isca e preparar um rascunho local de orçamento por cor e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+
+O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
+
+## Abrir localmente
+
+Com o Python 3 instalado, abra um terminal na pasta do `index.html` e inicie o servidor HTTP.
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Use o endereço HTTP para que o navegador carregue os módulos JavaScript e o JSON. O rascunho permanece associado a esse endereço e porta. No Windows, `py -3` pode substituir `python`. Use `Ctrl+C` no terminal para encerrar o servidor. [Abrir catálogo local](http://127.0.0.1:8000/)
+
+## Estrutura
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `index.html` | Cabeçalho, capa, diferenciais, pontos de montagem do catálogo e rodapé |
+| `css/` | Variáveis da marca em `variables.css`, estilos de base, layout, componentes e regras responsivas |
+| `css/hero.css` | Layout da abertura e faixa de diferenciais |
+| `js/` | Inicialização, catálogo, modal, lista de orçamento, armazenamento, WhatsApp e configuração |
+| `data/produtos.json` | Linhas, especificações gerais, cores, disponibilidade e combinações comerciais |
+| `assets/originals/` | Acervo bruto local, preservado integralmente e fora do Git |
+| `assets/logos/`, `assets/hero/`, `assets/banners/` | Logotipos, capa e fotografias de encerramento otimizadas para a web |
+| `assets/produtos/` | Fotografias web organizadas por linha de isca |
+
+Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os utilizam.
+
+## Cadastrar linhas e cores
+
+1. Salve os arquivos fornecidos em `assets/originals/`. Coloque os arquivos web nas pastas de logotipos, banners e produtos que correspondem à linha. Cada objeto de imagem tem `src` com caminho relativo à raiz do site, `width` e `height` com dimensões reais em pixels e `alt` com texto alternativo descritivo.
+2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo para a linha, preencha `name`, `logo`, `showcase`, `specs.weights`, `specs.hooks` e `colors`. Use letras minúsculas sem acento, números e hífens nos identificadores. Mantenha `status` como `pending` até que a linha possa ser exibida. Use `available` para ativá-la.
+3. Em `colors`, cadastre um `id` exclusivo na linha, o `label` descritivo, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Use `officialNumber: null` enquanto faltar a identificação oficial. Grave a numeração confirmada como texto, mantendo eventuais zeros à esquerda. A ordem do JSON controla a apresentação e é independente da numeração comercial.
+4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
+
+Pérola usa 6, 8, 10 e 12 g e anzóis N2, N4, 1/0 e 2/0 na apresentação da linha. Peninha e Vyper estão cadastradas como linhas pendentes. As listas gerais em `specs` servem à apresentação e cada combinação selecionável precisa de seu próprio registro em `variants`.
+
+## Cadastrar combinações e referências comerciais
+
+Preencha `variants` somente com combinações confirmadas pelo fabricante. Cada entrada contém `weight` como número em gramas, `hook` como texto ou `null` para as combinações que dispensam a seleção de anzol, `commercialCode` como código oficial em texto ou `null` quando estiver pendente, e `available` como booleano. As gramaturas e os anzóis devem corresponder às opções no cadastro da linha. Cada par de gramatura e anzol deve ocorrer uma vez por cor. Se um código oficial servir a mais de um anzol, repita a mesma string apenas nas combinações homologadas para aquele código.
+
+Ao revisar um orçamento, o site consulta as variantes e os códigos na versão atual do catálogo. Uma cor sem combinações cadastradas pode entrar como rascunho. Se o rascunho contiver uma cor sem configuração ou uma combinação descontinuada, remova o item e adicione a combinação válida. O WhatsApp fica indisponível enquanto houver item sem numeração oficial, combinação disponível ou código. Valide o formato das referências e das quantidades com a planilha do fabricante antes de liberar o envio comercial.
+
+## Configurar canais e capa
+
+- Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
+- A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
+- Confirme a numeração das nove cores, a matriz de combinações e se o tamanho do anzol altera o código. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
+
+## Preparar publicação na Vercel
+
+1. Depois de autorizada a publicação, aponte **Root Directory** para a pasta que contém `index.html`, `css/`, `js/`, `data/` e `assets/`. Escolha **Other** como **Framework Preset**.
+2. Ative a opção **Override** em **Build Command** e deixe o campo vazio. A pasta de saída é a raiz do projeto (`.`). O catálogo roda com os arquivos estáticos dessa pasta. Consulte as [instruções de compilação da Vercel](https://vercel.com/docs/builds/configure-a-build#skip-build-step).
+3. Mantenha o acervo bruto em `assets/originals/` na cópia de trabalho local. O Git acompanha os recursos usados pelo site. Antes da publicação pública, atualize `og:image` com a URL HTTPS absoluta da imagem aprovada e defina `og:url` e a URL canônica com o endereço definitivo.
+4. Confirme em uma prévia autorizada o carregamento dos arquivos e o comportamento da lista. Para validar a integração, confira a mensagem gerada e as referências com uma configuração oficial completa.
+
+## Roteiro de verificação
+
+- Confira as larguras de 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920 px. Revise o enquadramento, as áreas de toque, a navegação, o painel e a ausência de rolagem horizontal.
+- Abra cada cor, amplie a imagem e verifique teclado, Escape e retorno de foco. Confira o console e o carregamento do JSON e das fotos.
+- Salve a mesma cor duas vezes, edite a quantidade, recarregue a página, remova um item e limpe a lista. Com dados oficiais de teste autorizados, adicione a mesma cor em combinações distintas e confira as referências na mensagem preparada.
+- Compare os originais com os arquivos recebidos sempre que atualizar acervo ou imagens otimizadas.
