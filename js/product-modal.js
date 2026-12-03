@@ -1,4 +1,4 @@
-import { colorLabel } from './catalog.js';
+import { colorLabel, soleHook } from './catalog.js';
 import { isQuantity } from './storage.js';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js';
 
@@ -8,9 +8,10 @@ function option(value, label = value) {
   return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
 }
 
-function renderProduct({ line, color, canDraft, availableVariants }) {
+function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) {
   const weights = line.specs.weights.filter(weight => availableVariants.some(variant => variant.weight === weight));
   const ready = weights.length > 0;
+  const pendingDetails = fixedHook ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
   return `${dialogHeader({ id: 'product-title', title: colorLabel(color), kicker: `Linha ${line.name}`, closeLabel: 'Fechar detalhes da isca' })}
     <div class="dialog-body product-layout">
       <div class="product-media">
@@ -21,7 +22,7 @@ function renderProduct({ line, color, canDraft, availableVariants }) {
       </div>
       <form class="product-form" data-product-form>
         <p class="dialog-note" data-product-note>${canDraft
-          ? 'Gramaturas, anzóis e código desta cor aguardam confirmação. Você pode guardar a cor e a quantidade no rascunho.'
+          ? `${pendingDetails} aguardam confirmação. Você pode guardar a cor e a quantidade no rascunho.`
           : 'Selecione a configuração e a quantidade.'}</p>
         <div class="form-options">
           <label class="form-field"><span>Gramatura</span>
@@ -31,7 +32,7 @@ function renderProduct({ line, color, canDraft, availableVariants }) {
             </select>
           </label>
           <label class="form-field" data-hook-field><span>Anzol</span>
-            <select name="hook" disabled>${option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>
+            <select name="hook" disabled>${fixedHook ? option(fixedHook) : option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>
           </label>
         </div>
         <div class="form-field">
@@ -56,7 +57,9 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
   return ({ line, color }, trigger) => {
     const availableVariants = color.available ? color.variants.filter(variant => variant.available) : [];
     const canDraft = color.available && !color.variants.length;
-    productContent.innerHTML = renderProduct({ line, color, canDraft, availableVariants });
+    const defaultHook = soleHook(line);
+    const fixedHook = availableVariants.every(variant => variant.hook === defaultHook) ? defaultHook : null;
+    productContent.innerHTML = renderProduct({ line, color, canDraft, availableVariants, fixedHook });
 
     const form = productContent.querySelector('[data-product-form]');
     const { weight, hook, quantity } = form.elements;
@@ -102,7 +105,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       updateSelection();
     }
 
-    weight.addEventListener('change', updateHooks);
+    weight.addEventListener('change', fixedHook ? updateSelection : updateHooks);
     hook.addEventListener('change', updateSelection);
     quantity.addEventListener('input', updateSelection);
     for (const button of [minus, plus]) {

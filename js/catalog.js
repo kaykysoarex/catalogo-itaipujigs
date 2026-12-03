@@ -69,6 +69,11 @@ export function colorLabel(color) {
   return color.officialNumber ? `Cor ${color.officialNumber}` : color.label;
 }
 
+export function soleHook(line) {
+  const hooks = line?.specs?.hooks;
+  return hooks?.length === 1 ? hooks[0] : null;
+}
+
 export function getColor(lines, lineId, colorId) {
   const line = lines.get(lineId);
   const color = line?.status === 'available' ? line.colors.find(item => item.id === colorId) : null;

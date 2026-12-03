@@ -1,4 +1,4 @@
-import { colorLabel, resolveSelection } from './catalog.js';
+import { colorLabel, resolveSelection, soleHook } from './catalog.js';
 import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js';
 import { prepareWhatsApp } from './whatsapp.js';
@@ -7,12 +7,14 @@ function totalUnits(items) {
   return items.reduce((total, item) => total + item.quantity, 0);
 }
 
-function entryDetails({ item, color, variant }) {
+function entryDetails({ item, line, color, variant }) {
   if (item.weight === null) {
-    if (color?.available && color.variants.some(option => option.available)) return 'Escolha uma configuração no catálogo';
-    return 'Configuração a confirmar';
+    const status = color?.available && color.variants.some(option => option.available)
+      ? 'Escolha uma configuração no catálogo' : 'Configuração a confirmar';
+    return [soleHook(line), status].filter(Boolean).join(' · ');
   }
-  const specs = [`${item.weight} g`, item.hook].filter(Boolean);
+  const specs = [`${item.weight} g`];
+  if (item.hook && (!line || line.specs.hooks.includes(item.hook))) specs.push(item.hook);
   if (!variant) specs.push('Disponibilidade a confirmar');
   else if (!color?.officialNumber || !variant.commercialCode) specs.push('Referência a confirmar');
   else specs.push(`Código ${variant.commercialCode}`);
