@@ -82,30 +82,23 @@
 
 @media (min-width: 52rem) {
   :root {
-    --header-height: 4rem;
-  }
-
-  .site-header::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: linear-gradient(rgb(21 21 21 / 45%), transparent);
-    content: "";
-    pointer-events: none;
-    transition: opacity 180ms ease;
-  }
-
-  .site-header[data-solid]::before {
-    opacity: 0;
+    --header-height: 4.5rem;
   }
 
   .header-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    inline-size: min(calc(100% - 2 * var(--gutter)), var(--content-width));
+    margin-inline: auto;
+    padding-inline: 0.75rem;
   }
 
-  .brand {
-    justify-self: start;
+  .header-home, .header-actions {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .site-header .brand {
+    inline-size: 6.875rem;
+    block-size: 3.25rem;
   }
 
   .brand img {
@@ -115,7 +108,9 @@
   .site-menu, .site-menu[data-open] {
     display: flex;
     position: static;
-    gap: clamp(1.1rem, 3vw, 2.65rem);
+    gap: clamp(0.85rem, 2.2vw, 2.4rem);
+    max-block-size: none;
+    overflow: visible;
     padding: 0;
     border: 0;
     background: transparent;
@@ -127,20 +122,11 @@
   }
 
   .header-actions {
-    align-self: center;
-    justify-self: end;
-    margin-inline-end: 0;
-    padding-block-start: 0;
+    justify-content: flex-end;
   }
 
   .budget-label {
     display: inline;
-  }
-
-  .header-control {
-    min-block-size: 2.75rem;
-    gap: 0.5rem;
-    padding-inline: 0.65rem;
   }
 
   .menu-toggle {

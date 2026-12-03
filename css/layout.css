@@ -7,15 +7,9 @@
   position: fixed;
   z-index: 5;
   inset: 0 0 auto;
-  padding-block-start: env(safe-area-inset-top);
-  background-color: transparent;
+  padding-block-start: calc(var(--header-top-gap) + env(safe-area-inset-top));
   color: var(--white);
-  transition: background-color 180ms ease, box-shadow 180ms ease;
-}
-
-.site-header[data-solid] {
-  background-color: var(--graphite);
-  box-shadow: 0 1px 8px rgb(21 21 21 / 22%);
+  pointer-events: none;
 }
 
 .site-header :focus-visible {
@@ -23,21 +17,48 @@
 }
 
 .header-inner {
-  min-block-size: var(--header-height);
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+  min-block-size: var(--header-height);
+  inline-size: min(100% - max(0.75rem, env(safe-area-inset-left)) - max(0.75rem, env(safe-area-inset-right)), var(--content-width));
+  margin-inline: max(0.75rem, env(safe-area-inset-left)) max(0.75rem, env(safe-area-inset-right));
+  padding-inline: 0.65rem;
+  border-block-end: 1px solid transparent;
+  border-radius: 0.8rem;
+  pointer-events: auto;
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.site-header[data-solid] .header-inner {
+  background-color: var(--graphite);
+  border-block-end-color: var(--olive);
+  box-shadow: 0 3px 12px rgb(21 21 21 / 15%);
+}
+
+.header-home, .header-actions {
+  display: flex;
+  align-items: center;
+}
+
+.header-actions {
+  flex: none;
+  gap: 0.5rem;
 }
 
 .site-menu {
   display: none;
   position: absolute;
-  inset: 100% 0 auto;
+  inset: calc(100% + 0.35rem) 0 auto;
+  max-block-size: calc(100dvh - var(--header-height) - var(--header-top-gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 0.7rem);
+  overflow-y: auto;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 0.65rem;
   background: var(--graphite);
-  padding: 0.65rem var(--gutter) 0.85rem;
-  border-block: 1px solid rgb(255 255 255 / 22%);
-  box-shadow: 0 8px 16px rgb(21 21 21 / 20%);
+  box-shadow: 0 4px 12px rgb(21 21 21 / 16%);
 }
 
 .site-menu[data-open] {
@@ -56,15 +77,6 @@
 
 .site-menu a:hover {
   color: var(--olive-light);
-}
-
-.header-actions {
-  display: flex;
-  flex: none;
-  align-self: start;
-  gap: 0.18rem;
-  margin-inline-end: calc(max(0.55rem, env(safe-area-inset-right)) - var(--gutter));
-  padding-block-start: 0.2rem;
 }
 
 .catalog {

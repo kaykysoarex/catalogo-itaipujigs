@@ -37,7 +37,12 @@ function mountMenu() {
     button.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
   }
 
-  button.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+  button.addEventListener('click', () => {
+    const opening = !menu.hasAttribute('data-open');
+    setOpen(opening);
+    if (opening) menu.querySelector('a').focus();
+  });
+  window.matchMedia('(min-width: 52rem)').addEventListener('change', () => setOpen(false));
   menu.addEventListener('click', event => {
     if (event.target.closest('a')) setOpen(false);
   });

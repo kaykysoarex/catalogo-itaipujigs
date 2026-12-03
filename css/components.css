@@ -70,12 +70,18 @@
 }
 
 .site-header .brand {
-  padding: 0.1875rem 0.4375rem;
+  justify-content: center;
+  inline-size: 6.25rem;
+  block-size: 3rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.5rem;
   background: var(--white);
 }
 
 .site-header .brand img {
-  inline-size: clamp(4.75rem, 24vw, 6rem);
+  inline-size: auto;
+  block-size: 100%;
+  object-fit: contain;
 }
 
 .footer-brand .brand {
@@ -88,43 +94,43 @@
 }
 
 .header-actions button {
-  min-inline-size: 2.75rem;
-  align-items: start;
-  padding: 0;
-  border: 0;
-  background: transparent;
   color: var(--white);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 120ms ease;
 }
 
-.header-control {
-  display: inline-flex;
-  min-block-size: 1.8rem;
-  align-items: center;
-  gap: 0.25rem;
-  padding-inline: 0.28rem;
-  border: 1px solid rgb(255 255 255 / 36%);
-  border-radius: 0.45rem;
-  background-color: rgb(21 21 21 / 70%);
+.budget-button {
+  gap: 0.5rem;
+  padding: 0.3rem 0.65rem;
+  background: var(--olive-dark);
+  white-space: nowrap;
 }
 
-.menu-toggle .header-control {
-  padding-inline: 0.5rem;
+.budget-button:hover {
+  background: var(--olive-ink);
 }
 
-.header-control .icon {
-  inline-size: 1rem;
-  block-size: 1rem;
+.menu-toggle {
+  border-color: rgb(255 255 255 / 35%);
+  background: rgb(21 21 21 / 68%);
 }
 
-.header-actions button:hover .header-control,
-.menu-toggle[aria-expanded="true"] .header-control {
-  background-color: var(--olive-dark);
+.site-header[data-solid] .menu-toggle {
+  background: transparent;
+}
+
+.site-header .menu-toggle:hover, .site-header .menu-toggle[aria-expanded="true"] {
+  border-color: var(--olive-light);
+  background: var(--olive-ink);
+}
+
+.header-actions button:active {
+  transform: translateY(1px);
 }
 
 .budget-count {
-  max-inline-size: 5ch;
-  min-inline-size: 1.15rem;
-  padding: 0.12rem 0.2rem;
+  max-inline-size: 6ch;
+  min-inline-size: 1.4rem;
+  padding: 0.3rem 0.28rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
