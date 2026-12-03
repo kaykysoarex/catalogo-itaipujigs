@@ -38,7 +38,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Para reservar uma cor enquanto falta a foto original, use `image: null`, `available: false`, `variants: []` e omita `thumbnail`. A cor só entra na grade e no contador quando houver uma foto cadastrada.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
-Micro Pérola usa 6, 8, 10 e 12 g e somente o anzol MICRO 5/0, selecionado automaticamente. Peninha e Vyper estão cadastradas como linhas pendentes. Cada combinação comercial selecionável precisa de seu próprio registro em `variants`.
+Micro Pérola usa 6, 8, 10 e 12 g e somente o anzol MICRO 5/0, selecionado automaticamente. O comprimento aproximado de 9 cm fica em `specs.lengthCm`, um campo opcional do modelo exibido no banner e nos detalhes de cada cor. Peninha e Vyper estão cadastradas como linhas pendentes. Cada combinação comercial selecionável precisa de seu próprio registro em `variants`.
 
 ## Cadastrar combinações e referências comerciais
 

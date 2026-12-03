@@ -150,6 +150,15 @@
   .line-banner {
     padding-inline: 2rem;
   }
+
+  .line-specs--with-length {
+    grid-template-columns: repeat(3, minmax(0, max-content));
+    gap: 0.55rem clamp(0.75rem, 2.2vw, 2.5rem);
+  }
+
+  .line-spec--length {
+    grid-column: auto;
+  }
 }
 
 @media (min-width: 60rem) {
@@ -157,7 +166,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .line-specs {
+  .line-specs:not(.line-specs--with-length) {
     gap: 0.55rem 2.5rem;
   }
 }

@@ -9,7 +9,8 @@ function option(value, label = value) {
 }
 
 function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) {
-  const weights = line.specs.weights.filter(weight => availableVariants.some(variant => variant.weight === weight));
+  const { weights: modelWeights, lengthCm } = line.specs;
+  const weights = modelWeights.filter(weight => availableVariants.some(variant => variant.weight === weight));
   const ready = weights.length > 0;
   const pendingDetails = fixedHook ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
   return `${dialogHeader({ id: 'product-title', title: colorLabel(color), kicker: `Linha ${line.name}`, closeLabel: 'Fechar detalhes da isca' })}
@@ -35,6 +36,7 @@ function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) 
             <select name="hook" disabled>${fixedHook ? option(fixedHook) : option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>
           </label>
         </div>
+        ${lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
         <div class="form-field">
           <label for="product-quantity">Quantidade</label>
           <div class="quantity-control">

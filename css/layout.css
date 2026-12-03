@@ -150,6 +150,21 @@
   margin-block-start: 0.8rem;
 }
 
+.line-specs--with-length {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+}
+
+.line-specs--with-length .line-spec {
+  column-gap: 0.4rem;
+}
+
+.line-spec--length {
+  grid-column: 1 / -1;
+}
+
 .line-spec {
   display: flex;
   gap: 0.55rem;

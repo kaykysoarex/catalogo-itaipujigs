@@ -3,7 +3,7 @@ import { escapeHtml, icon, imageMarkup } from './ui.js';
 const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const textValue = value => typeof value === 'string' && value.trim().length > 0;
 const identifier = value => typeof value === 'string' && identifierPattern.test(value);
-const weightValue = value => Number.isFinite(value) && value > 0;
+const measurementValue = value => Number.isFinite(value) && value > 0;
 const optionalText = value => value === null || textValue(value);
 
 function validImage(image) {
@@ -53,9 +53,10 @@ export async function loadCatalog() {
 
     if (line.status === 'available') {
       const { specs } = line;
-      if (!specs || !Array.isArray(specs.weights) || !specs.weights.every(weightValue) ||
+      if (!specs || !Array.isArray(specs.weights) || !specs.weights.every(measurementValue) ||
           !specs.weights.length || new Set(specs.weights).size !== specs.weights.length ||
           !Array.isArray(specs.hooks) || !specs.hooks.every(textValue) || new Set(specs.hooks).size !== specs.hooks.length ||
+          (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
           !validImage(line.logo) || !validImage(line.showcase) || !validColors(line.colors, specs)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
       }
@@ -89,10 +90,11 @@ export function resolveSelection(lines, { lineId, colorId, weight, hook }) {
   return { ...product, variant };
 }
 
-function renderSpecs({ weights, hooks }) {
-  return `<ul class="line-specs">
-    <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight} g`).join(' · '))}</span></span></li>
+function renderSpecs({ weights, hooks, lengthCm }) {
+  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}">
+    <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
     ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
+    ${lengthCm ? `<li class="line-spec line-spec--length">${icon('ruler')}<span><strong>Comprimento aproximado</strong> <span>${escapeHtml(lengthCm)} cm</span></span></li>` : ''}
   </ul>`;
 }
 
