@@ -110,7 +110,7 @@ function lineSection(line) {
     <header class="line-banner">
       ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
       <div class="line-banner__content">
-        <h2 class="line-banner__title" id="titulo-${line.id}">Linha ${escapeHtml(line.name)}</h2>
+        <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
         ${renderSpecs(line.specs)}
       </div>
     </header>

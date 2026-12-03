@@ -3,7 +3,7 @@
   "lines": [
     {
       "id": "perola",
-      "name": "Pérola",
+      "name": "Micro Pérola",
       "status": "available",
       "logo": {
         "src": "assets/logos/perola.webp",
@@ -13,7 +13,7 @@
       },
       "showcase": {
         "src": "assets/banners/perola-em-acao.jpg",
-        "alt": "Tucunaré com a isca Pérola de cabeça rosa e fibras iridescentes",
+        "alt": "Tucunaré com a isca Micro Pérola de cabeça rosa e fibras iridescentes",
         "width": 1600,
         "height": 900
       },
@@ -38,13 +38,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-01.webp",
-            "alt": "Isca Pérola com cabeça cromada e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-01-thumb.webp",
-            "alt": "Isca Pérola com cabeça cromada e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras brancas iridescentes",
             "width": 560,
             "height": 421
           },
@@ -57,13 +57,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-02.webp",
-            "alt": "Isca Pérola com cabeça branca e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-02-thumb.webp",
-            "alt": "Isca Pérola com cabeça branca e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça branca e fibras brancas iridescentes",
             "width": 560,
             "height": 421
           },
@@ -76,13 +76,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-03.webp",
-            "alt": "Isca Pérola com cabeça verde e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça verde e fibras verde-limão iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-03-thumb.webp",
-            "alt": "Isca Pérola com cabeça verde e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça verde e fibras verde-limão iridescentes",
             "width": 560,
             "height": 421
           },
@@ -95,13 +95,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-04.webp",
-            "alt": "Isca Pérola com cabeça laranja e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-04-thumb.webp",
-            "alt": "Isca Pérola com cabeça laranja e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça laranja e fibras brancas iridescentes",
             "width": 560,
             "height": 421
           },
@@ -114,13 +114,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-05.webp",
-            "alt": "Isca Pérola com cabeça rosa e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-05-thumb.webp",
-            "alt": "Isca Pérola com cabeça rosa e fibras brancas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça rosa e fibras brancas iridescentes",
             "width": 560,
             "height": 421
           },
@@ -133,13 +133,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-06.webp",
-            "alt": "Isca Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-06-thumb.webp",
-            "alt": "Isca Pérola com cabeça cromada e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça cromada e fibras verde-limão iridescentes",
             "width": 560,
             "height": 421
           },
@@ -152,13 +152,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-07.webp",
-            "alt": "Isca Pérola com cabeça e fibras em tom verde-limão iridescente",
+            "alt": "Isca Micro Pérola com cabeça e fibras em tom verde-limão iridescente",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-07-thumb.webp",
-            "alt": "Isca Pérola com cabeça e fibras em tom verde-limão iridescente",
+            "alt": "Isca Micro Pérola com cabeça e fibras em tom verde-limão iridescente",
             "width": 560,
             "height": 421
           },
@@ -171,13 +171,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-08.webp",
-            "alt": "Isca Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
             "width": 1280,
             "height": 961
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-08-thumb.webp",
-            "alt": "Isca Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
+            "alt": "Isca Micro Pérola com cabeça rosa, amarração amarelo-limão e fibras rosas iridescentes",
             "width": 560,
             "height": 420
           },
@@ -190,13 +190,13 @@
           "officialNumber": null,
           "image": {
             "src": "assets/produtos/perola/cor-local-09.webp",
-            "alt": "Isca Pérola com cabeça vermelha e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça vermelha e fibras verde-limão iridescentes",
             "width": 1280,
             "height": 963
           },
           "thumbnail": {
             "src": "assets/produtos/perola/cor-local-09-thumb.webp",
-            "alt": "Isca Pérola com cabeça vermelha e fibras verde-limão iridescentes",
+            "alt": "Isca Micro Pérola com cabeça vermelha e fibras verde-limão iridescentes",
             "width": 560,
             "height": 421
           },

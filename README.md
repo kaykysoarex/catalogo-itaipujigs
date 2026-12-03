@@ -2,7 +2,7 @@
 
 **v0.0.1 — Fundação do catálogo digital**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A linha Pérola apresenta nove cores com suas fotografias originais. É possível inspecionar cada isca e preparar um rascunho local de orçamento por cor e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A linha Micro Pérola apresenta nove cores com suas fotografias originais. É possível inspecionar cada isca e preparar um rascunho local de orçamento por cor e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -38,7 +38,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 3. Em `colors`, cadastre um `id` exclusivo na linha, o `label` descritivo, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Use `officialNumber: null` enquanto faltar a identificação oficial. Grave a numeração confirmada como texto, mantendo eventuais zeros à esquerda. A ordem do JSON controla a apresentação e é independente da numeração comercial.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
-Pérola usa 6, 8, 10 e 12 g e anzóis N2, N4, 1/0 e 2/0 na apresentação da linha. Peninha e Vyper estão cadastradas como linhas pendentes. As listas gerais em `specs` servem à apresentação e cada combinação selecionável precisa de seu próprio registro em `variants`.
+Micro Pérola usa 6, 8, 10 e 12 g e anzóis N2, N4, 1/0 e 2/0 na apresentação da linha. Peninha e Vyper estão cadastradas como linhas pendentes. As listas gerais em `specs` servem à apresentação e cada combinação selecionável precisa de seu próprio registro em `variants`.
 
 ## Cadastrar combinações e referências comerciais
 
@@ -49,7 +49,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 ## Configurar canais e capa
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
-- A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
+- A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
 - Confirme a numeração das nove cores, a matriz de combinações e se o tamanho do anzol altera o código. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
 
 ## Preparar publicação na Vercel
