@@ -47,7 +47,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-02",
@@ -66,7 +91,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-07",
@@ -85,7 +135,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-05",
@@ -104,7 +179,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-04",
@@ -123,7 +223,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-01",
@@ -142,7 +267,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-06",
@@ -161,7 +311,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-08",
@@ -180,7 +355,32 @@
             "height": 420
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "cor-16",
@@ -188,8 +388,33 @@
           "officialNumber": "16",
           "description": "Laranja",
           "image": null,
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "cor-19",
@@ -197,8 +422,33 @@
           "officialNumber": "19",
           "description": "Azul",
           "image": null,
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "cor-45",
@@ -206,8 +456,33 @@
           "officialNumber": "45",
           "description": "Rosa e verde-limão",
           "image": null,
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
           "id": "foto-09",
@@ -226,7 +501,32 @@
             "height": 421
           },
           "available": true,
-          "variants": []
+          "variants": [
+            {
+              "weight": 6,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 8,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "MICRO 5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         }
       ]
     },

@@ -5,6 +5,7 @@ const textValue = value => typeof value === 'string' && value.trim().length > 0;
 const identifier = value => typeof value === 'string' && identifierPattern.test(value);
 const measurementValue = value => Number.isFinite(value) && value > 0;
 const optionalText = value => value === null || textValue(value);
+const listedColor = color => Boolean(color?.image || color?.available);
 
 function validImage(image) {
   return image && textValue(image.src) && textValue(image.alt) &&
@@ -14,13 +15,12 @@ function validImage(image) {
 
 function validColors(colors, specs) {
   const ids = new Set();
-  return Array.isArray(colors) && colors.some(color => color?.image) && colors.every(color => {
+  return Array.isArray(colors) && colors.some(listedColor) && colors.every(color => {
     if (!color || !identifier(color.id) || ids.has(color.id) ||
         !textValue(color.label) || !optionalText(color.officialNumber) ||
         (color.thumbnail && !validImage(color.thumbnail)) ||
         typeof color.available !== 'boolean' || !Array.isArray(color.variants)) return false;
-    if (!validImage(color.image) &&
-        !(color.image === null && !color.available && !color.thumbnail && !color.variants.length)) return false;
+    if (!validImage(color.image) && !(color.image === null && !color.thumbnail)) return false;
 
     ids.add(color.id);
     const keys = new Set();
@@ -78,7 +78,7 @@ export function soleHook(line) {
 export function getColor(lines, lineId, colorId) {
   const line = lines.get(lineId);
   const color = line?.status === 'available' ? line.colors.find(item => item.id === colorId) : null;
-  return color?.image ? { line, color } : null;
+  return listedColor(color) ? { line, color } : null;
 }
 
 export function resolveSelection(lines, { lineId, colorId, weight, hook }) {
@@ -101,21 +101,22 @@ function renderSpecs({ weights, hooks, lengthCm }) {
 function productCard(line, color) {
   const label = colorLabel(color);
   const details = `data-product-open data-line-id="${line.id}" data-color-id="${color.id}" aria-haspopup="dialog"`;
+  const photo = color.thumbnail ?? color.image;
 
   return `<article class="product-card">
-    <button type="button" class="product-card__image" ${details} aria-label="Ver foto de ${escapeHtml(label)}">
-      ${imageMarkup(color.thumbnail ?? color.image, { lazy: true })}
+    <button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}">
+      ${photo ? imageMarkup(photo, { lazy: true }) : '<span class="product-card__photo-status">Foto em preparação</span>'}
     </button>
     <div class="product-card__footer">
       <h4 class="product-card__title">${escapeHtml(label)}</h4>
-      <button type="button" class="product-card__details" ${details} aria-label="Ver detalhes de ${escapeHtml(label)}">Ver detalhes</button>
+      <button type="button" class="product-card__details" ${details} aria-label="Adicionar item: ${escapeHtml(label)}">Adicionar item</button>
     </div>
   </article>`;
 }
 
 function lineSection(line) {
-  const photographedColors = line.colors.filter(color => color.image);
-  const count = photographedColors.length;
+  const colors = line.colors.filter(listedColor);
+  const count = colors.length;
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
     <header class="line-banner">
       ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
@@ -132,7 +133,7 @@ function lineSection(line) {
         </div>
         <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}</p>
       </header>
-      <div class="product-grid">${photographedColors.map(color => productCard(line, color)).join('')}</div>
+      <div class="product-grid">${colors.map(color => productCard(line, color)).join('')}</div>
     </div>
     <figure class="line-photo">
       ${imageMarkup(line.showcase, { lazy: true })}

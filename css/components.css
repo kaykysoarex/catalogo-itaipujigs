@@ -190,12 +190,19 @@ a.line-link:hover, a.line-link:focus-visible {
   border-radius: 0.7rem 0.7rem 0 0;
 }
 
-.product-card__image img {
+.product-card__image img, .product-card__photo-status {
   inline-size: 100%;
   aspect-ratio: 4 / 3;
   padding: 0.3rem;
   object-fit: contain;
   border-radius: inherit;
+}
+
+.product-card__photo-status {
+  display: grid;
+  place-content: center;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .product-card__footer {
@@ -224,6 +231,7 @@ a.line-link:hover, a.line-link:focus-visible {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.2;
+  white-space: nowrap;
 }
 
 .product-card__details:hover {
@@ -306,6 +314,15 @@ a.line-link:hover, a.line-link:focus-visible {
   padding-block-end: max(1rem, env(safe-area-inset-bottom));
 }
 
+.product-layout--without-photo.product-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-status, .product-photo-status {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
 .product-media__zoom {
   position: relative;
   border: 1px solid var(--line);
@@ -342,6 +359,10 @@ a.line-link:hover, a.line-link:focus-visible {
   gap: 0.7rem;
 }
 
+.form-options--fixed-hook {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
 .form-field {
   display: grid;
   align-content: start;
@@ -350,7 +371,7 @@ a.line-link:hover, a.line-link:focus-visible {
   font-weight: 650;
 }
 
-.form-field select {
+.form-field select, .form-field input[readonly] {
   appearance: none;
   inline-size: 100%;
   min-block-size: 2.75rem;
@@ -359,6 +380,19 @@ a.line-link:hover, a.line-link:focus-visible {
   border-radius: 0.4rem;
   background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23535518' stroke-linecap='round' stroke-width='1.6' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 0.45rem center / 1rem no-repeat;
   color: var(--ink);
+}
+
+.form-field input[readonly] {
+  background: var(--white);
+  padding-inline: 0.45rem;
+}
+
+.form-options--fixed-hook select, .form-options--fixed-hook input[readonly] {
+  font-size: 0.875rem;
+}
+
+.form-options--fixed-hook select {
+  padding-inline-end: 1.3rem;
 }
 
 .form-field select:disabled, .quantity-control button:disabled {
@@ -461,6 +495,11 @@ a.line-link:hover, a.line-link:focus-visible {
 
 .cart-item__line, .cart-item__spec {
   color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.cart-item__review {
+  margin-block-start: 0.4rem;
   font-size: 0.875rem;
 }
 

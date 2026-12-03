@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.2 — Seleção comercial da Micro Pérola
+
+- Cadastradas 48 combinações de gramatura e anzol em 12 cores. As referências comerciais seguem pendentes e o WhatsApp só libera itens com código confirmado.
+- Atualizado o botão dos cards para “Adicionar item”, com escolha obrigatória da gramatura, anzol fixo e aviso discreto sobre códigos no modal. As cores 16, 19 e 45 podem ser configuradas enquanto aguardam as fotos originais.
+- Adicionada revisão de itens antigos no orçamento. A escolha explícita da gramatura conserva a quantidade e agrupa apenas as combinações iguais.
+
 ## v0.0.1 — Fundação do catálogo digital
 
 - Criada a base estática com HTML, CSS, JavaScript em módulos ES e dados JSON.

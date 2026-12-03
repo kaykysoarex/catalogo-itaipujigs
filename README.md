@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.1 — Fundação do catálogo digital**
+**v0.0.2 — Seleção comercial da Micro Pérola**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A linha Micro Pérola apresenta nove cores com suas fotografias originais. É possível inspecionar cada isca e preparar um rascunho local de orçamento por cor e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola tem 12 cores e 48 combinações de gramatura. Nove cores apresentam as fotografias originais e três aguardam foto. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -35,7 +35,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 1. Salve os arquivos fornecidos em `assets/originals/`. Coloque os arquivos web nas pastas de logotipos, banners e produtos que correspondem à linha. Cada objeto de imagem tem `src` com caminho relativo à raiz do site, `width` e `height` com dimensões reais em pixels e `alt` com texto alternativo descritivo.
 2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo para a linha, preencha `name`, `logo`, `showcase`, `specs.weights`, `specs.hooks` e `colors`. Use letras minúsculas sem acento, números e hífens nos identificadores. Mantenha `status` como `pending` até que a linha possa ser exibida. Use `available` para ativá-la.
-3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Para reservar uma cor enquanto falta a foto original, use `image: null`, `available: false`, `variants: []` e omita `thumbnail`. A cor só entra na grade e no contador quando houver uma foto cadastrada.
+3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto entra na grade e no contador quando `available` for `true`, com um aviso no lugar da foto.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
 Micro Pérola usa 6, 8, 10 e 12 g e somente o anzol MICRO 5/0, selecionado automaticamente. O comprimento aproximado de 9 cm fica em `specs.lengthCm`, um campo opcional do modelo exibido no banner e nos detalhes de cada cor. Peninha e Vyper estão cadastradas como linhas pendentes. Cada combinação comercial selecionável precisa de seu próprio registro em `variants`.
@@ -44,13 +44,13 @@ Micro Pérola usa 6, 8, 10 e 12 g e somente o anzol MICRO 5/0, selecionado autom
 
 Preencha `variants` somente com combinações confirmadas pelo fabricante. Cada entrada contém `weight` como número em gramas, `hook` como texto ou `null` para as combinações que dispensam a seleção de anzol, `commercialCode` como código oficial em texto ou `null` quando estiver pendente, e `available` como booleano. As gramaturas e os anzóis devem corresponder às opções no cadastro da linha. Cada par de gramatura e anzol deve ocorrer uma vez por cor. Se um código oficial servir a mais de um anzol, repita a mesma string apenas nas combinações homologadas para aquele código.
 
-Ao revisar um orçamento, o site consulta as variantes e os códigos na versão atual do catálogo. Uma cor sem combinações cadastradas pode entrar como rascunho. Se o rascunho contiver uma cor sem configuração ou uma combinação descontinuada, remova o item e adicione a combinação válida. O WhatsApp fica indisponível enquanto houver item sem numeração oficial, combinação disponível ou código. Valide o formato das referências e das quantidades com a planilha do fabricante antes de liberar o envio comercial.
+Ao revisar um orçamento, o site consulta as variantes e os códigos na versão atual do catálogo. A Micro Pérola permite incluir uma combinação no rascunho com o código ainda pendente. Os itens antigos sem configuração válida podem ter a gramatura confirmada na própria lista, mantendo a quantidade. O WhatsApp fica indisponível enquanto houver item sem numeração oficial, combinação disponível ou código. Valide o formato das referências e das quantidades com a planilha do fabricante antes de liberar o envio comercial.
 
 ## Configurar canais e capa
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
 - A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
-- Confirme a matriz de combinações e se o tamanho do anzol altera o código. As cores 16, 19 e 45 da Micro Pérola aguardam fotos individuais originais. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
+- Solicite ao fabricante os códigos comerciais de cada cor e gramatura e as fotos individuais originais das cores 16, 19 e 45. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
 
 ## Preparar publicação na Vercel
 

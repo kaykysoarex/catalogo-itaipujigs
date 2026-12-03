@@ -3,6 +3,7 @@ import { isQuantity } from './storage.js';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js';
 
 const noHookValue = 'sem-anzol';
+const pendingCode = 'Código comercial aguardando confirmação.';
 
 function option(value, label = value) {
   return `<option value="${escapeHtml(value)}">${escapeHtml(label)}</option>`;
@@ -14,26 +15,28 @@ function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) 
   const ready = weights.length > 0;
   const pendingDetails = fixedHook ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
   return `${dialogHeader({ id: 'product-title', title: colorLabel(color), kicker: `Linha ${line.name}`, closeLabel: 'Fechar detalhes da isca' })}
-    <div class="dialog-body product-layout">
-      <div class="product-media">
+    <div class="dialog-body product-layout${color.image ? '' : ' product-layout--without-photo'}">
+      ${color.image ? `<div class="product-media">
         <button class="product-media__zoom" type="button" data-zoom-open aria-haspopup="dialog">
           ${imageMarkup(color.image)}
           <span class="product-media__label">${icon('zoom')} Ampliar foto</span>
         </button>
-      </div>
+      </div>` : '<p class="product-photo-status">Foto original em preparação.</p>'}
       <form class="product-form" data-product-form>
-        <p class="dialog-note" data-product-note>${canDraft
+        <p class="product-status" data-product-note aria-live="polite">${canDraft
           ? `${pendingDetails} aguardam confirmação. Você pode guardar a cor e a quantidade no rascunho.`
           : 'Selecione a configuração e a quantidade.'}</p>
-        <div class="form-options">
+        <div class="form-options${fixedHook ? ' form-options--fixed-hook' : ''}">
           <label class="form-field"><span>Gramatura</span>
-            <select name="weight" ${ready ? '' : 'disabled'}>
-              ${option('', ready ? 'Selecione' : 'A confirmar')}
+            <select name="weight" ${ready ? 'required' : 'disabled'}>
+              ${option('', ready ? 'Selecione a gramatura' : 'A confirmar')}
               ${weights.map(weight => option(weight, `${weight} g`)).join('')}
             </select>
           </label>
           <label class="form-field" data-hook-field><span>Anzol</span>
-            <select name="hook" disabled>${fixedHook ? option(fixedHook) : option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>
+            ${fixedHook
+              ? `<input name="hook" type="text" value="${escapeHtml(fixedHook)}" readonly>`
+              : `<select name="hook" disabled>${option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>`}
           </label>
         </div>
         ${lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
@@ -59,6 +62,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
   return ({ line, color }, trigger) => {
     const availableVariants = color.available ? color.variants.filter(variant => variant.available) : [];
     const canDraft = color.available && !color.variants.length;
+    const allCodesPending = availableVariants.length > 0 && availableVariants.every(variant => !variant.commercialCode);
     const defaultHook = soleHook(line);
     const fixedHook = availableVariants.every(variant => variant.hook === defaultHook) ? defaultHook : null;
     productContent.innerHTML = renderProduct({ line, color, canDraft, availableVariants, fixedHook });
@@ -82,9 +86,10 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
 
       if (!canDraft) {
         if (!availableVariants.length) note.textContent = 'Esta cor está indisponível para solicitação.';
+        else if (variant ? !variant.commercialCode : allCodesPending) note.textContent = pendingCode;
         else if (!variant) note.textContent = 'Selecione a configuração e a quantidade.';
-        else if (!color.officialNumber || !variant.commercialCode) {
-          note.textContent = 'A identificação ou o código comercial ainda aguarda confirmação.';
+        else if (!color.officialNumber) {
+          note.textContent = 'A identificação da cor ainda aguarda confirmação.';
         } else note.textContent = 'Confira a quantidade antes de adicionar a isca.';
       }
       code.textContent = variant?.commercialCode ?? 'A confirmar';
@@ -119,7 +124,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       });
     }
 
-    zoom.addEventListener('click', () => {
+    zoom?.addEventListener('click', () => {
       zoomContent.innerHTML = `${dialogHeader({ id: 'zoom-title', title: colorLabel(color), kicker: `Linha ${line.name}`, closeLabel: 'Fechar ampliação da foto' })}
         <div class="zoom-image">${imageMarkup(color.image)}</div>`;
       openZoom(zoom);

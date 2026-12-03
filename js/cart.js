@@ -21,17 +21,34 @@ function entryDetails({ item, line, color, variant }) {
   return specs.join(' · ');
 }
 
+function reviewWeights({ line, color, variant }) {
+  const hook = soleHook(line);
+  if (variant || !color?.available || !hook) return [];
+  return line.specs.weights.filter(weight => color.variants.some(option =>
+    option.available && option.weight === weight && option.hook === hook));
+}
+
 function renderCartItem(entry, index) {
   const { item, line, color } = entry;
   const title = color ? colorLabel(color) : 'Variação indisponível';
   const accessibleTitle = escapeHtml(title);
+  const photo = color?.thumbnail ?? color?.image;
+  const weights = reviewWeights(entry);
 
   return `<li class="cart-item" data-cart-row="${index}">
-    ${color ? imageMarkup(color.thumbnail ?? color.image, { className: 'cart-item__image' }) : ''}
+    ${photo ? imageMarkup(photo, { className: 'cart-item__image' }) : ''}
     <div class="cart-item__info">
       <p class="cart-item__line">${line ? `Linha ${escapeHtml(line.name)}` : 'Item salvo'}</p>
       <h3>${accessibleTitle}</h3>
-      <p class="cart-item__spec">${escapeHtml(entryDetails(entry))}</p>
+      <p class="cart-item__spec">${weights.length
+        ? `${item.weight ? `Gramatura anterior: ${item.weight} g. ` : ''}Revise a configuração deste item.`
+        : escapeHtml(entryDetails(entry))}</p>
+      ${weights.length ? `<label class="form-field cart-item__review"><span>Confirme a gramatura</span>
+        <select data-cart-action="review-weight">
+          <option value="">Selecione a gramatura</option>
+          ${weights.map(weight => `<option value="${weight}">${weight} g</option>`).join('')}
+        </select>
+      </label>` : ''}
     </div>
     <div class="cart-item__actions">
       <div class="quantity-control">
@@ -109,6 +126,25 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
     return true;
   }
 
+  function reviewSelection(index, weight) {
+    const item = items[index];
+    if (!item) return;
+    const selection = { ...item, weight, hook: soleHook(lines.get(item.lineId)) };
+    if (!resolveSelection(lines, selection).variant) return;
+
+    const identifier = selectionKey(selection);
+    const existing = items.find(entry => entry !== item && selectionKey(entry) === identifier);
+    if (existing) {
+      existing.quantity += item.quantity;
+      items.splice(index, 1);
+    } else items[index] = selection;
+
+    persist();
+    const revisedIndex = items.indexOf(existing ?? selection);
+    content.querySelector(`[data-cart-row="${revisedIndex}"] input`)?.focus({ preventScroll: true });
+    announce(`Gramatura atualizada para ${weight} g.`);
+  }
+
   function show(trigger) {
     render();
     open(trigger);
@@ -176,6 +212,12 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
   });
 
   content.addEventListener('change', event => {
+    const review = event.target.closest('select[data-cart-action="review-weight"]');
+    if (review) {
+      const index = Number(review.closest('[data-cart-row]').dataset.cartRow);
+      reviewSelection(index, Number(review.value));
+      return;
+    }
     const input = event.target.closest('[data-cart-action="quantity"]');
     if (!input) return;
     const index = Number(input.closest('[data-cart-row]').dataset.cartRow);
