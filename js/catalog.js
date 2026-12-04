@@ -1,4 +1,4 @@
-import { escapeHtml, icon, imageMarkup } from './ui.js';
+import { escapeHtml, icon, imageMarkup } from './ui.js?v=0.0.6';
 
 const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const textValue = value => typeof value === 'string' && value.trim().length > 0;
@@ -18,6 +18,7 @@ function validColors(colors, specs) {
   return Array.isArray(colors) && colors.some(listedColor) && colors.every(color => {
     if (!color || !identifier(color.id) || ids.has(color.id) ||
         !textValue(color.label) || !optionalText(color.officialNumber) ||
+        (color.photoPlaceholder !== undefined && !textValue(color.photoPlaceholder)) ||
         (color.thumbnail && !validImage(color.thumbnail)) ||
         typeof color.available !== 'boolean' || !Array.isArray(color.variants)) return false;
     if (!validImage(color.image) && !(color.image === null && !color.thumbnail)) return false;
@@ -38,7 +39,7 @@ function validColors(colors, specs) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.6', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -57,7 +58,9 @@ export async function loadCatalog() {
           !specs.weights.length || new Set(specs.weights).size !== specs.weights.length ||
           !Array.isArray(specs.hooks) || !specs.hooks.every(textValue) || new Set(specs.hooks).size !== specs.hooks.length ||
           (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
-          !validImage(line.logo) || !validImage(line.showcase) || !validColors(line.colors, specs)) {
+          (specs.material !== undefined && !textValue(specs.material)) ||
+          !validImage(line.logo) || (line.showcase !== undefined && !validImage(line.showcase)) ||
+          !validColors(line.colors, specs)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
       }
     }
@@ -90,11 +93,12 @@ export function resolveSelection(lines, { lineId, colorId, weight, hook }) {
   return { ...product, variant };
 }
 
-function renderSpecs({ weights, hooks, lengthCm }) {
-  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}">
+function renderSpecs({ weights, hooks, lengthCm, material }) {
+  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}">
     <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
     ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
     ${lengthCm ? `<li class="line-spec line-spec--length">${icon('ruler')}<span><strong>Comprimento aproximado</strong> <span>${escapeHtml(lengthCm)} cm</span></span></li>` : ''}
+    ${material ? `<li class="line-spec">${icon('layers')}<span><strong>Material</strong> <span>${escapeHtml(material)}</span></span></li>` : ''}
   </ul>`;
 }
 
@@ -105,7 +109,7 @@ function productCard(line, color) {
 
   return `<article class="product-card">
     <button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}">
-      ${photo ? imageMarkup(photo, { lazy: true }) : '<span class="product-card__photo-status">Foto em preparação</span>'}
+      ${photo ? imageMarkup(photo, { lazy: true }) : `<span class="product-card__photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto em preparação')}</span>`}
     </button>
     <div class="product-card__footer">
       <h4 class="product-card__title">${escapeHtml(label)}</h4>
@@ -135,13 +139,13 @@ function lineSection(line) {
       </header>
       <div class="product-grid">${colors.map(color => productCard(line, color)).join('')}</div>
     </div>
-    <figure class="line-photo">
+    ${line.showcase ? `<figure class="line-photo">
       ${imageMarkup(line.showcase, { lazy: true })}
       <svg class="line-photo__edge" viewBox="0 0 1000 16" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path class="line-photo__edge-fill" d="M0 0H1000V2C875 7 695 13 500 13S125 7 0 2Z"/>
         <path class="line-photo__edge-stroke" d="M0 2C125 7 305 13 500 13S875 7 1000 2" vector-effect="non-scaling-stroke"/>
       </svg>
-    </figure>
+    </figure>` : ''}
   </section>`;
 }
 

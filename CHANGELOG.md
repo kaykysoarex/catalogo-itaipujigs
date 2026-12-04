@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.6 — Linha Foguetinho
+
+- Adicionada a seção Foguetinho com logomarca oficial, 12 variações em ordem numérica e atalho em “Nossas linhas”. A Cor 25 permite configuração e orçamento enquanto aguarda a fotografia.
+- Disponibilizadas as gramaturas de 8, 10, 12 e 15 g com anzol 5/0. O banner e o modal exibem o comprimento aproximado de 9 cm e o material sintético.
+- Integradas as 48 combinações ao orçamento compartilhado e à restauração local. O envio pelo WhatsApp segue condicionado ao telefone e às referências comerciais oficiais.
+
 ## v0.0.5 — Restauração e limpeza do carrinho
 
 - O carrinho restaura os itens na chave já usada pelo catálogo, agrupa combinações iguais e ignora registros inválidos ou produtos descontinuados. Configurações antigas de produtos disponíveis podem passar por revisão.

@@ -10,7 +10,7 @@ function option(value, label = value) {
 }
 
 function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) {
-  const { weights: modelWeights, lengthCm } = line.specs;
+  const { weights: modelWeights, lengthCm, material } = line.specs;
   const weights = modelWeights.filter(weight => availableVariants.some(variant => variant.weight === weight));
   const ready = weights.length > 0;
   const pendingDetails = fixedHook ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
@@ -21,7 +21,7 @@ function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) 
           ${imageMarkup(color.image)}
           <span class="product-media__label">${icon('zoom')} Ampliar foto</span>
         </button>
-      </div>` : '<p class="product-photo-status">Foto original em preparação.</p>'}
+      </div>` : `<p class="product-photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto original em preparação.')}</p>`}
       <form class="product-form" data-product-form>
         <p class="product-status" data-product-note aria-live="polite">${canDraft
           ? `${pendingDetails} aguardam confirmação. Você pode guardar a cor e a quantidade no rascunho.`
@@ -40,6 +40,7 @@ function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) 
           </label>
         </div>
         ${lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
+        ${material ? `<p><strong>Material</strong> ${escapeHtml(material)}</p>` : ''}
         <div class="form-field">
           <label for="product-quantity">Quantidade</label>
           <div class="quantity-control">

@@ -2,6 +2,7 @@ const iconPaths = {
   weight: '<path d="M5 9h14l2 11H3L5 9Z"/><circle cx="12" cy="6" r="3"/>',
   hook: '<path d="M12 8v9a4 4 0 0 1-8 0v-2l2 2"/><circle cx="12" cy="5" r="3"/>',
   ruler: '<g transform="rotate(45 12 12)"><rect x="2" y="8" width="20" height="8" rx="1.5"/><path d="M7 8v4m5-4v3m5-3v4"/></g>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5M3 16l9 5 9-5"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   zoom: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M8 10.5h5m-2.5-2.5v5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',

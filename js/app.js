@@ -1,7 +1,7 @@
-import { getColor, loadCatalog, renderCatalog } from './catalog.js';
+import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.6';
 import { initCart } from './cart.js?v=0.0.5';
 import { config } from './config.js';
-import { initProductModal } from './product-modal.js';
+import { initProductModal } from './product-modal.js?v=0.0.6';
 import { whatsappContact } from './whatsapp.js';
 
 function mountHeader() {
