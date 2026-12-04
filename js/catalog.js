@@ -145,11 +145,18 @@ function lineSection(line) {
   </section>`;
 }
 
+function lineShortcut(line) {
+  const identity = validImage(line.logo)
+    ? imageMarkup({ ...line.logo, alt: line.name }, { lazy: true, className: 'line-link__logo' })
+    : `<span class="line-link__label">${escapeHtml(line.name)}</span>`;
+
+  return line.status === 'available'
+    ? `<a class="line-link" href="#linha-${line.id}">${identity}</a>`
+    : `<span class="line-link line-link--pending">${identity}<span class="line-link__status">Em breve</span></span>`;
+}
+
 export function renderCatalog(lines, navigation, sections) {
   const lineList = [...lines.values()];
-  navigation.innerHTML = lineList.map(line => line.status === 'available'
-    ? `<a class="line-link" href="#linha-${line.id}"><span class="line-link__label">${escapeHtml(line.name)}</span></a>`
-    : `<span class="line-link line-link--pending"><span class="line-link__label">${escapeHtml(line.name)}</span><span class="line-link__status">Em breve</span></span>`
-  ).join('');
+  navigation.innerHTML = lineList.map(lineShortcut).join('');
   sections.innerHTML = lineList.filter(line => line.status === 'available').map(lineSection).join('');
 }

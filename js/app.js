@@ -86,11 +86,47 @@ function mountContacts() {
   }
 }
 
+function mountLineNavigation(navigation, sections) {
+  const destination = document.getElementById(window.location.hash.slice(1));
+  if (destination?.parentElement === sections) destination.scrollIntoView({ behavior: 'instant' });
+
+  const links = new Map([...navigation.querySelectorAll('a.line-link')].map(link => [link.hash.slice(1), link]));
+  if (!links.size || !('IntersectionObserver' in window)) return;
+
+  const header = document.querySelector('.site-header');
+  let observer;
+  let activeLink;
+
+  function observeLines() {
+    observer?.disconnect();
+    const visible = new Set();
+    const height = Math.max(1, window.innerHeight);
+    const point = Math.min(height - 1, Math.max(header.offsetHeight + 16, Math.floor(height / 3)));
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target.id);
+        else visible.delete(entry.target.id);
+      }
+      const nextLink = links.get(visible.values().next().value);
+      if (activeLink === nextLink) return;
+      activeLink?.removeAttribute('aria-current');
+      nextLink?.setAttribute('aria-current', 'location');
+      activeLink = nextLink;
+    }, { rootMargin: `-${point}px 0px -${height - point - 1}px 0px` });
+    for (const section of sections.children) observer.observe(section);
+  }
+
+  observeLines();
+  window.addEventListener('resize', observeLines, { passive: true });
+}
+
 async function startCatalog(sections, cart, showProduct) {
   const status = document.querySelector('#catalog-status');
   try {
     const lines = await loadCatalog();
-    renderCatalog(lines, document.querySelector('#line-nav'), sections);
+    const navigation = document.querySelector('#line-nav');
+    renderCatalog(lines, navigation, sections);
+    mountLineNavigation(navigation, sections);
     cart.setLines(lines);
     status.hidden = true;
     sections.addEventListener('click', event => {

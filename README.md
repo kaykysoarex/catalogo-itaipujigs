@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.2 — Seleção comercial da Micro Pérola**
+**v0.0.3 — Navegação contínua do catálogo**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola tem 12 cores e 48 combinações de gramatura. Nove cores apresentam as fotografias originais e três aguardam foto. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
@@ -34,7 +34,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 ## Cadastrar linhas e cores
 
 1. Salve os arquivos fornecidos em `assets/originals/`. Coloque os arquivos web nas pastas de logotipos, banners e produtos que correspondem à linha. Cada objeto de imagem tem `src` com caminho relativo à raiz do site, `width` e `height` com dimensões reais em pixels e `alt` com texto alternativo descritivo.
-2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo para a linha, preencha `name`, `logo`, `showcase`, `specs.weights`, `specs.hooks` e `colors`. Use letras minúsculas sem acento, números e hífens nos identificadores. Mantenha `status` como `pending` até que a linha possa ser exibida. Use `available` para ativá-la.
+2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo com letras minúsculas sem acento, números e hífens. Mantenha `status` como `pending` até ter `name`, `logo`, `showcase`, `specs.weights`, `specs.hooks` e `colors`. Enquanto estiver pendente, a linha aparece em “Nossas linhas” com “Em breve” e sua logomarca, quando cadastrada. Ao definir `available`, a linha ganha uma seção vertical na ordem do JSON e um link `#linha-<id>`. O orçamento é compartilhado entre as linhas.
 3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto entra na grade e no contador quando `available` for `true`, com um aviso no lugar da foto.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 

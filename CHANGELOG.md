@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.3 — Navegação contínua do catálogo
+
+- Substituídos os atalhos textuais de “Nossas linhas” por cards com as logomarcas oficiais cadastradas. Linhas pendentes exibem “Em breve” e usam o nome enquanto aguardam a logomarca.
+- Mantidas todas as linhas disponíveis na mesma página, na ordem do cadastro. A navegação por âncoras respeita o cabeçalho fixo e a preferência por movimento reduzido. O atalho da linha visualizada recebe destaque.
+
 ## v0.0.2 — Seleção comercial da Micro Pérola
 
 - Cadastradas 48 combinações de gramatura e anzol em 12 cores. As referências comerciais seguem pendentes e o WhatsApp só libera itens com código confirmado.
