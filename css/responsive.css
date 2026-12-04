@@ -39,6 +39,17 @@
   }
 }
 
+@media (30rem <= width < 48rem) {
+  .line-banner--with-badge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line-banner--with-badge .line-banner__content {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
 @media (min-width: 42rem) {
   .line-photo img {
     aspect-ratio: 2.9;
@@ -169,6 +180,12 @@
   .line-specs--with-material {
     grid-template-columns: repeat(4, minmax(0, max-content));
     gap: 0.55rem clamp(0.75rem, 2.2vw, 2.5rem);
+  }
+}
+
+@media (60rem <= width < 75rem) {
+  .line-banner--with-badge .line-specs--with-material {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

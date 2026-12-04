@@ -149,6 +149,30 @@
   object-fit: contain;
 }
 
+.line-banner__branding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.line-banner__badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: clamp(4.25rem, 11vw, 6rem);
+  aspect-ratio: 1;
+  padding: 0.3rem;
+  border-radius: 50%;
+  background: var(--olive-surface);
+}
+
+.line-banner__badge img {
+  inline-size: 100%;
+  block-size: auto;
+  object-fit: contain;
+}
+
 .line-banner__title {
   font-family: var(--font-display);
   font-style: italic;

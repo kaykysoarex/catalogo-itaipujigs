@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.9 — Linha Peninha
+
+- Adicionada a seção Peninha após Foguetinho, com atalho em “Nossas linhas”, logomarca oficial e selo Bucktail no banner.
+- Cadastradas 12 cores com “Foto em breve” e 48 combinações disponíveis no orçamento compartilhado. As opções são 8, 10, 12 e 15 g com anzol 5/0.
+- Exibidos o comprimento aproximado de 10 cm e o material Bucktail natural no banner e nos detalhes das cores.
+
 ## v0.0.8 — Logomarca do Foguetinho
 
 - Aplicada a logomarca em PNG transparente no banner do Foguetinho e no atalho em “Nossas linhas”.

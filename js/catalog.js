@@ -39,7 +39,7 @@ function validColors(colors, specs) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.8', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.9', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -60,6 +60,7 @@ export async function loadCatalog() {
           (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
           (specs.material !== undefined && !textValue(specs.material)) ||
           !validImage(line.logo) || (line.showcase !== undefined && !validImage(line.showcase)) ||
+          (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
           !validColors(line.colors, specs)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
       }
@@ -121,9 +122,20 @@ function productCard(line, color) {
 function lineSection(line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
+  const { materialBadge } = line;
+  const logo = imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' });
+  const branding = materialBadge
+    ? `<div class="line-banner__branding">
+        ${logo}
+        <span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>
+      </div>`
+    : logo;
+  const description = colors.some(color => color.image)
+    ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
+    : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
-    <header class="line-banner">
-      ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
+    <header class="line-banner${materialBadge ? ' line-banner--with-badge' : ''}">
+      ${branding}
       <div class="line-banner__content">
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
         ${renderSpecs(line.specs)}
@@ -133,7 +145,7 @@ function lineSection(line) {
       <header class="line-colors__header">
         <div>
           <h3 class="line-colors__title">Variações de cores</h3>
-          <p class="line-colors__description">Selecione uma cor para ver a isca de perto e montar sua solicitação.</p>
+          <p class="line-colors__description">${description}</p>
         </div>
         <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}</p>
       </header>
