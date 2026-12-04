@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.10 — Destaque do selo Bucktail
+
+- Ampliado o selo Bucktail no cabeçalho da Peninha e alinhado à direita, com inclinação de 30° e um brilho oliva suave.
+- Organizado o banner em duas fileiras em telas menores e com o selo à direita das especificações em telas largas.
+
 ## v0.0.9 — Linha Peninha
 
 - Adicionada a seção Peninha após Foguetinho, com atalho em “Nossas linhas”, logomarca oficial e selo Bucktail no banner.

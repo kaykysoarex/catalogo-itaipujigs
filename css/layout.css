@@ -149,28 +149,38 @@
   object-fit: contain;
 }
 
-.line-banner__branding {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: clamp(0.65rem, 1.2vw, 1rem);
+.line-banner--with-badge {
+  column-gap: clamp(0.75rem, 2vw, 1.6rem);
+}
+
+.line-banner--with-badge > .line-banner__logo {
+  grid-area: logo;
+}
+
+.line-banner--with-badge > .line-banner__content {
+  grid-area: content;
 }
 
 .line-banner__badge {
   display: grid;
-  flex: none;
+  grid-area: badge;
+  justify-self: end;
   place-items: center;
-  inline-size: clamp(4.25rem, 11vw, 6rem);
+  inline-size: clamp(5.5rem, 13.5vw, 8rem);
   aspect-ratio: 1;
-  padding: 0.3rem;
+  padding: clamp(0.25rem, 0.65vw, 0.5rem);
   border-radius: 50%;
   background: var(--olive-surface);
+  box-shadow:
+    0 0 0.55rem color-mix(in srgb, var(--olive-light) 40%, transparent),
+    0 0 1.35rem color-mix(in srgb, var(--olive) 54%, transparent);
 }
 
 .line-banner__badge img {
   inline-size: 100%;
   block-size: auto;
   object-fit: contain;
+  transform: rotate(30deg);
 }
 
 .line-banner__title {

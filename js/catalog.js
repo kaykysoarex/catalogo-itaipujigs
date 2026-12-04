@@ -123,23 +123,17 @@ function lineSection(line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
   const { materialBadge } = line;
-  const logo = imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' });
-  const branding = materialBadge
-    ? `<div class="line-banner__branding">
-        ${logo}
-        <span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>
-      </div>`
-    : logo;
   const description = colors.some(color => color.image)
     ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
     : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
     <header class="line-banner${materialBadge ? ' line-banner--with-badge' : ''}">
-      ${branding}
+      ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
       <div class="line-banner__content">
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
         ${renderSpecs(line.specs)}
       </div>
+      ${materialBadge ? `<span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>` : ''}
     </header>
     <div class="line-colors">
       <header class="line-colors__header">
