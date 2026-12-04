@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.10 — Destaque do selo Bucktail**
+**v0.0.11 — Alinhamento do selo Bucktail**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho e Peninha têm 12 cores e 48 combinações de gramatura por modelo. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11 e as fotografias da Peninha estão pendentes. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 

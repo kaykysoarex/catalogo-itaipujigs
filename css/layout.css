@@ -180,7 +180,6 @@
   inline-size: 100%;
   block-size: auto;
   object-fit: contain;
-  transform: rotate(30deg);
 }
 
 .line-banner__title {

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.11 — Alinhamento do selo Bucktail
+
+- O selo Bucktail voltou à posição reta no cabeçalho da Peninha.
+
 ## v0.0.10 — Destaque do selo Bucktail
 
 - Ampliado o selo Bucktail no cabeçalho da Peninha e alinhado à direita, com inclinação de 30° e um brilho oliva suave.
