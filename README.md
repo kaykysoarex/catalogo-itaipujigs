@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.6 — Linha Foguetinho**
+**v0.0.7 — Fotografias da Micro Pérola**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola e o Foguetinho têm 12 cores e 48 combinações de gramatura por modelo. A Micro Pérola possui nove cores fotografadas e o Foguetinho possui onze. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola e o Foguetinho têm 12 cores e 48 combinações de gramatura por modelo. A Micro Pérola tem as 12 cores fotografadas e o Foguetinho tem 11. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -52,7 +52,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
 - A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
-- Solicite ao fabricante os códigos comerciais de cada cor e gramatura e as fotos individuais originais das cores 16, 19 e 45 da Micro Pérola e 25 do Foguetinho. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
+- Solicite ao fabricante os códigos comerciais de cada cor e gramatura e a fotografia original da Cor 25 do Foguetinho. Solicite fotos, logos e especificações antes de ativar Peninha e Vyper.
 
 ## Preparar publicação na Vercel
 

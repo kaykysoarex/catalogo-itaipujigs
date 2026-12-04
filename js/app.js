@@ -1,4 +1,4 @@
-import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.6';
+import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.7';
 import { initCart } from './cart.js?v=0.0.5';
 import { config } from './config.js';
 import { initProductModal } from './product-modal.js?v=0.0.6';

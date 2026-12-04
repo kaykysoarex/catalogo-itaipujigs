@@ -387,7 +387,18 @@
           "label": "Cor 16",
           "officialNumber": "16",
           "description": "Laranja",
-          "image": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-16.webp",
+            "alt": "Isca Micro Pérola Cor 16 com cabeça e fibras laranja",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-16-thumb.webp",
+            "alt": "Isca Micro Pérola Cor 16 com cabeça e fibras laranja",
+            "width": 560,
+            "height": 420
+          },
           "available": true,
           "variants": [
             {
@@ -421,7 +432,18 @@
           "label": "Cor 19",
           "officialNumber": "19",
           "description": "Azul",
-          "image": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-19.webp",
+            "alt": "Isca Micro Pérola Cor 19 com cabeça e fibras azuis e amarração verde-limão",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-19-thumb.webp",
+            "alt": "Isca Micro Pérola Cor 19 com cabeça e fibras azuis e amarração verde-limão",
+            "width": 560,
+            "height": 420
+          },
           "available": true,
           "variants": [
             {
@@ -455,7 +477,18 @@
           "label": "Cor 45",
           "officialNumber": "45",
           "description": "Rosa e verde-limão",
-          "image": null,
+          "image": {
+            "src": "assets/produtos/perola/cor-45.webp",
+            "alt": "Isca Micro Pérola Cor 45 com cabeça bicolor e fibras verde-limão e rosa",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/perola/cor-45-thumb.webp",
+            "alt": "Isca Micro Pérola Cor 45 com cabeça bicolor e fibras verde-limão e rosa",
+            "width": 560,
+            "height": 420
+          },
           "available": true,
           "variants": [
             {

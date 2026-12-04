@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.7 — Fotografias da Micro Pérola
+
+- Adicionadas aos cards e aos detalhes as fotografias originais das cores 16 (laranja), 19 (azul com amarração verde-limão) e 45 (verde-limão e rosa).
+
 ## v0.0.6 — Linha Foguetinho
 
 - Adicionada a seção Foguetinho com logomarca oficial, 12 variações em ordem numérica e atalho em “Nossas linhas”. A Cor 25 permite configuração e orçamento enquanto aguarda a fotografia.
