@@ -1,5 +1,5 @@
 import { getColor, loadCatalog, renderCatalog } from './catalog.js';
-import { initCart } from './cart.js?v=0.0.4';
+import { initCart } from './cart.js?v=0.0.5';
 import { config } from './config.js';
 import { initProductModal } from './product-modal.js';
 import { whatsappContact } from './whatsapp.js';
@@ -137,6 +137,7 @@ async function startCatalog(sections, cart, showProduct) {
       if (product) showProduct(product, trigger);
     });
   } catch (error) {
+    cart.setLines(null);
     status.textContent = 'Não foi possível carregar o catálogo. Atualize a página para tentar novamente.';
     status.hidden = false;
     console.error(error);

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.5 — Restauração e limpeza do carrinho
+
+- O carrinho restaura os itens na chave já usada pelo catálogo, agrupa combinações iguais e ignora registros inválidos ou produtos descontinuados. Configurações antigas de produtos disponíveis podem passar por revisão.
+- Quantidades válidas são salvas durante a digitação, inclusive quando o cliente recarrega a página com o campo ainda em foco.
+- O botão “Limpar carrinho” pede confirmação. Abrir o WhatsApp mantém o rascunho salvo no navegador.
+
 ## v0.0.4 — Acesso flutuante ao orçamento
 
 - Adicionado o botão “Meu carrinho” para acessar a solicitação existente, com contador sincronizado com o cabeçalho e visibilidade restaurada pelos itens salvos.

@@ -3,37 +3,40 @@ export function isQuantity(value) {
 }
 
 function isStoredItem(item) {
-  return item && typeof item.lineId === 'string' && typeof item.colorId === 'string' &&
+  return item && typeof item.lineId === 'string' && item.lineId.trim() !== '' &&
+    typeof item.colorId === 'string' && item.colorId.trim() !== '' &&
     (item.weight === null || (Number.isFinite(item.weight) && item.weight > 0)) &&
-    (item.hook === null || typeof item.hook === 'string') && isQuantity(item.quantity);
+    (item.hook === null || (typeof item.hook === 'string' && item.hook.trim() !== '')) &&
+    isQuantity(item.quantity);
 }
 
 export function selectionKey({ lineId, colorId, weight, hook }) {
   return JSON.stringify([lineId, colorId, weight, hook]);
 }
 
-export function loadDraft(key) {
+export function loadDraft(key, acceptsItem = () => true) {
+  let stored;
   try {
-    const stored = JSON.parse(localStorage.getItem(key));
-    if (!Array.isArray(stored)) return { items: [], persistent: true };
-
-    const itemsBySelection = new Map();
-    let total = 0;
-    for (const item of stored.filter(isStoredItem)) {
-      if (!isQuantity(total + item.quantity)) continue;
-
-      const { lineId, colorId, weight, hook, quantity } = item;
-      const identifier = selectionKey(item);
-      const existing = itemsBySelection.get(identifier);
-      if (existing) existing.quantity += quantity;
-      else itemsBySelection.set(identifier, { lineId, colorId, weight, hook, quantity });
-      total += quantity;
-    }
-
-    return { items: [...itemsBySelection.values()], persistent: true };
+    stored = JSON.parse(localStorage.getItem(key));
   } catch (error) {
     return { items: [], persistent: error instanceof SyntaxError };
   }
+  if (!Array.isArray(stored)) return { items: [], persistent: true };
+
+  const itemsBySelection = new Map();
+  let total = 0;
+  for (const item of stored) {
+    if (!isStoredItem(item) || !acceptsItem(item) || !isQuantity(total + item.quantity)) continue;
+
+    const { lineId, colorId, weight, hook, quantity } = item;
+    const identifier = selectionKey(item);
+    const existing = itemsBySelection.get(identifier);
+    if (existing) existing.quantity += quantity;
+    else itemsBySelection.set(identifier, { lineId, colorId, weight, hook, quantity });
+    total += quantity;
+  }
+
+  return { items: [...itemsBySelection.values()], persistent: true };
 }
 
 export function saveDraft(key, items) {

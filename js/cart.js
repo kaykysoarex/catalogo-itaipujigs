@@ -1,5 +1,5 @@
-import { colorLabel, resolveSelection, soleHook } from './catalog.js';
-import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js';
+import { colorLabel, getColor, resolveSelection, soleHook } from './catalog.js';
+import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.5';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.4';
 import { prepareWhatsApp } from './whatsapp.js';
 
@@ -79,17 +79,19 @@ function renderCart(entries, itemTotal, delivery, persistent) {
       <div class="cart-summary"><span>Total de iscas</span><strong data-cart-total>${new Intl.NumberFormat('pt-BR').format(itemTotal)}</strong></div>
       ${deliveryNote}
       ${sendControl}
-      ${entries.length ? '<button class="cart-clear" type="button" data-cart-action="clear">Limpar solicitação</button>' : ''}
+      ${entries.length ? '<button class="cart-clear" type="button" data-cart-action="clear">Limpar carrinho</button>' : ''}
     </footer>`;
 }
 
 export function initCart({ dialog, content, config, announce, counters, cartButtons }) {
-  let { items, persistent } = loadDraft(config.storageKey);
-  let lines = new Map();
+  let items = [];
+  let persistent = true;
+  let hasUnstoredChanges = false;
+  let lines;
   const headerButton = Array.from(cartButtons).find(button => !button.hasAttribute('data-cart-when-filled'));
   const open = mountDialog(dialog, headerButton);
 
-  function updateCounters() {
+  function refreshCart(refreshDialog = true) {
     const count = totalUnits(items);
     counters.forEach(counter => { counter.textContent = count; });
     const units = unitsLabel(count);
@@ -97,10 +99,11 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
       button.setAttribute('aria-label', `${button.dataset.cartLabel ?? 'Solicitação de orçamento'}, ${units}`);
       if (button.hasAttribute('data-cart-when-filled')) button.toggleAttribute('hidden', count === 0);
     });
+    if (refreshDialog && dialog.open) render();
   }
 
   function entriesForQuote() {
-    return items.map(item => ({ item, ...resolveSelection(lines, item) }));
+    return items.map(item => ({ item, ...(lines && resolveSelection(lines, item)) }));
   }
 
   function render() {
@@ -111,13 +114,28 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
 
   function persist(refreshDialog = true) {
     persistent = saveDraft(config.storageKey, items);
-    updateCounters();
-    if (refreshDialog && dialog.open) render();
+    hasUnstoredChanges = !persistent;
+    refreshCart(refreshDialog);
+  }
+
+  function isAvailableProduct({ lineId, colorId }) {
+    const color = getColor(lines, lineId, colorId)?.color;
+    return color?.available && (!color.variants.length || color.variants.some(option => option.available));
+  }
+
+  function restoreDraft() {
+    if (!hasUnstoredChanges) {
+      const draft = loadDraft(config.storageKey, lines ? isAvailableProduct : undefined);
+      persistent = draft.persistent;
+      if (persistent) items = draft.items;
+    }
+    if (!persistent && lines) items = items.filter(isAvailableProduct);
+    refreshCart();
   }
 
   function setLines(catalog) {
     lines = catalog;
-    if (dialog.open) render();
+    restoreDraft();
   }
 
   function add(item) {
@@ -166,14 +184,18 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
     const row = content.querySelector(`[data-cart-row="${index}"]`);
     const input = row.querySelector('input');
     if (!isQuantity(quantity) || !isQuantity(totalUnits(items) - item.quantity + quantity)) {
-      input.value = item.quantity;
-      reportQuantityError();
+      if (action !== 'input') {
+        input.value = item.quantity;
+        reportQuantityError();
+      }
       return;
     }
-    item.quantity = quantity;
-    persist(false);
+    if (item.quantity !== quantity) {
+      item.quantity = quantity;
+      persist(false);
+    }
 
-    input.value = quantity;
+    if (action !== 'input') input.value = quantity;
     const decrease = row.querySelector('[data-cart-action="decrease"]');
     const increase = row.querySelector('[data-cart-action="increase"]');
     decrease.disabled = quantity === 1;
@@ -195,10 +217,11 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
 
     const action = control.dataset.cartAction;
     if (action === 'clear') {
+      if (!window.confirm('Remover todos os itens do carrinho?')) return;
       items = [];
       persist();
       content.querySelector('.dialog-close').focus();
-      announce('Solicitação limpa.');
+      announce('Carrinho limpo.');
       return;
     }
 
@@ -216,26 +239,29 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
     }
   });
 
-  content.addEventListener('change', event => {
-    const review = event.target.closest('select[data-cart-action="review-weight"]');
-    if (review) {
-      const index = Number(review.closest('[data-cart-row]').dataset.cartRow);
-      reviewSelection(index, Number(review.value));
-      return;
-    }
+  function editQuantity(event) {
     const input = event.target.closest('[data-cart-action="quantity"]');
     if (!input) return;
     const index = Number(input.closest('[data-cart-row]').dataset.cartRow);
-    changeQuantity(index, input.valueAsNumber, 'quantity');
+    changeQuantity(index, input.valueAsNumber, event.type);
+  }
+
+  content.addEventListener('input', editQuantity);
+  content.addEventListener('change', event => {
+    const review = event.target.closest('select[data-cart-action="review-weight"]');
+    if (!review) {
+      editQuantity(event);
+      return;
+    }
+    const index = Number(review.closest('[data-cart-row]').dataset.cartRow);
+    reviewSelection(index, Number(review.value));
   });
 
   window.addEventListener('storage', event => {
-    if (event.key !== config.storageKey && event.key !== null) return;
-    ({ items, persistent } = loadDraft(config.storageKey));
-    updateCounters();
-    if (dialog.open) render();
+    if (lines === undefined || (event.key !== config.storageKey && event.key !== null)) return;
+    restoreDraft();
   });
 
-  updateCounters();
+  refreshCart();
   return { add, setLines, show };
 }

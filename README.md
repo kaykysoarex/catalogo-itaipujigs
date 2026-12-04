@@ -1,12 +1,12 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.4 — Acesso flutuante ao orçamento**
+**v0.0.5 — Restauração e limpeza do carrinho**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola tem 12 cores e 48 combinações de gramatura. Nove cores apresentam as fotografias originais e três aguardam foto. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
-O botão flutuante “Meu carrinho” exibe o mesmo total do cabeçalho quando há itens na solicitação e abre o painel de orçamento existente.
+O botão flutuante “Meu carrinho” exibe o mesmo total do cabeçalho quando há itens na solicitação e abre o painel de orçamento existente. Adições, alterações e remoções são salvas automaticamente na chave `itaipu-jigs:quote:v1`. Ao reabrir o catálogo no mesmo navegador, o carrinho agrupa combinações iguais, ignora registros inválidos e produtos descontinuados e indica configurações antigas que precisam de revisão. O rascunho continua salvo ao abrir o WhatsApp. “Limpar carrinho” solicita confirmação.
 
 ## Abrir localmente
 
@@ -65,5 +65,5 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 
 - Confira as larguras de 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920 px. Revise o enquadramento, as áreas de toque, a navegação, o painel e a ausência de rolagem horizontal.
 - Abra cada cor, amplie a imagem e verifique teclado, Escape e retorno de foco. Confira o console e o carregamento do JSON e das fotos.
-- Salve a mesma cor duas vezes, edite a quantidade, recarregue a página, remova um item e limpe a lista. Com dados oficiais de teste autorizados, adicione a mesma cor em combinações distintas e confira as referências na mensagem preparada.
+- Salve a mesma cor duas vezes, edite a quantidade, recarregue a página, feche e reabra o navegador e remova um item. Cancele e confirme a limpeza em tentativas separadas. Com uma configuração isolada de teste, confira a abertura do WhatsApp e a lista ao voltar ao catálogo.
 - Compare os originais com os arquivos recebidos sempre que atualizar acervo ou imagens otimizadas.
