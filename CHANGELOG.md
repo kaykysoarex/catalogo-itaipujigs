@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.4 — Acesso flutuante ao orçamento
+
+- Adicionado o botão “Meu carrinho” para acessar a solicitação existente, com contador sincronizado com o cabeçalho e visibilidade restaurada pelos itens salvos.
+- Posicionado o botão no centro inferior do mobile e à direita no desktop, com área segura e espaço no fim da página. O atalho fica oculto enquanto o menu ou um diálogo estiver aberto.
+
 ## v0.0.3 — Navegação contínua do catálogo
 
 - Substituídos os atalhos textuais de “Nossas linhas” por cards com as logomarcas oficiais cadastradas. Linhas pendentes exibem “Em breve” e usam o nome enquanto aguardam a logomarca.

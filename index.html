@@ -16,13 +16,13 @@
   <meta property="og:image:height" content="1008">
   <meta property="og:image:alt" content="Pescador com camisa da Itaipu Jigs, segurando um tucunaré com uma isca artesanal.">
   <link rel="icon" href="./assets/logos/itaipu-jigs.webp" type="image/webp">
-  <link rel="stylesheet" href="./css/variables.css?v=0.0.2-header">
+  <link rel="stylesheet" href="./css/variables.css?v=0.0.4">
   <link rel="stylesheet" href="./css/base.css?v=0.0.2-header">
   <link rel="stylesheet" href="./css/layout.css?v=0.0.3">
-  <link rel="stylesheet" href="./css/components.css?v=0.0.3">
+  <link rel="stylesheet" href="./css/components.css?v=0.0.4">
   <link rel="stylesheet" href="./css/responsive.css?v=0.0.2-header">
   <link rel="stylesheet" href="./css/hero.css?v=0.0.1-primeira-dobra">
-  <script type="module" src="./js/app.js?v=0.0.3"></script>
+  <script type="module" src="./js/app.js?v=0.0.4"></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -33,6 +33,11 @@
     <symbol id="icon-clipboard" viewBox="0 0 24 24">
       <path d="M9 5H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3M9 12h6m-6 4h6"/>
       <rect x="9" y="2" width="6" height="6" rx="1.4"/>
+    </symbol>
+    <symbol id="icon-cart" viewBox="0 0 24 24">
+      <path d="M2.5 4h2.25l2.6 9.6a1.6 1.6 0 0 0 1.55 1.18h8.35a1.6 1.6 0 0 0 1.54-1.17L20.5 7H5.57"/>
+      <circle cx="9.75" cy="19" r="1.5"/>
+      <circle cx="17" cy="19" r="1.5"/>
     </symbol>
     <symbol id="icon-arrow-down" viewBox="0 0 24 24">
       <path d="M12 5v14m-5-5 5 5 5-5"/>
@@ -139,6 +144,11 @@
     </div>
   </main>
 
+  <button class="button button--primary floating-cart" type="button" data-cart-open data-cart-when-filled data-cart-label="Meu carrinho" aria-controls="cart-dialog" aria-haspopup="dialog" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#icon-cart"/></svg>
+    <span>Meu carrinho</span>
+    <span class="budget-count" data-cart-count aria-hidden="true">0</span>
+  </button>
   <footer class="site-footer" id="contato">
     <div class="shell">
       <div class="footer-main">

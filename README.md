@@ -1,10 +1,12 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.3 — Navegação contínua do catálogo**
+**v0.0.4 — Acesso flutuante ao orçamento**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola tem 12 cores e 48 combinações de gramatura. Nove cores apresentam as fotografias originais e três aguardam foto. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
+
+O botão flutuante “Meu carrinho” exibe o mesmo total do cabeçalho quando há itens na solicitação e abre o painel de orçamento existente.
 
 ## Abrir localmente
 

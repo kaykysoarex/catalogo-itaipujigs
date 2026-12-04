@@ -1,5 +1,5 @@
 import { getColor, loadCatalog, renderCatalog } from './catalog.js';
-import { initCart } from './cart.js';
+import { initCart } from './cart.js?v=0.0.4';
 import { config } from './config.js';
 import { initProductModal } from './product-modal.js';
 import { whatsappContact } from './whatsapp.js';

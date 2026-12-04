@@ -6,7 +6,7 @@ const iconPaths = {
   zoom: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M8 10.5h5m-2.5-2.5v5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
-  cart: '<path d="M2.5 4h2.25l2.6 9.6a1.6 1.6 0 0 0 1.55 1.18h8.35a1.6 1.6 0 0 0 1.54-1.17L20.5 7H5.57"/><circle cx="9.75" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+  cart: '<use href="#icon-cart"/>',
   bag: '<path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 9V6a3 3 0 1 1 6 0v3"/>',
   whatsapp: '<path d="M12 22a10 10 0 1 0-8.7-5L2 22l5-1.3A10 10 0 0 0 12 22Z"/><path d="M9 7c-1.3-.4-2 1.2-1.8 2.4.3 2.7 4.4 6.7 7.4 7 1.1.2 2.4-.6 2.3-1.6l-2.5-1.5c-.3-.2-.6 0-.9.5-.2.3-.5.4-.8.3-1.3-.5-2.5-1.5-3.1-2.8-.2-.4-.1-.7.2-.9.4-.3.6-.6.4-.9L9 7Z"/>',
 };
@@ -32,7 +32,7 @@ export function dialogHeader({ id, title, kicker, closeLabel }) {
   return `<header class="dialog-header"><div><p class="dialog-kicker">${escapeHtml(kicker)}</p><h2 id="${id}">${escapeHtml(title)}</h2></div><button type="button" class="icon-button dialog-close" data-close-dialog aria-label="${escapeHtml(closeLabel)}">${icon('close')}</button></header>`;
 }
 
-export function mountDialog(dialog) {
+export function mountDialog(dialog, fallbackFocus) {
   let opener;
 
   dialog.addEventListener('click', event => {
@@ -48,7 +48,9 @@ export function mountDialog(dialog) {
   });
 
   dialog.addEventListener('close', () => {
-    if (!dialog.open && opener?.isConnected) opener.focus({ preventScroll: true });
+    if (dialog.open) return;
+    const target = opener?.isConnected && !opener.hidden ? opener : fallbackFocus;
+    target?.focus({ preventScroll: true });
   });
 
   return trigger => {

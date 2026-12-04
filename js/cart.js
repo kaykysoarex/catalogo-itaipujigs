@@ -1,6 +1,6 @@
 import { colorLabel, resolveSelection, soleHook } from './catalog.js';
 import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js';
-import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js';
+import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.4';
 import { prepareWhatsApp } from './whatsapp.js';
 
 function totalUnits(items) {
@@ -86,12 +86,17 @@ function renderCart(entries, itemTotal, delivery, persistent) {
 export function initCart({ dialog, content, config, announce, counters, cartButtons }) {
   let { items, persistent } = loadDraft(config.storageKey);
   let lines = new Map();
-  const open = mountDialog(dialog);
+  const headerButton = Array.from(cartButtons).find(button => !button.hasAttribute('data-cart-when-filled'));
+  const open = mountDialog(dialog, headerButton);
 
   function updateCounters() {
     const count = totalUnits(items);
     counters.forEach(counter => { counter.textContent = count; });
-    cartButtons.forEach(button => button.setAttribute('aria-label', `Solicitação de orçamento, ${unitsLabel(count)}`));
+    const units = unitsLabel(count);
+    cartButtons.forEach(button => {
+      button.setAttribute('aria-label', `${button.dataset.cartLabel ?? 'Solicitação de orçamento'}, ${units}`);
+      if (button.hasAttribute('data-cart-when-filled')) button.toggleAttribute('hidden', count === 0);
+    });
   }
 
   function entriesForQuote() {
