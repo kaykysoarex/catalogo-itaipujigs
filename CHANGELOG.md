@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.8 — Logomarca do Foguetinho
+
+- Aplicada a logomarca em PNG transparente no banner do Foguetinho e no atalho em “Nossas linhas”.
+
 ## v0.0.7 — Fotografias da Micro Pérola
 
 - Adicionadas aos cards e aos detalhes as fotografias originais das cores 16 (laranja), 19 (azul com amarração verde-limão) e 45 (verde-limão e rosa).

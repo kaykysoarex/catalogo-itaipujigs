@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.7 — Fotografias da Micro Pérola**
+**v0.0.8 — Logomarca do Foguetinho**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Micro Pérola e o Foguetinho têm 12 cores e 48 combinações de gramatura por modelo. A Micro Pérola tem as 12 cores fotografadas e o Foguetinho tem 11. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
