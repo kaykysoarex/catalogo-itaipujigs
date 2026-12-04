@@ -1,7 +1,7 @@
-import { colorLabel, getColor, resolveSelection, soleHook } from './catalog.js';
-import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.5';
+import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.12';
+import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.4';
-import { prepareWhatsApp } from './whatsapp.js';
+import { prepareWhatsApp } from './whatsapp.js?v=0.0.12';
 
 function totalUnits(items) {
   return items.reduce((total, item) => total + item.quantity, 0);
@@ -29,17 +29,18 @@ function reviewWeights({ line, color, variant }) {
 }
 
 function renderCartItem(entry, index) {
-  const { item, line, color } = entry;
+  const { item, line, color, version } = entry;
   const title = color ? colorLabel(color) : 'Variação indisponível';
-  const accessibleTitle = escapeHtml(title);
+  const accessibleTitle = escapeHtml(version ? `${title}, ${line.name} ${version.name}` : title);
+  const model = line ? `Linha ${line.name}${version ? ` — ${version.name}` : ''}` : 'Item salvo';
   const photo = color?.thumbnail ?? color?.image;
   const weights = reviewWeights(entry);
 
   return `<li class="cart-item" data-cart-row="${index}">
     ${photo ? imageMarkup(photo, { className: 'cart-item__image' }) : ''}
     <div class="cart-item__info">
-      <p class="cart-item__line">${line ? `Linha ${escapeHtml(line.name)}` : 'Item salvo'}</p>
-      <h3>${accessibleTitle}</h3>
+      <p class="cart-item__line">${escapeHtml(model)}</p>
+      <h3>${escapeHtml(title)}</h3>
       <p class="cart-item__spec">${weights.length
         ? `${item.weight ? `Gramatura anterior: ${item.weight} g. ` : ''}Revise a configuração deste item.`
         : escapeHtml(entryDetails(entry))}</p>
@@ -118,9 +119,9 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
     refreshCart(refreshDialog);
   }
 
-  function isAvailableProduct({ lineId, colorId }) {
-    const color = getColor(lines, lineId, colorId)?.color;
-    return color?.available && (!color.variants.length || color.variants.some(option => option.available));
+  function isAvailableProduct(item) {
+    const { color, version } = resolveSelection(lines, item);
+    return color?.available && ((!version && !color.variants.length) || color.variants.some(option => option.available));
   }
 
   function restoreDraft() {

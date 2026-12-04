@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.11 — Alinhamento do selo Bucktail**
+**v0.0.12 — Linha Apelação**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho e Peninha têm 12 cores e 48 combinações de gramatura por modelo. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11 e as fotografias da Peninha estão pendentes. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha e Apelação têm 12 cores cada. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11, a Apelação tem sete e as fotografias da Peninha estão pendentes. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade, com seleção de versão para a Apelação. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -42,6 +42,10 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as 12 cores da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento. A linha Vyper está cadastrada como pendente.
 
+A Apelação oferece as versões Chavantes e Itaipu com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
+
+Cadastre versões em `line.versions`, cada uma com `id` estável e `name` para exibição. Garateias específicas podem ser registradas em `version.trebleHooks` usando opções de `specs.trebleHooks`. Em `color.versionOverrides`, uma entrada com `versionId` pode substituir `variants` ou `image` e `thumbnail` daquela cor na versão indicada. O catálogo usa os dados gerais da cor quando a entrada correspondente estiver ausente. A versão integra a identificação dos itens salvos na mesma chave de armazenamento.
+
 ## Cadastrar combinações e referências comerciais
 
 Preencha `variants` somente com combinações confirmadas pelo fabricante. Cada entrada contém `weight` como número em gramas, `hook` como texto ou `null` para as combinações que dispensam a seleção de anzol, `commercialCode` como código oficial em texto ou `null` quando estiver pendente, e `available` como booleano. As gramaturas e os anzóis devem corresponder às opções no cadastro da linha. Cada par de gramatura e anzol deve ocorrer uma vez por cor. Se um código oficial servir a mais de um anzol, repita a mesma string apenas nas combinações homologadas para aquele código.
@@ -52,7 +56,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
 - A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
-- Solicite ao fabricante os códigos comerciais de cada cor e gramatura e as fotografias originais das 12 cores da Peninha e da Cor 25 do Foguetinho. Solicite fotos, logomarca e especificações antes de ativar Vyper.
+- Solicite ao fabricante os códigos comerciais de cada configuração e as fotografias originais das 12 cores da Peninha, da Cor 25 do Foguetinho e das cores pendentes da Apelação. Solicite fotos, logomarca e especificações antes de ativar Vyper.
 
 ## Preparar publicação na Vercel
 

@@ -1548,6 +1548,670 @@
       ]
     },
     {
+      "id": "apelacao",
+      "name": "Apelação",
+      "status": "available",
+      "logo": {
+        "src": "assets/logos/apelacao.webp",
+        "alt": "Logotipo Apelação Itaipu Jigs",
+        "width": 600,
+        "height": 400
+      },
+      "specs": {
+        "weights": [
+          8,
+          10,
+          12,
+          15,
+          18,
+          20
+        ],
+        "hooks": [
+          "5/0"
+        ],
+        "trebleHooks": [
+          "Nº 6",
+          "1/0"
+        ],
+        "lengthCm": 10,
+        "material": "Sintético"
+      },
+      "versions": [
+        {
+          "id": "chavantes",
+          "name": "Chavantes"
+        },
+        {
+          "id": "itaipu",
+          "name": "Itaipu"
+        }
+      ],
+      "colors": [
+        {
+          "id": "cor-01",
+          "label": "Cor 01",
+          "officialNumber": "01",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-02.webp",
+            "alt": "Isca Apelação Cor 02, branca com amarração vinho",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-02-thumb.webp",
+            "alt": "Isca Apelação Cor 02, branca com amarração vinho",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-05",
+          "label": "Cor 05",
+          "officialNumber": "05",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-05.webp",
+            "alt": "Isca Apelação Cor 05, verde-limão, branca e rosa",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-05-thumb.webp",
+            "alt": "Isca Apelação Cor 05, verde-limão, branca e rosa",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-06",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-23",
+          "label": "Cor 23",
+          "officialNumber": "23",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-23.webp",
+            "alt": "Isca Apelação Cor 23, verde-limão, branca e laranja",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-23-thumb.webp",
+            "alt": "Isca Apelação Cor 23, verde-limão, branca e laranja",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-24",
+          "label": "Cor 24",
+          "officialNumber": "24",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-24.webp",
+            "alt": "Isca Apelação Cor 24, verde-limão com amarração vinho",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-24-thumb.webp",
+            "alt": "Isca Apelação Cor 24, verde-limão com amarração vinho",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-25",
+          "label": "Cor 25",
+          "officialNumber": "25",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-26",
+          "label": "Cor 26",
+          "officialNumber": "26",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-26.webp",
+            "alt": "Isca Apelação Cor 26, rosa, branca e amarelo-limão",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-26-thumb.webp",
+            "alt": "Isca Apelação Cor 26, rosa, branca e amarelo-limão",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-28",
+          "label": "Cor 28",
+          "officialNumber": "28",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-28.webp",
+            "alt": "Isca Apelação Cor 28, azul, amarelo-limão e laranja",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-28-thumb.webp",
+            "alt": "Isca Apelação Cor 28, azul, amarelo-limão e laranja",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-31",
+          "label": "Cor 31",
+          "officialNumber": "31",
+          "image": {
+            "src": "assets/produtos/apelacao/cor-31.webp",
+            "alt": "Isca Apelação Cor 31, rosa e branca",
+            "width": 1280,
+            "height": 960
+          },
+          "thumbnail": {
+            "src": "assets/produtos/apelacao/cor-31-thumb.webp",
+            "alt": "Isca Apelação Cor 31, rosa e branca",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-36",
+          "label": "Cor 36",
+          "officialNumber": "36",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-55",
+          "label": "Cor 55",
+          "officialNumber": "55",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 18,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 20,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vyper",
       "name": "Vyper",
       "status": "pending"

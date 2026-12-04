@@ -13,33 +13,68 @@ function validImage(image) {
     Number.isSafeInteger(image.height) && image.height > 0;
 }
 
-function validColors(colors, specs) {
+function validVariants(variants, specs) {
+  const keys = new Set();
+  return Array.isArray(variants) && variants.every(variant => {
+    if (!variant || !specs.weights.includes(variant.weight) ||
+        (variant.hook !== null && !specs.hooks.includes(variant.hook)) ||
+        typeof variant.available !== 'boolean' || !optionalText(variant.commercialCode)) return false;
+
+    const key = JSON.stringify([variant.weight, variant.hook]);
+    if (keys.has(key)) return false;
+    keys.add(key);
+    return true;
+  });
+}
+
+function validVersions(versions, trebleHooks) {
+  if (versions === undefined) return true;
+  const ids = new Set();
+  return Array.isArray(versions) && versions.length > 0 && versions.every(version => {
+    if (!version || !identifier(version.id) || ids.has(version.id) || !textValue(version.name)) return false;
+    const hooks = version.trebleHooks;
+    if (hooks !== undefined && (!Array.isArray(hooks) || new Set(hooks).size !== hooks.length ||
+        !hooks.every(hook => trebleHooks?.includes(hook)))) return false;
+    ids.add(version.id);
+    return true;
+  });
+}
+
+function validColorPhotos(image, thumbnail) {
+  if (image === null) return thumbnail == null;
+  return validImage(image) && (thumbnail == null || validImage(thumbnail));
+}
+
+function validVersionOverrides(overrides, specs, versions) {
+  if (overrides === undefined) return true;
+  const ids = new Set();
+  return Array.isArray(overrides) && overrides.every(override => {
+    if (!override || ids.has(override.versionId) || !versions?.some(version => version.id === override.versionId)) return false;
+    const { variants, image, thumbnail } = override;
+    if (variants !== undefined && !validVariants(variants, specs)) return false;
+    if ((image !== undefined || thumbnail !== undefined) && !validColorPhotos(image, thumbnail)) return false;
+    ids.add(override.versionId);
+    return true;
+  });
+}
+
+function validColors(colors, specs, versions) {
   const ids = new Set();
   return Array.isArray(colors) && colors.some(listedColor) && colors.every(color => {
     if (!color || !identifier(color.id) || ids.has(color.id) ||
         !textValue(color.label) || !optionalText(color.officialNumber) ||
         (color.photoPlaceholder !== undefined && !textValue(color.photoPlaceholder)) ||
-        (color.thumbnail && !validImage(color.thumbnail)) ||
-        typeof color.available !== 'boolean' || !Array.isArray(color.variants)) return false;
-    if (!validImage(color.image) && !(color.image === null && !color.thumbnail)) return false;
+        typeof color.available !== 'boolean' || !validVariants(color.variants, specs) ||
+        !validColorPhotos(color.image, color.thumbnail) ||
+        !validVersionOverrides(color.versionOverrides, specs, versions)) return false;
 
     ids.add(color.id);
-    const keys = new Set();
-    return color.variants.every(variant => {
-      if (!variant || !specs.weights.includes(variant.weight) ||
-          (variant.hook !== null && !specs.hooks.includes(variant.hook)) ||
-          typeof variant.available !== 'boolean' || !optionalText(variant.commercialCode)) return false;
-
-      const key = JSON.stringify([variant.weight, variant.hook]);
-      if (keys.has(key)) return false;
-      keys.add(key);
-      return true;
-    });
+    return true;
   });
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.9', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.12', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -57,11 +92,13 @@ export async function loadCatalog() {
       if (!specs || !Array.isArray(specs.weights) || !specs.weights.every(measurementValue) ||
           !specs.weights.length || new Set(specs.weights).size !== specs.weights.length ||
           !Array.isArray(specs.hooks) || !specs.hooks.every(textValue) || new Set(specs.hooks).size !== specs.hooks.length ||
+          (specs.trebleHooks !== undefined && (!Array.isArray(specs.trebleHooks) || !specs.trebleHooks.every(textValue) ||
+            new Set(specs.trebleHooks).size !== specs.trebleHooks.length)) ||
           (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
           (specs.material !== undefined && !textValue(specs.material)) ||
           !validImage(line.logo) || (line.showcase !== undefined && !validImage(line.showcase)) ||
           (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
-          !validColors(line.colors, specs)) {
+          !validVersions(line.versions, specs.trebleHooks) || !validColors(line.colors, specs, line.versions)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
       }
     }
@@ -85,21 +122,35 @@ export function getColor(lines, lineId, colorId) {
   return listedColor(color) ? { line, color } : null;
 }
 
-export function resolveSelection(lines, { lineId, colorId, weight, hook }) {
-  const product = getColor(lines, lineId, colorId);
-  const variant = product?.color.available && weight !== null
+export function productForVersion({ line, color }, versionId) {
+  const version = line.versions?.find(item => item.id === versionId);
+  const override = version && color.versionOverrides?.find(item => item.versionId === version.id);
+  const versionPhotos = override?.image !== undefined ? { image: override.image, thumbnail: override.thumbnail } : {};
+  const versionColor = override ? { ...color, ...versionPhotos, variants: override.variants ?? color.variants } : color;
+  return { line, color: versionColor, version };
+}
+
+export function resolveSelection(lines, { lineId, colorId, versionId, weight, hook }) {
+  const baseProduct = getColor(lines, lineId, colorId);
+  if (!baseProduct) return { variant: null };
+
+  const product = productForVersion(baseProduct, versionId);
+  if (product.line.versions ? !product.version : versionId !== undefined) return { variant: null };
+  const variant = product.color.available && weight !== null
     ? product.color.variants.find(candidate =>
       candidate.available && candidate.weight === weight && candidate.hook === hook)
     : null;
   return { ...product, variant };
 }
 
-function renderSpecs({ weights, hooks, lengthCm, material }) {
-  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}">
+function renderSpecs({ specs: { weights, hooks, trebleHooks, lengthCm, material }, versions }) {
+  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}${versions ? ' line-specs--with-versions' : ''}">
     <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
     ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
+    ${trebleHooks?.length ? `<li class="line-spec">${icon('hook')}<span><strong>Garateias disponíveis</strong> <span>${escapeHtml(trebleHooks.join(' · '))}</span></span></li>` : ''}
     ${lengthCm ? `<li class="line-spec line-spec--length">${icon('ruler')}<span><strong>Comprimento aproximado</strong> <span>${escapeHtml(lengthCm)} cm</span></span></li>` : ''}
     ${material ? `<li class="line-spec">${icon('layers')}<span><strong>Material</strong> <span>${escapeHtml(material)}</span></span></li>` : ''}
+    ${versions ? `<li class="line-spec">${icon('layers')}<span><strong>Versões</strong> <span>${escapeHtml(versions.map(version => version.name).join(' · '))}</span></span></li>` : ''}
   </ul>`;
 }
 
@@ -131,7 +182,7 @@ function lineSection(line) {
       ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
       <div class="line-banner__content">
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
-        ${renderSpecs(line.specs)}
+        ${renderSpecs(line)}
       </div>
       ${materialBadge ? `<span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>` : ''}
     </header>

@@ -407,6 +407,10 @@ a.line-link:hover, a.line-link:focus-visible, .line-link[aria-current="location"
   object-fit: contain;
 }
 
+.product-media__note {
+  margin-block-start: 0.4rem;
+}
+
 .product-media__label {
   display: flex;
   justify-content: center;

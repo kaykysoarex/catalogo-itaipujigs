@@ -10,26 +10,32 @@ export function messageForQuote(entries) {
   const totalsByCode = new Map();
   let total = 0;
 
-  const details = entries.map(({ item, line, color, variant }) => {
+  const details = entries.map(({ item, line, color, version, variant }) => {
     total += item.quantity;
     const code = variant.commercialCode;
-    totalsByCode.set(code, (totalsByCode.get(code) ?? 0) + item.quantity);
+    const key = JSON.stringify([code, version?.id]);
+    const reference = totalsByCode.get(key) ?? { code, version, quantity: 0 };
+    reference.quantity += item.quantity;
+    totalsByCode.set(key, reference);
 
     return [
       `Modelo: ${line.name}`,
+      ...(version ? [`Versão: ${version.name}`] : []),
       `Cor: ${color.officialNumber}`,
       `Gramatura: ${variant.weight} g`,
       ...(variant.hook === null ? [] : [`Anzol: ${variant.hook}`]),
       `Quantidade: ${item.quantity} ${item.quantity === 1 ? 'unidade' : 'unidades'}`,
     ].join('\n');
   });
+  const references = [...totalsByCode.values()].map(({ code, version, quantity }) =>
+    `${code}${version ? ` (${version.name})` : ''} — ${quantity}`);
 
   return [
     'SOLICITAÇÃO DE ORÇAMENTO — ITAIPU JIGS',
     'Olá! Gostaria de solicitar um orçamento dos seguintes produtos:',
     ...details,
     `Resumo da solicitação:\nTotal de iscas: ${total} ${total === 1 ? 'unidade' : 'unidades'}.`,
-    `Referências comerciais para orçamento:\n${[...totalsByCode].map(([code, quantity]) => `${code} — ${quantity}`).join('\n')}`,
+    `Referências comerciais para orçamento:\n${references.join('\n')}`,
     'Solicitação gerada pelo catálogo digital ITAIPU JIGS.',
   ].join('\n\n');
 }

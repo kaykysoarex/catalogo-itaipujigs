@@ -14,9 +14,32 @@
   }
 }
 
+.line-specs--with-versions .line-spec--length {
+  grid-column: auto;
+}
+
+@media (width < 30rem) {
+  .line-nav:has(> :nth-child(5):last-child) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .line-nav:has(> :nth-child(5):last-child) > * {
+    grid-column: span 2;
+  }
+
+  .line-nav:has(> :nth-child(5):last-child) > :nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+}
+
 @media (min-width: 30rem) {
   .brand img {
     inline-size: 6.6rem;
+  }
+
+  .line-nav:has(> :nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    inline-size: min(100%, 43rem);
   }
 
   .line-banner {
@@ -188,6 +211,10 @@
   .line-specs--with-material {
     grid-template-columns: repeat(4, minmax(0, max-content));
     gap: 0.55rem clamp(0.75rem, 2.2vw, 2.5rem);
+  }
+
+  .line-specs--with-versions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.12 — Linha Apelação
+
+- Adicionada a seção Apelação após Peninha, com logomarca oficial, atalho em “Nossas linhas”, 12 cores, sete fotografias e cinco cards com “Foto em breve”.
+- Disponibilizadas as versões Chavantes e Itaipu com seis gramaturas entre 8 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético.
+- A versão selecionada identifica cada item no orçamento, no rascunho local e na mensagem do WhatsApp. As fotografias fornecidas servem de referência de cor para ambas as versões.
+
 ## v0.0.11 — Alinhamento do selo Bucktail
 
 - O selo Bucktail voltou à posição reta no cabeçalho da Peninha.
