@@ -6,6 +6,7 @@
 - Atualizado o botão dos cards para “Adicionar item”, com escolha obrigatória da gramatura, anzol fixo e aviso discreto sobre códigos no modal. As cores 16, 19 e 45 podem ser configuradas enquanto aguardam as fotos originais.
 - Adicionada revisão de itens antigos no orçamento. A escolha explícita da gramatura conserva a quantidade e agrupa apenas as combinações iguais.
 - Redesenhado o cabeçalho com logo branca, controles alinhados, botão oliva de orçamento e navegação responsiva. O painel permanece transparente sobre a capa e assume fundo grafite com borda oliva ao rolar. As âncoras respeitam a altura do cabeçalho.
+- Adicionado um ícone de carrinho aos botões “Adicionar item” do catálogo, com ícone e texto centralizados na mesma linha.
 
 ## v0.0.1 — Fundação do catálogo digital
 

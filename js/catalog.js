@@ -109,7 +109,7 @@ function productCard(line, color) {
     </button>
     <div class="product-card__footer">
       <h4 class="product-card__title">${escapeHtml(label)}</h4>
-      <button type="button" class="product-card__details" ${details} aria-label="Adicionar item: ${escapeHtml(label)}">Adicionar item</button>
+      <button type="button" class="product-card__details" ${details} aria-label="Adicionar item: ${escapeHtml(label)}">${icon('cart')}<span>Adicionar item</span></button>
     </div>
   </article>`;
 }

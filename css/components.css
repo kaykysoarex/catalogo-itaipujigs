@@ -228,6 +228,10 @@ a.line-link:hover, a.line-link:focus-visible {
 }
 
 .product-card__details {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
   min-block-size: 2.75rem;
   padding: 0.25rem 0.5rem;
   color: var(--olive-ink);
@@ -238,6 +242,12 @@ a.line-link:hover, a.line-link:focus-visible {
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
+}
+
+.product-card__details svg {
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
 }
 
 .product-card__details:hover {
