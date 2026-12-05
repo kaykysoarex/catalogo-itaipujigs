@@ -58,6 +58,15 @@ function validVersionOverrides(overrides, specs, versions) {
   });
 }
 
+function validWeightSpecs(byWeight, weights) {
+  if (byWeight === undefined) return true;
+  return byWeight && typeof byWeight === 'object' && !Array.isArray(byWeight) &&
+    Object.keys(byWeight).length === weights.length && weights.every(weight => {
+      const spec = byWeight[weight];
+      return spec && textValue(spec.trebleHook) && measurementValue(spec.lengthCm);
+    });
+}
+
 function validColors(colors, specs, versions) {
   const ids = new Set();
   return Array.isArray(colors) && colors.some(listedColor) && colors.every(color => {
@@ -74,7 +83,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.16', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.17', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -97,7 +106,8 @@ export async function loadCatalog() {
           (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
           (specs.material !== undefined && !textValue(specs.material)) ||
           (specs.blade !== undefined && !textValue(specs.blade)) ||
-          !validImage(line.logo) || (line.showcase !== undefined && !validImage(line.showcase)) ||
+          !validWeightSpecs(specs.byWeight, specs.weights) ||
+          (line.logo !== undefined && !validImage(line.logo)) || (line.showcase !== undefined && !validImage(line.showcase)) ||
           (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
           !validVersions(line.versions, specs.trebleHooks) || !validColors(line.colors, specs, line.versions)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
@@ -141,10 +151,21 @@ export function resolveSelection(lines, { lineId, colorId, versionId, weight, ho
     ? product.color.variants.find(candidate =>
       candidate.available && candidate.weight === weight && candidate.hook === hook)
     : null;
-  return { ...product, variant };
+  const weightSpecs = variant && product.line.specs.byWeight?.[variant.weight];
+  return { ...product, variant, ...(weightSpecs ? { weightSpecs } : {}) };
 }
 
-function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, material }, versions }) {
+function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, material, byWeight }, versions }) {
+  if (byWeight) {
+    return `<table class="line-weight-specs">
+      <thead><tr><th scope="col">Gramatura</th><th scope="col">Garateia</th><th scope="col">Comprimento aproximado</th></tr></thead>
+      <tbody>${weights.map(weight => {
+        const spec = byWeight[weight];
+        return `<tr><th scope="row">${escapeHtml(weight)}&nbsp;g</th>
+          <td>${escapeHtml(spec.trebleHook)}</td><td>${escapeHtml(spec.lengthCm)}&nbsp;cm</td></tr>`;
+      }).join('')}</tbody>
+    </table>`;
+  }
   return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}${versions ? ' line-specs--with-versions' : ''}${blade ? ' line-specs--with-blade' : ''}">
     <li class="line-spec">${icon('weight')}<span><strong>${weights.length === 1 ? 'Peso disponível' : 'Pesos disponíveis'}</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
     ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
@@ -175,13 +196,13 @@ function productCard(line, color) {
 function lineSection(line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
-  const { materialBadge } = line;
+  const { logo, materialBadge } = line;
   const description = colors.some(color => color.image)
     ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
     : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
-    <header class="line-banner${materialBadge ? ' line-banner--with-badge' : ''}">
-      ${imageMarkup(line.logo, { lazy: true, className: 'line-banner__logo' })}
+    <header class="line-banner${logo ? '' : ' line-banner--text'}${materialBadge ? ' line-banner--with-badge' : ''}">
+      ${logo ? imageMarkup(logo, { lazy: true, className: 'line-banner__logo' }) : ''}
       <div class="line-banner__content">
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
         ${renderSpecs(line)}

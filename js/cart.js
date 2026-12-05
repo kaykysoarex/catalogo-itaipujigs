@@ -1,13 +1,13 @@
-import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.16';
+import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.17';
 import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.15';
-import { prepareWhatsApp } from './whatsapp.js?v=0.0.12';
+import { prepareWhatsApp } from './whatsapp.js?v=0.0.17';
 
 function totalUnits(items) {
   return items.reduce((total, item) => total + item.quantity, 0);
 }
 
-function entryDetails({ item, line, color, variant }) {
+function entryDetails({ item, line, color, variant, weightSpecs }) {
   if (item.weight === null) {
     const status = color?.available && color.variants.some(option => option.available)
       ? 'Escolha uma configuração no catálogo' : 'Configuração a confirmar';
@@ -15,6 +15,7 @@ function entryDetails({ item, line, color, variant }) {
   }
   const specs = [`${item.weight} g`];
   if (item.hook && (!line || line.specs.hooks.includes(item.hook))) specs.push(item.hook);
+  if (weightSpecs) specs.push(`Garateia ${weightSpecs.trebleHook}`, `${weightSpecs.lengthCm} cm (aprox.)`);
   if (!variant) specs.push('Disponibilidade a confirmar');
   else if (!color?.officialNumber || !variant.commercialCode) specs.push('Referência a confirmar');
   else specs.push(`Código ${variant.commercialCode}`);
@@ -120,7 +121,8 @@ export function initCart({ dialog, content, config, announce, counters, cartButt
   }
 
   function isAvailableProduct(item) {
-    const { color, version } = resolveSelection(lines, item);
+    const { line, color, version, variant } = resolveSelection(lines, item);
+    if (line?.specs.byWeight) return Boolean(variant);
     return color?.available && ((!version && !color.variants.length) || color.variants.some(option => option.available));
   }
 

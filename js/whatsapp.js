@@ -10,7 +10,7 @@ export function messageForQuote(entries) {
   const totalsByCode = new Map();
   let total = 0;
 
-  const details = entries.map(({ item, line, color, version, variant }) => {
+  const details = entries.map(({ item, line, color, version, variant, weightSpecs }) => {
     total += item.quantity;
     const code = variant.commercialCode;
     const key = JSON.stringify([code, version?.id]);
@@ -24,6 +24,7 @@ export function messageForQuote(entries) {
       `Cor: ${color.officialNumber}`,
       `Gramatura: ${variant.weight} g`,
       ...(variant.hook === null ? [] : [`Anzol: ${variant.hook}`]),
+      ...(weightSpecs ? [`Garateia: ${weightSpecs.trebleHook}`, `Comprimento aproximado: ${weightSpecs.lengthCm} cm`] : []),
       `Quantidade: ${item.quantity} ${item.quantity === 1 ? 'unidade' : 'unidades'}`,
     ].join('\n');
   });

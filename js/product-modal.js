@@ -1,4 +1,4 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.16';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.17';
 import { isQuantity } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js?v=0.0.15';
 
@@ -30,7 +30,7 @@ function productMedia(color, colorReference) {
 }
 
 function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook }) {
-  const { hooks, lengthCm, material, trebleHooks, blade } = line.specs;
+  const { hooks, lengthCm, material, trebleHooks, blade, byWeight } = line.specs;
   const { versions } = line;
   const ready = weights.length > 0;
   const weightPlaceholder = versions ? 'Selecione a versão' : ready ? 'Selecione a gramatura' : 'A confirmar';
@@ -62,9 +62,13 @@ function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook 
               : `<select name="hook" disabled>${option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>`}
           </label>` : ''}
         </div>
-        ${trebleHooks?.length ? `<p><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span data-product-treble>${escapeHtml(trebleHooks.join(' · '))}</span></p>` : ''}
+        ${byWeight ? `<div class="product-weight-specs" aria-live="polite" aria-atomic="true">
+          <p><strong>Garateia</strong> <span data-weight-treble>—</span></p>
+          <p><strong>Comprimento aproximado</strong> <span data-weight-length>—</span></p>
+        </div>` : ''}
+        ${!byWeight && trebleHooks?.length ? `<p><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span data-product-treble>${escapeHtml(trebleHooks.join(' · '))}</span></p>` : ''}
         ${blade ? `<p><strong>Colher</strong> ${escapeHtml(blade)}</p>` : ''}
-        ${lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
+        ${!byWeight && lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
         ${material ? `<p><strong>Material</strong> ${escapeHtml(material)}</p>` : ''}
         <div class="form-field">
           <label for="product-quantity">Quantidade</label>
@@ -111,6 +115,9 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     const plus = form.querySelector('[data-quantity-step="1"]');
     const error = form.querySelector('[data-product-error]');
     const treble = form.querySelector('[data-product-treble]');
+    const { byWeight } = line.specs;
+    const weightTreble = form.querySelector('[data-weight-treble]');
+    const weightLength = form.querySelector('[data-weight-length]');
     let variant = null;
 
     const selectedWeight = () => fixedWeight ?? Number(weight.value);
@@ -120,9 +127,15 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       const chosenHook = hook && hook.value !== noHookValue ? hook.value : null;
       variant = availableVariants.find(item => item.weight === chosenWeight && item.hook === chosenHook);
 
+      if (byWeight) {
+        const spec = variant && byWeight[variant.weight];
+        weightTreble.textContent = spec?.trebleHook ?? '—';
+        weightLength.textContent = spec ? `${spec.lengthCm} cm` : '—';
+      }
       if (!canDraft) {
         if (versionControl && !selectedProduct.version) note.textContent = 'Selecione a versão para consultar as gramaturas.';
         else if (!availableVariants.length) note.textContent = 'Esta cor está indisponível para solicitação.';
+        else if (byWeight && !variant) note.textContent = 'Selecione a gramatura para ver a garateia e o comprimento.';
         else if (variant ? !variant.commercialCode : availableVariants.every(item => !item.commercialCode)) note.textContent = pendingCode;
         else if (!variant) note.textContent = 'Selecione a configuração e a quantidade.';
         else if (!color.officialNumber) {

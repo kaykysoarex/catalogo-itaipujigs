@@ -2618,6 +2618,415 @@
       ]
     },
     {
+      "id": "fury",
+      "name": "Fury",
+      "status": "available",
+      "specs": {
+        "weights": [
+          7,
+          12,
+          15
+        ],
+        "hooks": [],
+        "byWeight": {
+          "7": {
+            "trebleHook": "Nº 8 — 3X",
+            "lengthCm": 4
+          },
+          "12": {
+            "trebleHook": "Nº 8 — 3X",
+            "lengthCm": 5
+          },
+          "15": {
+            "trebleHook": "Nº 6 — 3X",
+            "lengthCm": 6
+          }
+        }
+      },
+      "colors": [
+        {
+          "id": "cor-01",
+          "label": "Cor 01",
+          "officialNumber": "01",
+          "image": {
+            "src": "assets/produtos/fury/cor-01.webp",
+            "alt": "Isca Fury na Cor 01",
+            "width": 1004,
+            "height": 753
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-01-thumb.webp",
+            "alt": "Isca Fury na Cor 01",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
+          "image": {
+            "src": "assets/produtos/fury/cor-02.webp",
+            "alt": "Isca Fury na Cor 02",
+            "width": 1440,
+            "height": 1080
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-02-thumb.webp",
+            "alt": "Isca Fury na Cor 02",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-04",
+          "label": "Cor 04",
+          "officialNumber": "04",
+          "image": {
+            "src": "assets/produtos/fury/cor-04.webp",
+            "alt": "Isca Fury na Cor 04",
+            "width": 1448,
+            "height": 1086
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-04-thumb.webp",
+            "alt": "Isca Fury na Cor 04",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-06",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": {
+            "src": "assets/produtos/fury/cor-06.webp",
+            "alt": "Isca Fury na Cor 06",
+            "width": 1440,
+            "height": 1080
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-06-thumb.webp",
+            "alt": "Isca Fury na Cor 06",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-07",
+          "label": "Cor 07",
+          "officialNumber": "07",
+          "image": {
+            "src": "assets/produtos/fury/cor-07.webp",
+            "alt": "Isca Fury na Cor 07",
+            "width": 1420,
+            "height": 1065
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-07-thumb.webp",
+            "alt": "Isca Fury na Cor 07",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-10",
+          "label": "Cor 10",
+          "officialNumber": "10",
+          "image": {
+            "src": "assets/produtos/fury/cor-10.webp",
+            "alt": "Isca Fury na Cor 10",
+            "width": 1400,
+            "height": 1050
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-10-thumb.webp",
+            "alt": "Isca Fury na Cor 10",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-25",
+          "label": "Cor 25",
+          "officialNumber": "25",
+          "image": {
+            "src": "assets/produtos/fury/cor-25.webp",
+            "alt": "Isca Fury na Cor 25",
+            "width": 1388,
+            "height": 1041
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-25-thumb.webp",
+            "alt": "Isca Fury na Cor 25",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-28",
+          "label": "Cor 28",
+          "officialNumber": "28",
+          "image": {
+            "src": "assets/produtos/fury/cor-28.webp",
+            "alt": "Isca Fury na Cor 28",
+            "width": 1012,
+            "height": 759
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-28-thumb.webp",
+            "alt": "Isca Fury na Cor 28",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-29",
+          "label": "Cor 29",
+          "officialNumber": "29",
+          "image": {
+            "src": "assets/produtos/fury/cor-29.webp",
+            "alt": "Isca Fury na Cor 29",
+            "width": 1424,
+            "height": 1068
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-29-thumb.webp",
+            "alt": "Isca Fury na Cor 29",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-60",
+          "label": "Cor 60",
+          "officialNumber": "60",
+          "image": {
+            "src": "assets/produtos/fury/cor-60.webp",
+            "alt": "Isca Fury na Cor 60",
+            "width": 1000,
+            "height": 750
+          },
+          "thumbnail": {
+            "src": "assets/produtos/fury/cor-60-thumb.webp",
+            "alt": "Isca Fury na Cor 60",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vyper",
       "name": "Vyper",
       "status": "pending"

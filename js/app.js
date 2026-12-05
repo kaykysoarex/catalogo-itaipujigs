@@ -1,8 +1,8 @@
-import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.16';
-import { initCart } from './cart.js?v=0.0.16';
+import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.17';
+import { initCart } from './cart.js?v=0.0.17';
 import { config } from './config.js';
-import { initProductModal } from './product-modal.js?v=0.0.16';
-import { whatsappContact } from './whatsapp.js?v=0.0.12';
+import { initProductModal } from './product-modal.js?v=0.0.17';
+import { whatsappContact } from './whatsapp.js?v=0.0.17';
 
 function mountHeader() {
   const header = document.querySelector('.site-header');

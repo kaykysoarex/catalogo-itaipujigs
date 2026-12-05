@@ -381,6 +381,11 @@ a.line-link:hover, a.line-link:focus-visible, .line-link[aria-current="location"
   gap: 0.9rem;
 }
 
+.product-weight-specs {
+  display: grid;
+  gap: 0.35rem;
+}
+
 .product-layout {
   padding-block-end: max(1rem, env(safe-area-inset-bottom));
 }

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.17 — Linha Fury
+
+- Adicionada a Fury após Cometinha 90, com atalho em “Nossas linhas”, título no lugar da logomarca pendente e dez variações fotografadas.
+- Vinculadas as especificações às gramaturas de 7, 12 e 15 g. A garateia e o comprimento aparecem nos detalhes, no orçamento e na mensagem do WhatsApp conforme o peso escolhido.
+
 ## v0.0.16 — Logomarca da Cometinha 90
 
 - Atualizada a logomarca da Cometinha 90 no banner da linha e no atalho em “Nossas linhas” com o arquivo fornecido pela Itaipu Jigs.
