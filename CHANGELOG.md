@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.26 — Variações da Vyper e foto da Cometinha 90
+
+- Mantidas as cinco cores da Vyper e registradas sete variações como “Cor a confirmar”, totalizando 12.
+- Substituída a foto da Cor 35 da Cometinha 90 na grade, nos detalhes e na ampliação.
+
 ## v0.0.25 — Primeiras cinco cores da Croma
 
 - Cadastradas as fotos das cores 01, 02, 05, 07 e 23 da Croma e habilitadas suas gramaturas no rascunho. Três variações aguardam identificação.

@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.25 — Primeiras cinco cores da Croma**
+**v0.0.26 — Variações da Vyper e foto da Cometinha 90**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas e a Vyper tem cinco. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas. A Vyper tem 12 variações, com cinco cores fotografadas e sete a confirmar. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -58,7 +58,7 @@ A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada grama
 
 O banner panorâmico da Fury está em `showcase` e usa o mesmo componente de rodapé fotográfico do Micro Pérola.
 
-A Vyper tem as cores 01, 04, 07, 25 e 28. Em `specs.byWeight`, associe 12 g à garateia N8 3x e à colher N2, e 15 g à garateia N6 3x e à colher N3. As miniaturas de 560 × 420 px enquadram a isca inteira. As imagens de detalhe e ampliação usam as fotos completas.
+A Vyper tem as cores 01, 04, 07, 25 e 28. As outras sete variações exibem “Cor a confirmar” e aguardam identificação e foto para entrar no orçamento. Em `specs.byWeight`, associe 12 g à garateia N8 3x e à colher N2, e 15 g à garateia N6 3x e à colher N3. As miniaturas de 560 × 420 px enquadram a isca inteira. As imagens de detalhe e ampliação usam as fotos completas.
 
 ## Cadastrar combinações e referências comerciais
 

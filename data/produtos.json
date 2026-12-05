@@ -2915,13 +2915,13 @@
           "label": "Cor 35",
           "officialNumber": "35",
           "image": {
-            "src": "assets/produtos/cometinha-90/cor-35.webp",
+            "src": "assets/produtos/cometinha-90/cor-35.webp?v=0.0.26",
             "alt": "Isca Cometinha 90 na Cor 35",
             "width": 1044,
             "height": 783
           },
           "thumbnail": {
-            "src": "assets/produtos/cometinha-90/cor-35-thumb.webp",
+            "src": "assets/produtos/cometinha-90/cor-35-thumb.webp?v=0.0.26",
             "alt": "Isca Cometinha 90 na Cor 35",
             "width": 560,
             "height": 420
@@ -3596,6 +3596,69 @@
               "available": true
             }
           ]
+        },
+        {
+          "id": "cor-pendente-a",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-b",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-c",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-d",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-e",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-f",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-g",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
         }
       ]
     }
