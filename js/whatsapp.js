@@ -24,7 +24,9 @@ export function messageForQuote(entries) {
       `Cor: ${color.officialNumber}`,
       `Gramatura: ${variant.weight} g`,
       ...(variant.hook === null ? [] : [`Anzol: ${variant.hook}`]),
-      ...(weightSpecs ? [`Garateia: ${weightSpecs.trebleHook}`, `Comprimento aproximado: ${weightSpecs.lengthCm} cm`] : []),
+      ...(weightSpecs ? [`Garateia: ${weightSpecs.trebleHook}`] : []),
+      ...(weightSpecs?.blade ? [`Colher: ${weightSpecs.blade}`] : []),
+      ...(weightSpecs?.lengthCm ? [`Comprimento aproximado: ${weightSpecs.lengthCm} cm`] : []),
       `Quantidade: ${item.quantity} ${item.quantity === 1 ? 'unidade' : 'unidades'}`,
     ].join('\n');
   });

@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.20 — Transparência da logo Cometinha 90**
+**v0.0.21 — Linha Vyper**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada, e a Fury tem dez cores fotografadas. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas e a Vyper tem cinco. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -40,7 +40,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto aparece na grade e no contador quando está disponível ou tem um texto cadastrado em `photoPlaceholder`. Para exibir uma cor pendente de identificação, use `available: false` e `variants: []` com um `photoPlaceholder`. O botão de adicionar fica desativado.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
-Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as cores 01, 23, 25, 28 e 55 da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento. A linha Vyper está cadastrada como pendente.
+Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as cores 01, 23, 25, 28 e 55 da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento.
 
 As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os PNGs recebidos ficam em `assets/originals/peninha/temporarias/`. Para substituí-los pelas fotos definitivas, gere as imagens web em `assets/produtos/peninha/` seguindo os nomes `cor-NN.webp` e `cor-NN-thumb.webp` e atualize `image` e `thumbnail` no cadastro de cada cor.
 
@@ -53,6 +53,8 @@ A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprime
 A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. A logo oficial aparece no cabeçalho e no atalho em “Nossas linhas”. A linha tem dez cores fotografadas e duas pendentes de identificação e foto.
 
 O banner panorâmico da Fury está em `showcase` e usa o mesmo componente de rodapé fotográfico do Micro Pérola.
+
+A Vyper tem as cores 01, 04, 07, 25 e 28. Em `specs.byWeight`, associe 12 g à garateia N8 3x e à colher N2, e 15 g à garateia N6 3x e à colher N3. As miniaturas de 560 × 420 px enquadram a isca inteira. As imagens de detalhe e ampliação usam as fotos completas.
 
 ## Cadastrar combinações e referências comerciais
 

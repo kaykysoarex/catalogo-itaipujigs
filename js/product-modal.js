@@ -1,4 +1,4 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.20';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.21';
 import { isQuantity } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js?v=0.0.15';
 
@@ -32,6 +32,7 @@ function productMedia(color, colorReference) {
 function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook }) {
   const { hooks, lengthCm, material, trebleHooks, blade, byWeight } = line.specs;
   const { versions } = line;
+  const weightSpecs = Object.values(byWeight ?? {});
   const ready = weights.length > 0;
   const weightPlaceholder = versions ? 'Selecione a versão' : ready ? 'Selecione a gramatura' : 'A confirmar';
   const pendingDetails = fixedHook || !hooks.length ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
@@ -64,10 +65,11 @@ function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook 
         </div>
         ${byWeight ? `<div class="product-weight-specs" aria-live="polite" aria-atomic="true">
           <p><strong>Garateia</strong> <span data-weight-treble>—</span></p>
-          <p><strong>Comprimento aproximado</strong> <span data-weight-length>—</span></p>
+          ${weightSpecs.some(spec => spec.blade !== undefined) ? '<p><strong>Colher</strong> <span data-weight-blade>—</span></p>' : ''}
+          ${weightSpecs.some(spec => spec.lengthCm !== undefined) ? '<p><strong>Comprimento aproximado</strong> <span data-weight-length>—</span></p>' : ''}
         </div>` : ''}
         ${!byWeight && trebleHooks?.length ? `<p><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span data-product-treble>${escapeHtml(trebleHooks.join(' · '))}</span></p>` : ''}
-        ${blade ? `<p><strong>Colher</strong> ${escapeHtml(blade)}</p>` : ''}
+        ${!byWeight && blade ? `<p><strong>Colher</strong> ${escapeHtml(blade)}</p>` : ''}
         ${!byWeight && lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
         ${material ? `<p><strong>Material</strong> ${escapeHtml(material)}</p>` : ''}
         <div class="form-field">
@@ -117,6 +119,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     const treble = form.querySelector('[data-product-treble]');
     const { byWeight } = line.specs;
     const weightTreble = form.querySelector('[data-weight-treble]');
+    const weightBlade = form.querySelector('[data-weight-blade]');
     const weightLength = form.querySelector('[data-weight-length]');
     let variant = null;
 
@@ -130,12 +133,17 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       if (byWeight) {
         const spec = variant && byWeight[variant.weight];
         weightTreble.textContent = spec?.trebleHook ?? '—';
-        weightLength.textContent = spec ? `${spec.lengthCm} cm` : '—';
+        if (weightBlade) weightBlade.textContent = spec?.blade ?? '—';
+        if (weightLength) weightLength.textContent = spec?.lengthCm ? `${spec.lengthCm} cm` : '—';
       }
       if (!canDraft) {
         if (versionControl && !selectedProduct.version) note.textContent = 'Selecione a versão para consultar as gramaturas.';
         else if (!availableVariants.length) note.textContent = 'Esta cor está indisponível para solicitação.';
-        else if (byWeight && !variant) note.textContent = 'Selecione a gramatura para ver a garateia e o comprimento.';
+        else if (byWeight && !variant) {
+          note.textContent = weightLength && !weightBlade
+            ? 'Selecione a gramatura para ver a garateia e o comprimento.'
+            : 'Selecione a gramatura para ver as especificações.';
+        }
         else if (variant ? !variant.commercialCode : availableVariants.every(item => !item.commercialCode)) note.textContent = pendingCode;
         else if (!variant) note.textContent = 'Selecione a configuração e a quantidade.';
         else if (!color.officialNumber) {

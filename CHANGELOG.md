@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.21 — Linha Vyper
+
+- Ativada a Vyper com logomarca e atalho em “Nossas linhas”, cinco cores fotografadas e rodapé com o tucunaré.
+- Vinculadas as garateias e colheres às gramaturas de 12 g e 15 g no cabeçalho, no modal, no carrinho e na mensagem de orçamento.
+
 ## v0.0.20 — Transparência da logo Cometinha 90
 
 - Aplicada a logo em PNG com transparência externa no cabeçalho e no atalho da Cometinha 90. O preenchimento conectado às bordas preserva o preto interno e o contorno branco.

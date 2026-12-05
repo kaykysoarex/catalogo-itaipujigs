@@ -1,7 +1,7 @@
-import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.20';
+import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.21';
 import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.15';
-import { prepareWhatsApp } from './whatsapp.js?v=0.0.17';
+import { prepareWhatsApp } from './whatsapp.js?v=0.0.21';
 
 function totalUnits(items) {
   return items.reduce((total, item) => total + item.quantity, 0);
@@ -15,7 +15,11 @@ function entryDetails({ item, line, color, variant, weightSpecs }) {
   }
   const specs = [`${item.weight} g`];
   if (item.hook && (!line || line.specs.hooks.includes(item.hook))) specs.push(item.hook);
-  if (weightSpecs) specs.push(`Garateia ${weightSpecs.trebleHook}`, `${weightSpecs.lengthCm} cm (aprox.)`);
+  if (weightSpecs) {
+    specs.push(`Garateia ${weightSpecs.trebleHook}`);
+    if (weightSpecs.blade) specs.push(`Colher ${weightSpecs.blade}`);
+    if (weightSpecs.lengthCm) specs.push(`${weightSpecs.lengthCm} cm (aprox.)`);
+  }
   if (!variant) specs.push('Disponibilidade a confirmar');
   else if (!color?.officialNumber || !variant.commercialCode) specs.push('Referência a confirmar');
   else specs.push(`Código ${variant.commercialCode}`);

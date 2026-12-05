@@ -260,6 +260,19 @@
   font-weight: 700;
 }
 
+.line-weight-specs__heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.line-weight-specs__heading svg {
+  flex: none;
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  color: var(--olive-light);
+}
+
 .line-weight-specs :is(th, td):first-child {
   padding-inline-start: 0;
 }

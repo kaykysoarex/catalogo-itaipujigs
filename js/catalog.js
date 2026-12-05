@@ -64,7 +64,9 @@ function validWeightSpecs(byWeight, weights) {
   return byWeight && typeof byWeight === 'object' && !Array.isArray(byWeight) &&
     Object.keys(byWeight).length === weights.length && weights.every(weight => {
       const spec = byWeight[weight];
-      return spec && textValue(spec.trebleHook) && measurementValue(spec.lengthCm);
+      return spec && textValue(spec.trebleHook) &&
+        (spec.blade === undefined || textValue(spec.blade)) &&
+        (spec.lengthCm === undefined || measurementValue(spec.lengthCm));
     });
 }
 
@@ -84,7 +86,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.20', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.21', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -160,12 +162,25 @@ export function resolveSelection(lines, { lineId, colorId, versionId, weight, ho
 
 function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, material, byWeight }, versions }) {
   if (byWeight) {
+    const showBlade = weights.some(weight => byWeight[weight].blade !== undefined);
+    const showLength = weights.some(weight => byWeight[weight].lengthCm !== undefined);
+    const headings = [
+      ['weight', 'Gramatura'],
+      ['hook', 'Garateia'],
+      ...(showBlade ? [['blade', 'Colher']] : []),
+      ...(showLength ? [['ruler', 'Comprimento aproximado']] : []),
+    ];
     return `<table class="line-weight-specs">
-      <thead><tr><th scope="col">Gramatura</th><th scope="col">Garateia</th><th scope="col">Comprimento aproximado</th></tr></thead>
+      <thead><tr>${headings.map(([symbol, label]) =>
+        `<th scope="col">${showBlade ? `<span class="line-weight-specs__heading">${icon(symbol)}${label}</span>` : label}</th>`
+      ).join('')}</tr></thead>
       <tbody>${weights.map(weight => {
         const spec = byWeight[weight];
         return `<tr><th scope="row">${escapeHtml(weight)}&nbsp;g</th>
-          <td>${escapeHtml(spec.trebleHook)}</td><td>${escapeHtml(spec.lengthCm)}&nbsp;cm</td></tr>`;
+          <td>${escapeHtml(spec.trebleHook)}</td>
+          ${showBlade ? `<td>${escapeHtml(spec.blade ?? '—')}</td>` : ''}
+          ${showLength ? `<td>${spec.lengthCm ? `${escapeHtml(spec.lengthCm)}&nbsp;cm` : '—'}</td>` : ''}
+        </tr>`;
       }).join('')}</tbody>
     </table>`;
   }

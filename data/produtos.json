@@ -3059,7 +3059,198 @@
     {
       "id": "vyper",
       "name": "Vyper",
-      "status": "pending"
+      "status": "available",
+      "logo": {
+        "src": "assets/logos/vyper.webp",
+        "alt": "Logotipo Vyper Itaipu Jigs",
+        "width": 600,
+        "height": 400
+      },
+      "showcase": {
+        "src": "assets/banners/vyper-em-acao.webp",
+        "alt": "Tucunaré com a isca Vyper na boca",
+        "width": 1600,
+        "height": 900
+      },
+      "specs": {
+        "weights": [
+          12,
+          15
+        ],
+        "hooks": [],
+        "byWeight": {
+          "12": {
+            "trebleHook": "N8 3x",
+            "blade": "N2"
+          },
+          "15": {
+            "trebleHook": "N6 3x",
+            "blade": "N3"
+          }
+        }
+      },
+      "colors": [
+        {
+          "id": "cor-01",
+          "label": "Cor 01",
+          "officialNumber": "01",
+          "image": {
+            "src": "assets/produtos/vyper/cor-01.webp",
+            "alt": "Isca Vyper na Cor 01",
+            "width": 1086,
+            "height": 1448
+          },
+          "thumbnail": {
+            "src": "assets/produtos/vyper/cor-01-thumb.webp",
+            "alt": "Isca Vyper na Cor 01",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-04",
+          "label": "Cor 04",
+          "officialNumber": "04",
+          "image": {
+            "src": "assets/produtos/vyper/cor-04.webp",
+            "alt": "Isca Vyper na Cor 04",
+            "width": 1086,
+            "height": 1448
+          },
+          "thumbnail": {
+            "src": "assets/produtos/vyper/cor-04-thumb.webp",
+            "alt": "Isca Vyper na Cor 04",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-07",
+          "label": "Cor 07",
+          "officialNumber": "07",
+          "image": {
+            "src": "assets/produtos/vyper/cor-07.webp",
+            "alt": "Isca Vyper na Cor 07",
+            "width": 1086,
+            "height": 1448
+          },
+          "thumbnail": {
+            "src": "assets/produtos/vyper/cor-07-thumb.webp",
+            "alt": "Isca Vyper na Cor 07",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-25",
+          "label": "Cor 25",
+          "officialNumber": "25",
+          "image": {
+            "src": "assets/produtos/vyper/cor-25.webp",
+            "alt": "Isca Vyper na Cor 25",
+            "width": 1086,
+            "height": 1448
+          },
+          "thumbnail": {
+            "src": "assets/produtos/vyper/cor-25-thumb.webp",
+            "alt": "Isca Vyper na Cor 25",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-28",
+          "label": "Cor 28",
+          "officialNumber": "28",
+          "image": {
+            "src": "assets/produtos/vyper/cor-28.webp",
+            "alt": "Isca Vyper na Cor 28",
+            "width": 1086,
+            "height": 1448
+          },
+          "thumbnail": {
+            "src": "assets/produtos/vyper/cor-28-thumb.webp",
+            "alt": "Isca Vyper na Cor 28",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        }
+      ]
     }
   ]
 }
