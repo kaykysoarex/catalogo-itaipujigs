@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.20 — Transparência da logo Cometinha 90
+
+- Aplicada a logo em PNG com transparência externa no cabeçalho e no atalho da Cometinha 90. O preenchimento conectado às bordas preserva o preto interno e o contorno branco.
+
 ## v0.0.19 — Rodapé e atalho da Fury
 
 - Integrada a fotografia panorâmica à seção Fury com o componente de rodapé do Micro Pérola.

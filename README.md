@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.19 — Rodapé e atalho da Fury**
+**v0.0.20 — Transparência da logo Cometinha 90**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada, e a Fury tem dez cores fotografadas. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
@@ -48,7 +48,7 @@ A Apelação oferece as versões Chavantes e Itaipu com as mesmas opções cadas
 
 Cadastre versões em `line.versions`, cada uma com `id` estável e `name` para exibição. Garateias específicas podem ser registradas em `version.trebleHooks` usando opções de `specs.trebleHooks`. Em `color.versionOverrides`, uma entrada com `versionId` pode substituir `variants` ou `image` e `thumbnail` daquela cor na versão indicada. O catálogo usa os dados gerais da cor quando a entrada correspondente estiver ausente. A versão integra a identificação dos itens salvos na mesma chave de armazenamento.
 
-A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprimento aproximado de 9 cm. A garateia Nº 2 — 3X é cadastrada em `specs.trebleHooks` e a colher Nº 2 em `specs.blade`. Use `specs.hooks: []` e `hook: null` nas variantes desse modelo.
+A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprimento aproximado de 9 cm. A garateia Nº 2 — 3X é cadastrada em `specs.trebleHooks` e a colher Nº 2 em `specs.blade`. Use `specs.hooks: []` e `hook: null` nas variantes desse modelo. O cabeçalho e o atalho compartilham a logo com transparência em `assets/logos/cometinha-90-transparente.png`.
 
 A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. A logo oficial aparece no cabeçalho e no atalho em “Nossas linhas”. A linha tem dez cores fotografadas e duas pendentes de identificação e foto.
 

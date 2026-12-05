@@ -2286,10 +2286,10 @@
       "name": "Cometinha 90",
       "status": "available",
       "logo": {
-        "src": "assets/logos/cometinha-90.webp?v=0.0.16",
+        "src": "assets/logos/cometinha-90-transparente.png",
         "alt": "Logotipo Cometinha Itaipu Jigs",
-        "width": 600,
-        "height": 300
+        "width": 1600,
+        "height": 800
       },
       "specs": {
         "weights": [
