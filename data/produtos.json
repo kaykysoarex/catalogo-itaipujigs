@@ -2291,7 +2291,6 @@
         "width": 768,
         "height": 512
       },
-      "bannerWatermark": true,
       "specs": {
         "weights": [
           8,

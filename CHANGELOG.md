@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.24 — Banner da Croma
+
+- Retirada a marca d’água do banner da Croma.
+
 ## v0.0.23 — Linha Croma
 
 - Adicionada a Croma entre Apelação e Cometinha 90, com logo, ficha técnica e atalho em “Nossas linhas”.
