@@ -80,6 +80,17 @@
   }
 }
 
+@media (30rem <= width < 37.5rem) {
+  #linha-fury .line-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #linha-fury .line-banner__content {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+}
+
 @media (width < 52rem) {
   .line-banner--with-badge {
     grid-template-areas:

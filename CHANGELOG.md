@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.18 — Logomarca Fury e banner de encerramento
+
+- Aplicada a logomarca oficial no cabeçalho da Fury e exibidas duas cores pendentes de identificação e fotografia junto às dez já fotografadas.
+- Adicionada a composição panorâmica em WebP entre a última linha e o rodapé institucional, com carregamento tardio e dimensões declaradas.
+
 ## v0.0.17 — Linha Fury
 
 - Adicionada a Fury após Cometinha 90, com atalho em “Nossas linhas”, título no lugar da logomarca pendente e dez variações fotografadas.

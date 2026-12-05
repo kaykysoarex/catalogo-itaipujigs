@@ -344,6 +344,10 @@
   object-position: center 33%;
 }
 
+.catalog-closing img {
+  inline-size: 100%;
+}
+
 .site-footer {
   padding-block: 2rem max(1rem, env(safe-area-inset-bottom));
   background: var(--graphite);

@@ -305,9 +305,14 @@ a.line-link:hover, a.line-link:focus-visible, .line-link[aria-current="location"
   block-size: 1rem;
 }
 
-.product-card__details:hover {
+.product-card__details:enabled:hover {
   background: var(--olive-dark);
   color: var(--white);
+}
+
+.product-card__details:disabled {
+  color: var(--muted);
+  background: var(--light);
 }
 
 .site-dialog {

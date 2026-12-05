@@ -2621,6 +2621,12 @@
       "id": "fury",
       "name": "Fury",
       "status": "available",
+      "bannerLogo": {
+        "src": "assets/logos/fury.webp",
+        "alt": "Logotipo Fury Itaipu Jigs",
+        "width": 600,
+        "height": 400
+      },
       "specs": {
         "weights": [
           7,
@@ -3023,6 +3029,24 @@
               "available": true
             }
           ]
+        },
+        {
+          "id": "cor-pendente-a",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
+        },
+        {
+          "id": "cor-pendente-b",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": []
         }
       ]
     },

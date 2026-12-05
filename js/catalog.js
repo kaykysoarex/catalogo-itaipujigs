@@ -5,7 +5,8 @@ const textValue = value => typeof value === 'string' && value.trim().length > 0;
 const identifier = value => typeof value === 'string' && identifierPattern.test(value);
 const measurementValue = value => Number.isFinite(value) && value > 0;
 const optionalText = value => value === null || textValue(value);
-const listedColor = color => Boolean(color?.image || color?.available);
+const openableColor = color => Boolean(color?.image || color?.available);
+const listedColor = color => openableColor(color) || Boolean(color?.photoPlaceholder);
 
 function validImage(image) {
   return image && textValue(image.src) && textValue(image.alt) &&
@@ -83,7 +84,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.17', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.18', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -107,7 +108,9 @@ export async function loadCatalog() {
           (specs.material !== undefined && !textValue(specs.material)) ||
           (specs.blade !== undefined && !textValue(specs.blade)) ||
           !validWeightSpecs(specs.byWeight, specs.weights) ||
-          (line.logo !== undefined && !validImage(line.logo)) || (line.showcase !== undefined && !validImage(line.showcase)) ||
+          (line.logo !== undefined && !validImage(line.logo)) ||
+          (line.bannerLogo !== undefined && !validImage(line.bannerLogo)) ||
+          (line.showcase !== undefined && !validImage(line.showcase)) ||
           (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
           !validVersions(line.versions, specs.trebleHooks) || !validColors(line.colors, specs, line.versions)) {
         throw new Error(`Os dados da linha ${line.name} são inválidos.`);
@@ -130,7 +133,7 @@ export function soleHook(line) {
 export function getColor(lines, lineId, colorId) {
   const line = lines.get(lineId);
   const color = line?.status === 'available' ? line.colors.find(item => item.id === colorId) : null;
-  return listedColor(color) ? { line, color } : null;
+  return openableColor(color) ? { line, color } : null;
 }
 
 export function productForVersion({ line, color }, versionId) {
@@ -181,14 +184,18 @@ function productCard(line, color) {
   const label = colorLabel(color);
   const details = `data-product-open data-line-id="${line.id}" data-color-id="${color.id}" aria-haspopup="dialog"`;
   const photo = color.thumbnail ?? color.image;
+  const canOpen = openableColor(color);
+  const media = photo
+    ? imageMarkup(photo, { lazy: true })
+    : `<span class="product-card__photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto em preparação')}</span>`;
 
   return `<article class="product-card">
-    <button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}">
-      ${photo ? imageMarkup(photo, { lazy: true }) : `<span class="product-card__photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto em preparação')}</span>`}
-    </button>
+    ${canOpen
+      ? `<button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}">${media}</button>`
+      : `<div class="product-card__image">${media}</div>`}
     <div class="product-card__footer">
       <h4 class="product-card__title">${escapeHtml(label)}</h4>
-      <button type="button" class="product-card__details" ${details} aria-label="Adicionar item: ${escapeHtml(label)}">${icon('cart')}<span>Adicionar item</span></button>
+      <button type="button" class="product-card__details" ${canOpen ? details : 'disabled'} aria-label="Adicionar item: ${escapeHtml(label)}">${icon('cart')}<span>Adicionar item</span></button>
     </div>
   </article>`;
 }
@@ -196,13 +203,13 @@ function productCard(line, color) {
 function lineSection(line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
-  const { logo, materialBadge } = line;
+  const { logo, bannerLogo = logo, materialBadge } = line;
   const description = colors.some(color => color.image)
     ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
     : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
-    <header class="line-banner${logo ? '' : ' line-banner--text'}${materialBadge ? ' line-banner--with-badge' : ''}">
-      ${logo ? imageMarkup(logo, { lazy: true, className: 'line-banner__logo' }) : ''}
+    <header class="line-banner${bannerLogo ? '' : ' line-banner--text'}${materialBadge ? ' line-banner--with-badge' : ''}">
+      ${bannerLogo ? imageMarkup(bannerLogo, { lazy: true, className: 'line-banner__logo' }) : ''}
       <div class="line-banner__content">
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
         ${renderSpecs(line)}

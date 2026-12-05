@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.17 — Linha Fury**
+**v0.0.18 — Logomarca Fury e banner de encerramento**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada, e a Fury tem dez cores fotografadas. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
@@ -37,7 +37,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 1. Salve os arquivos fornecidos em `assets/originals/`. Coloque os arquivos web nas pastas de logotipos, banners e produtos que correspondem à linha. Cada objeto de imagem tem `src` com caminho relativo à raiz do site, `width` e `height` com dimensões reais em pixels e `alt` com texto alternativo descritivo.
 2. Abra `data/produtos.json` e adicione ou atualize o objeto da linha na lista `lines`. Use um `id` estável e exclusivo com letras minúsculas sem acento, números e hífens. Mantenha `status` como `pending` até ter `name`, `specs.weights`, `specs.hooks` e `colors`. Cadastre `logo` quando receber a logomarca oficial, `materialBadge` quando houver selo oficial do material e `showcase` quando houver fotografia oficial de encerramento. Enquanto estiver pendente, a linha aparece em “Nossas linhas” com “Em breve” e sua logomarca, quando cadastrada. Ao definir `available`, a linha ganha uma seção vertical na ordem do JSON e um link `#linha-<id>`. O orçamento é compartilhado entre as linhas.
-3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto entra na grade e no contador quando `available` for `true`. Use `photoPlaceholder` quando houver um texto específico para a foto pendente.
+3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto aparece na grade e no contador quando está disponível ou tem um texto cadastrado em `photoPlaceholder`. Para exibir uma cor pendente de identificação, use `available: false` e `variants: []` com um `photoPlaceholder`. O botão de adicionar fica desativado.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
 Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as cores 01, 23, 25, 28 e 55 da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento. A linha Vyper está cadastrada como pendente.
@@ -50,7 +50,9 @@ Cadastre versões em `line.versions`, cada uma com `id` estável e `name` para e
 
 A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprimento aproximado de 9 cm. A garateia Nº 2 — 3X é cadastrada em `specs.trebleHooks` e a colher Nº 2 em `specs.blade`. Use `specs.hooks: []` e `hook: null` nas variantes desse modelo.
 
-A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. O catálogo usa o nome Fury até o cadastro da logomarca oficial.
+A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. A logomarca oficial da Fury está em `bannerLogo`, que define a imagem do cabeçalho da seção. O atalho continua a usar o nome Fury. A linha tem dez cores fotografadas e duas pendentes de identificação e foto.
+
+O banner de encerramento `assets/banners/encerramento.webp` está no final de `main` em `index.html`. Declare as dimensões do arquivo ao substituir a imagem para reservar espaço e manter a proporção original.
 
 ## Cadastrar combinações e referências comerciais
 
