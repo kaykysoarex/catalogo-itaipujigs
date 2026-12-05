@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.22 — Fichas técnicas e logomarcas
+
+- Padronizadas as fichas dos sete banners com logo e nome lado a lado, valores alinhados à direita e divisões por gramatura.
+- Atualizadas as logomarcas da Cometinha 90 e da Apelação nos banners e atalhos do catálogo.
+
 ## v0.0.21 — Linha Vyper
 
 - Ativada a Vyper com logomarca e atalho em “Nossas linhas”, cinco cores fotografadas e rodapé com o tucunaré.

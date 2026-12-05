@@ -1622,9 +1622,9 @@
       "name": "Apelação",
       "status": "available",
       "logo": {
-        "src": "assets/logos/apelacao.webp",
+        "src": "assets/logos/apelacao-oficial.webp",
         "alt": "Logotipo Apelação Itaipu Jigs",
-        "width": 600,
+        "width": 800,
         "height": 400
       },
       "specs": {
@@ -2286,7 +2286,7 @@
       "name": "Cometinha 90",
       "status": "available",
       "logo": {
-        "src": "assets/logos/cometinha-90-transparente.png",
+        "src": "assets/logos/cometinha-90-oficial.png",
         "alt": "Logotipo Cometinha Itaipu Jigs",
         "width": 1600,
         "height": 800

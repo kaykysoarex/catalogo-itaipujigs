@@ -24,18 +24,10 @@
   .line-nav:has(> :nth-child(4)) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-
-  .line-specs--with-material .line-spec--length {
-    grid-column: auto;
-  }
 }
 
 .line-nav:has(> :nth-child(6)) {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-:is(.line-specs--with-versions, .line-specs--with-blade) .line-spec--length {
-  grid-column: auto;
 }
 
 @media (width < 30rem) {
@@ -67,24 +59,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .line-banner {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .line-banner__content {
-    padding-inline-start: 1.6rem;
-    border-inline-start: 2px solid var(--olive);
-  }
-
-  .line-banner--text {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .line-banner--text .line-banner__content {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-
   .cart-item {
     grid-template-columns: 4rem minmax(0, 1fr) auto;
     align-items: center;
@@ -93,31 +67,6 @@
   .cart-item__actions {
     grid-column: 3;
     justify-content: end;
-  }
-}
-
-@media (30rem <= width < 37.5rem) {
-  .line-banner:has(.line-weight-specs) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .line-banner:has(.line-weight-specs) .line-banner__content {
-    padding-inline-start: 0;
-    border-inline-start: 0;
-  }
-}
-
-@media (width < 52rem) {
-  .line-banner--with-badge {
-    grid-template-areas:
-      "logo badge"
-      "content content";
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
-
-  .line-banner--with-badge .line-banner__content {
-    padding-inline-start: 0;
-    border-inline-start: 0;
   }
 }
 
@@ -236,48 +185,11 @@
   .menu-toggle {
     display: none;
   }
-
-  .line-banner {
-    padding-inline: 2rem;
-  }
-
-  .line-banner--with-badge {
-    grid-template-areas: "logo content badge";
-    grid-template-columns: auto minmax(0, 1fr) auto;
-  }
-
-  .line-specs--with-length:not(.line-specs--with-material, .line-specs--with-blade) {
-    grid-template-columns: repeat(3, minmax(0, max-content));
-    gap: 0.55rem clamp(0.75rem, 2.2vw, 2.5rem);
-  }
-
-  .line-spec--length {
-    grid-column: auto;
-  }
 }
 
 @media (min-width: 60rem) {
   .product-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
-  .line-specs:not(.line-specs--with-length) {
-    gap: 0.55rem 2.5rem;
-  }
-
-  .line-specs--with-material, .line-specs--with-blade {
-    grid-template-columns: repeat(4, minmax(0, max-content));
-    gap: 0.55rem clamp(0.75rem, 2.2vw, 2.5rem);
-  }
-
-  .line-specs--with-versions {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (60rem <= width < 84rem) {
-  .line-banner--with-badge .line-specs--with-material {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

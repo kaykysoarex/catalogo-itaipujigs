@@ -86,7 +86,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.21', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.22', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -160,39 +160,40 @@ export function resolveSelection(lines, { lineId, colorId, versionId, weight, ho
   return { ...product, variant, ...(weightSpecs ? { weightSpecs } : {}) };
 }
 
+function renderSpecRows(rows) {
+  return `<dl class="line-specs">${rows.filter(([, , value]) => value).map(([symbol, label, value]) =>
+    `<div class="line-spec">
+      <dt>${icon(symbol)}<span>${label}</span></dt>
+      <dd>${escapeHtml(value)}</dd>
+    </div>`
+  ).join('')}</dl>`;
+}
+
+function componentSpecs({ trebleHook, blade, lengthCm }) {
+  return [
+    ['hook', 'Garateia', trebleHook],
+    ['blade', 'Colher', blade],
+    ['ruler', 'Comprimento', lengthCm && `≈\u00a0${lengthCm}\u00a0cm`],
+  ];
+}
+
 function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, material, byWeight }, versions }) {
   if (byWeight) {
-    const showBlade = weights.some(weight => byWeight[weight].blade !== undefined);
-    const showLength = weights.some(weight => byWeight[weight].lengthCm !== undefined);
-    const headings = [
-      ['weight', 'Gramatura'],
-      ['hook', 'Garateia'],
-      ...(showBlade ? [['blade', 'Colher']] : []),
-      ...(showLength ? [['ruler', 'Comprimento aproximado']] : []),
-    ];
-    return `<table class="line-weight-specs">
-      <thead><tr>${headings.map(([symbol, label]) =>
-        `<th scope="col">${showBlade ? `<span class="line-weight-specs__heading">${icon(symbol)}${label}</span>` : label}</th>`
-      ).join('')}</tr></thead>
-      <tbody>${weights.map(weight => {
-        const spec = byWeight[weight];
-        return `<tr><th scope="row">${escapeHtml(weight)}&nbsp;g</th>
-          <td>${escapeHtml(spec.trebleHook)}</td>
-          ${showBlade ? `<td>${escapeHtml(spec.blade ?? '—')}</td>` : ''}
-          ${showLength ? `<td>${spec.lengthCm ? `${escapeHtml(spec.lengthCm)}&nbsp;cm` : '—'}</td>` : ''}
-        </tr>`;
-      }).join('')}</tbody>
-    </table>`;
+    return `<div class="line-configurations">${weights.map(weight =>
+      `<div class="line-configuration">
+        <h3 class="line-configuration__weight">${icon('weight')}<span>${escapeHtml(weight)}&nbsp;g</span></h3>
+        ${renderSpecRows(componentSpecs(byWeight[weight]))}
+      </div>`
+    ).join('')}</div>`;
   }
-  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}${versions ? ' line-specs--with-versions' : ''}${blade ? ' line-specs--with-blade' : ''}">
-    <li class="line-spec">${icon('weight')}<span><strong>${weights.length === 1 ? 'Peso disponível' : 'Pesos disponíveis'}</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
-    ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
-    ${trebleHooks?.length ? `<li class="line-spec">${icon('hook')}<span><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span>${escapeHtml(trebleHooks.join(' · '))}</span></span></li>` : ''}
-    ${blade ? `<li class="line-spec">${icon('blade')}<span><strong>Colher</strong> <span>${escapeHtml(blade)}</span></span></li>` : ''}
-    ${lengthCm ? `<li class="line-spec line-spec--length">${icon('ruler')}<span><strong>Comprimento aproximado</strong> <span>${escapeHtml(lengthCm)} cm</span></span></li>` : ''}
-    ${material ? `<li class="line-spec">${icon('layers')}<span><strong>Material</strong> <span>${escapeHtml(material)}</span></span></li>` : ''}
-    ${versions ? `<li class="line-spec">${icon('layers')}<span><strong>Versões</strong> <span>${escapeHtml(versions.map(version => version.name).join(' · '))}</span></span></li>` : ''}
-  </ul>`;
+
+  return renderSpecRows([
+    ['weight', weights.length === 1 ? 'Peso' : 'Pesos', `${weights.join(' · ')}\u00a0g`],
+    ['hook', 'Anzol', hooks.join(' · ')],
+    ...componentSpecs({ trebleHook: trebleHooks?.join(' · '), blade, lengthCm }),
+    ['layers', 'Material', material],
+    ['layers', 'Versões', versions?.map(version => version.name).join(' · ')],
+  ]);
 }
 
 function productCard(line, color) {
@@ -223,13 +224,13 @@ function lineSection(line) {
     ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
     : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
-    <header class="line-banner${bannerLogo ? '' : ' line-banner--text'}${materialBadge ? ' line-banner--with-badge' : ''}">
-      ${bannerLogo ? imageMarkup(bannerLogo, { lazy: true, className: 'line-banner__logo' }) : ''}
-      <div class="line-banner__content">
+    <header class="line-banner">
+      <div class="line-banner__identity">
+        ${bannerLogo ? imageMarkup(bannerLogo, { lazy: true, className: 'line-banner__logo' }) : ''}
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
-        ${renderSpecs(line)}
+        ${materialBadge ? `<span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>` : ''}
       </div>
-      ${materialBadge ? `<span class="line-banner__badge">${imageMarkup(materialBadge, { lazy: true })}</span>` : ''}
+      <div class="line-banner__specs">${renderSpecs(line)}</div>
     </header>
     <div class="line-colors">
       <header class="line-colors__header">
