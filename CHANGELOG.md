@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.16 — Logomarca da Cometinha 90
+
+- Atualizada a logomarca da Cometinha 90 no banner da linha e no atalho em “Nossas linhas” com o arquivo fornecido pela Itaipu Jigs.
+
 ## v0.0.15 — Linha Cometinha 90
 
 - Adicionada a Cometinha 90 após Apelação, com logomarca oficial, atalho em “Nossas linhas” e fotografias de 12 cores em ordem numérica.

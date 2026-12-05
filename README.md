@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.15 — Linha Cometinha 90**
+**v0.0.16 — Logomarca da Cometinha 90**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 

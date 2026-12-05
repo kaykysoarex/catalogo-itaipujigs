@@ -2286,7 +2286,7 @@
       "name": "Cometinha 90",
       "status": "available",
       "logo": {
-        "src": "assets/logos/cometinha-90.webp",
+        "src": "assets/logos/cometinha-90.webp?v=0.0.16",
         "alt": "Logotipo Cometinha Itaipu Jigs",
         "width": 600,
         "height": 300
