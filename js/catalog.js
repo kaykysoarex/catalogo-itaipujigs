@@ -86,7 +86,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.22', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.23', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -112,6 +112,7 @@ export async function loadCatalog() {
           !validWeightSpecs(specs.byWeight, specs.weights) ||
           (line.logo !== undefined && !validImage(line.logo)) ||
           (line.bannerLogo !== undefined && !validImage(line.bannerLogo)) ||
+          (line.bannerWatermark !== undefined && typeof line.bannerWatermark !== 'boolean') ||
           (line.showcase !== undefined && !validImage(line.showcase)) ||
           (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
           !validVersions(line.versions, specs.trebleHooks) || !validColors(line.colors, specs, line.versions)) {
@@ -220,11 +221,15 @@ function lineSection(line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
   const { logo, bannerLogo = logo, materialBadge } = line;
-  const description = colors.some(color => color.image)
-    ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
-    : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
+  const pendingColors = !colors.some(openableColor);
+  const description = pendingColors
+    ? 'As fotos e a identificação das cores serão adicionadas após a confirmação.'
+    : colors.some(color => color.image)
+      ? 'Selecione uma cor para ver a isca de perto e montar sua solicitação.'
+      : 'Selecione uma cor para configurar a isca e montar sua solicitação.';
   return `<section class="catalog-line" id="linha-${line.id}" aria-labelledby="titulo-${line.id}">
     <header class="line-banner">
+      ${line.bannerWatermark && bannerLogo ? imageMarkup({ ...bannerLogo, alt: '' }, { lazy: true, className: 'line-banner__watermark' }) : ''}
       <div class="line-banner__identity">
         ${bannerLogo ? imageMarkup(bannerLogo, { lazy: true, className: 'line-banner__logo' }) : ''}
         <h2 class="line-banner__title" id="titulo-${line.id}">${escapeHtml(line.name)}</h2>
@@ -238,7 +243,7 @@ function lineSection(line) {
           <h3 class="line-colors__title">Variações de cores</h3>
           <p class="line-colors__description">${description}</p>
         </div>
-        <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}</p>
+        <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}${pendingColors ? (count === 1 ? ' prevista' : ' previstas') : ''}</p>
       </header>
       <div class="product-grid">${colors.map(color => productCard(line, color)).join('')}</div>
     </div>

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.23 — Linha Croma
+
+- Adicionada a Croma entre Apelação e Cometinha 90, com logo, ficha técnica e atalho em “Nossas linhas”.
+- Reservadas oito vagas de cores e 32 combinações. As opções entram no fluxo de orçamento após a identificação das cores.
+
 ## v0.0.22 — Fichas técnicas e logomarcas
 
 - Padronizadas as fichas dos sete banners com logo e nome lado a lado, valores alinhados à direita e divisões por gramatura.

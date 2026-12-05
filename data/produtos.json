@@ -2282,6 +2282,304 @@
       ]
     },
     {
+      "id": "croma",
+      "name": "Croma",
+      "status": "available",
+      "logo": {
+        "src": "assets/logos/croma.webp",
+        "alt": "Logotipo Croma Itaipu Jigs",
+        "width": 768,
+        "height": 512
+      },
+      "bannerWatermark": true,
+      "specs": {
+        "weights": [
+          8,
+          10,
+          12,
+          15
+        ],
+        "hooks": [
+          "5/0"
+        ],
+        "material": "Sintético"
+      },
+      "colors": [
+        {
+          "id": "pendente-a",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-b",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-c",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-d",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-e",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-f",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-g",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        },
+        {
+          "id": "pendente-h",
+          "label": "Cor a confirmar",
+          "officialNumber": null,
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": false,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "cometinha-90",
       "name": "Cometinha 90",
       "status": "available",

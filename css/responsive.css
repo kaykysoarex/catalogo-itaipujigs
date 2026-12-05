@@ -31,16 +31,17 @@
 }
 
 @media (width < 30rem) {
-  .line-nav:has(> :is(:nth-child(5), :nth-child(7)):last-child) {
+  .line-nav:has(> :is(:nth-child(5), :nth-child(7), :nth-child(8)):last-child) {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
-  .line-nav:has(> :is(:nth-child(5), :nth-child(7)):last-child) > * {
+  .line-nav:has(> :is(:nth-child(5), :nth-child(7), :nth-child(8)):last-child) > * {
     grid-column: span 2;
   }
 
   .line-nav:has(> :is(:nth-child(5), :nth-child(7)):last-child) > :nth-child(4),
-  .line-nav:has(> :nth-child(7):last-child) > :nth-child(6) {
+  .line-nav:has(> :nth-child(7):last-child) > :nth-child(6),
+  .line-nav:has(> :nth-child(8):last-child) > :nth-child(7) {
     grid-column: 2 / span 2;
   }
 }
@@ -130,6 +131,11 @@
   .line-nav:has(> :nth-child(7)) {
     grid-template-columns: repeat(7, minmax(0, 1fr));
     inline-size: min(100%, 54rem);
+  }
+
+  .line-nav:has(> :nth-child(8)) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    inline-size: min(100%, 60rem);
   }
 }
 

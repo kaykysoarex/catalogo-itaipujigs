@@ -140,6 +140,25 @@
   color: var(--white);
 }
 
+.line-banner:has(> .line-banner__watermark) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.line-banner__watermark {
+  position: absolute;
+  z-index: -1;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  inline-size: clamp(16rem, 45vw, 32rem);
+  max-inline-size: none;
+  block-size: auto;
+  opacity: 0.13;
+  pointer-events: none;
+  transform: translate(10%, -50%);
+}
+
 .line-banner__identity,
 .line-banner__specs {
   max-inline-size: 54rem;
