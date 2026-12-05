@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.13 — Fotografias temporárias da Peninha
+
+- Adicionadas fotos das iscas na embalagem para as cores 02, 05, 06, 24, 26, 31 e 36 da Peninha. As demais cinco cores exibem “Foto em breve” e seguem disponíveis para orçamento.
+- Mantidas as dimensões da grade com as fotos verticais centralizadas e inteiras. Aplicada a inclinação de 30° à direita no selo Bucktail.
+
 ## v0.0.12 — Linha Apelação
 
 - Adicionada a seção Apelação após Peninha, com logomarca oficial, atalho em “Nossas linhas”, 12 cores, sete fotografias e cinco cards com “Foto em breve”.

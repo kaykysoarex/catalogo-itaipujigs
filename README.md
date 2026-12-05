@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.12 — Linha Apelação**
+**v0.0.13 — Fotografias temporárias da Peninha**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha e Apelação têm 12 cores cada. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11, a Apelação tem sete e as fotografias da Peninha estão pendentes. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade, com seleção de versão para a Apelação. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha e Apelação têm 12 cores cada. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade, com seleção de versão para a Apelação. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -40,7 +40,9 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 3. Em `colors`, cadastre um `id` exclusivo na linha, o `label`, a `image`, o indicador booleano `available` e a lista `variants`. Para a grade, adicione `thumbnail` como imagem opcional de menor resolução. Grave a numeração oficial em `officialNumber` como texto, preservando os zeros à esquerda. Ela será exibida como `Cor NN`. Se o número estiver pendente, use `officialNumber: null` e o catálogo exibirá o `label`. A ordem do JSON controla a apresentação. Use `image: null` e omita `thumbnail` enquanto faltar a foto original. Uma cor sem foto entra na grade e no contador quando `available` for `true`. Use `photoPlaceholder` quando houver um texto específico para a foto pendente.
 4. Preserve os identificadores internos ao corrigir rótulos ou fotografias, pois os rascunhos locais referenciam esses identificadores. Confira o catálogo e cada modal após a edição.
 
-Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as 12 cores da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento. A linha Vyper está cadastrada como pendente.
+Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as cores 01, 23, 25, 28 e 55 da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento. A linha Vyper está cadastrada como pendente.
+
+As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os PNGs recebidos ficam em `assets/originals/peninha/temporarias/`. Para substituí-los pelas fotos definitivas, gere as imagens web em `assets/produtos/peninha/` seguindo os nomes `cor-NN.webp` e `cor-NN-thumb.webp` e atualize `image` e `thumbnail` no cadastro de cada cor.
 
 A Apelação oferece as versões Chavantes e Itaipu com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
 

@@ -1,4 +1,4 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.12';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.13';
 import { isQuantity } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js';
 

@@ -1175,8 +1175,18 @@
           "id": "cor-02",
           "label": "Cor 02",
           "officialNumber": "02",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-02.webp",
+            "alt": "Isca Peninha Cor 02 na embalagem",
+            "width": 231,
+            "height": 571
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-02-thumb.webp",
+            "alt": "Isca Peninha Cor 02 na embalagem",
+            "width": 155,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1209,8 +1219,18 @@
           "id": "cor-05",
           "label": "Cor 05",
           "officialNumber": "05",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-05.webp",
+            "alt": "Isca Peninha Cor 05 na embalagem",
+            "width": 224,
+            "height": 574
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-05-thumb.webp",
+            "alt": "Isca Peninha Cor 05 na embalagem",
+            "width": 150,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1243,8 +1263,18 @@
           "id": "cor-06",
           "label": "Cor 06",
           "officialNumber": "06",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-06.webp",
+            "alt": "Isca Peninha Cor 06 na embalagem",
+            "width": 225,
+            "height": 562
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-06-thumb.webp",
+            "alt": "Isca Peninha Cor 06 na embalagem",
+            "width": 154,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1311,8 +1341,18 @@
           "id": "cor-24",
           "label": "Cor 24",
           "officialNumber": "24",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-24.webp",
+            "alt": "Isca Peninha Cor 24 na embalagem",
+            "width": 246,
+            "height": 565
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-24-thumb.webp",
+            "alt": "Isca Peninha Cor 24 na embalagem",
+            "width": 167,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1379,8 +1419,18 @@
           "id": "cor-26",
           "label": "Cor 26",
           "officialNumber": "26",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-26.webp",
+            "alt": "Isca Peninha Cor 26 na embalagem",
+            "width": 238,
+            "height": 574
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-26-thumb.webp",
+            "alt": "Isca Peninha Cor 26 na embalagem",
+            "width": 159,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1447,8 +1497,18 @@
           "id": "cor-31",
           "label": "Cor 31",
           "officialNumber": "31",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-31.webp",
+            "alt": "Isca Peninha Cor 31 na embalagem",
+            "width": 228,
+            "height": 561
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-31-thumb.webp",
+            "alt": "Isca Peninha Cor 31 na embalagem",
+            "width": 156,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {
@@ -1481,8 +1541,18 @@
           "id": "cor-36",
           "label": "Cor 36",
           "officialNumber": "36",
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
+          "image": {
+            "src": "assets/produtos/peninha/cor-36.webp",
+            "alt": "Isca Peninha Cor 36 na embalagem",
+            "width": 235,
+            "height": 579
+          },
+          "thumbnail": {
+            "src": "assets/produtos/peninha/cor-36-thumb.webp",
+            "alt": "Isca Peninha Cor 36 na embalagem",
+            "width": 156,
+            "height": 384
+          },
           "available": true,
           "variants": [
             {

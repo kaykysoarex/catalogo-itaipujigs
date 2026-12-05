@@ -182,6 +182,10 @@
   object-fit: contain;
 }
 
+#linha-peninha .line-banner__badge img {
+  transform: rotate(30deg);
+}
+
 .line-banner__title {
   font-family: var(--font-display);
   font-style: italic;
