@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.13 — Fotografias temporárias da Peninha**
+**v0.0.14 — Atualização da fotografia da capa**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha e Apelação têm 12 cores cada. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade, com seleção de versão para a Apelação. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
@@ -57,7 +57,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 ## Configurar canais e capa
 
 - Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
-- A capa usa o recorte fotográfico da capa oficial fornecida. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
+- A capa usa a fotografia fornecida pela Itaipu Jigs com o título e a borda gráfica da capa do catálogo. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
 - Solicite ao fabricante os códigos comerciais de cada configuração e as fotografias originais das 12 cores da Peninha, da Cor 25 do Foguetinho e das cores pendentes da Apelação. Solicite fotos, logomarca e especificações antes de ativar Vyper.
 
 ## Preparar publicação na Vercel

@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.14 — Atualização da fotografia da capa
+
+- Substituída a fotografia principal pela nova imagem fornecida pela Itaipu Jigs no mesmo quadro, com o título e a borda gráfica originais.
+
 ## v0.0.13 — Fotografias temporárias da Peninha
 
 - Adicionadas fotos das iscas na embalagem para as cores 02, 05, 06, 24, 26, 31 e 36 da Peninha. As demais cinco cores exibem “Foto em breve” e seguem disponíveis para orçamento.
