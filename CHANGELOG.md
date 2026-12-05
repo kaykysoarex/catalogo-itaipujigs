@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.15 — Linha Cometinha 90
+
+- Adicionada a Cometinha 90 após Apelação, com logomarca oficial, atalho em “Nossas linhas” e fotografias de 12 cores em ordem numérica.
+- Disponibilizadas as especificações de 14 g, garateia Nº 2 — 3X, colher Nº 2 e comprimento aproximado de 9 cm. A única gramatura já vem preenchida nos detalhes.
+- Integradas as 12 cores ao carrinho, aos rascunhos locais e à geração do orçamento para WhatsApp.
+
 ## v0.0.14 — Atualização da fotografia da capa
 
 - Substituída a fotografia principal pela nova imagem fornecida pela Itaipu Jigs no mesmo quadro, com o título e a borda gráfica originais.

@@ -1,4 +1,4 @@
-import { escapeHtml, icon, imageMarkup } from './ui.js?v=0.0.6';
+import { escapeHtml, icon, imageMarkup } from './ui.js?v=0.0.15';
 
 const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const textValue = value => typeof value === 'string' && value.trim().length > 0;
@@ -74,7 +74,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.13', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.15', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
 
   const data = await response.json();
@@ -96,6 +96,7 @@ export async function loadCatalog() {
             new Set(specs.trebleHooks).size !== specs.trebleHooks.length)) ||
           (specs.lengthCm !== undefined && !measurementValue(specs.lengthCm)) ||
           (specs.material !== undefined && !textValue(specs.material)) ||
+          (specs.blade !== undefined && !textValue(specs.blade)) ||
           !validImage(line.logo) || (line.showcase !== undefined && !validImage(line.showcase)) ||
           (line.materialBadge !== undefined && !validImage(line.materialBadge)) ||
           !validVersions(line.versions, specs.trebleHooks) || !validColors(line.colors, specs, line.versions)) {
@@ -143,11 +144,12 @@ export function resolveSelection(lines, { lineId, colorId, versionId, weight, ho
   return { ...product, variant };
 }
 
-function renderSpecs({ specs: { weights, hooks, trebleHooks, lengthCm, material }, versions }) {
-  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}${versions ? ' line-specs--with-versions' : ''}">
-    <li class="line-spec">${icon('weight')}<span><strong>Pesos disponíveis</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
+function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, material }, versions }) {
+  return `<ul class="line-specs${lengthCm ? ' line-specs--with-length' : ''}${material ? ' line-specs--with-material' : ''}${versions ? ' line-specs--with-versions' : ''}${blade ? ' line-specs--with-blade' : ''}">
+    <li class="line-spec">${icon('weight')}<span><strong>${weights.length === 1 ? 'Peso disponível' : 'Pesos disponíveis'}</strong> <span>${escapeHtml(weights.map(weight => `${weight}\u00a0g`).join(' · '))}</span></span></li>
     ${hooks.length ? `<li class="line-spec">${icon('hook')}<span><strong>Anzóis disponíveis</strong> <span>${escapeHtml(hooks.join(' · '))}</span></span></li>` : ''}
-    ${trebleHooks?.length ? `<li class="line-spec">${icon('hook')}<span><strong>Garateias disponíveis</strong> <span>${escapeHtml(trebleHooks.join(' · '))}</span></span></li>` : ''}
+    ${trebleHooks?.length ? `<li class="line-spec">${icon('hook')}<span><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span>${escapeHtml(trebleHooks.join(' · '))}</span></span></li>` : ''}
+    ${blade ? `<li class="line-spec">${icon('blade')}<span><strong>Colher</strong> <span>${escapeHtml(blade)}</span></span></li>` : ''}
     ${lengthCm ? `<li class="line-spec line-spec--length">${icon('ruler')}<span><strong>Comprimento aproximado</strong> <span>${escapeHtml(lengthCm)} cm</span></span></li>` : ''}
     ${material ? `<li class="line-spec">${icon('layers')}<span><strong>Material</strong> <span>${escapeHtml(material)}</span></span></li>` : ''}
     ${versions ? `<li class="line-spec">${icon('layers')}<span><strong>Versões</strong> <span>${escapeHtml(versions.map(version => version.name).join(' · '))}</span></span></li>` : ''}

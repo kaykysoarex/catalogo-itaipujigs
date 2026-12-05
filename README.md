@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.14 — Atualização da fotografia da capa**
+**v0.0.15 — Linha Cometinha 90**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha e Apelação têm 12 cores cada. A Micro Pérola tem as 12 cores fotografadas, o Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor, gramatura, anzol e quantidade, com seleção de versão para a Apelação. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -47,6 +47,8 @@ As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os 
 A Apelação oferece as versões Chavantes e Itaipu com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
 
 Cadastre versões em `line.versions`, cada uma com `id` estável e `name` para exibição. Garateias específicas podem ser registradas em `version.trebleHooks` usando opções de `specs.trebleHooks`. Em `color.versionOverrides`, uma entrada com `versionId` pode substituir `variants` ou `image` e `thumbnail` daquela cor na versão indicada. O catálogo usa os dados gerais da cor quando a entrada correspondente estiver ausente. A versão integra a identificação dos itens salvos na mesma chave de armazenamento.
+
+A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprimento aproximado de 9 cm. A garateia Nº 2 — 3X é cadastrada em `specs.trebleHooks` e a colher Nº 2 em `specs.blade`. Use `specs.hooks: []` e `hook: null` nas variantes desse modelo.
 
 ## Cadastrar combinações e referências comerciais
 

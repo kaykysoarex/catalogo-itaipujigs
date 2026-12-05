@@ -2282,6 +2282,342 @@
       ]
     },
     {
+      "id": "cometinha-90",
+      "name": "Cometinha 90",
+      "status": "available",
+      "logo": {
+        "src": "assets/logos/cometinha-90.webp",
+        "alt": "Logotipo Cometinha Itaipu Jigs",
+        "width": 600,
+        "height": 300
+      },
+      "specs": {
+        "weights": [
+          14
+        ],
+        "hooks": [],
+        "trebleHooks": [
+          "Nº 2 — 3X"
+        ],
+        "blade": "Nº 2",
+        "lengthCm": 9
+      },
+      "colors": [
+        {
+          "id": "cor-01",
+          "label": "Cor 01",
+          "officialNumber": "01",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-01.webp",
+            "alt": "Isca Cometinha 90 na Cor 01",
+            "width": 936,
+            "height": 702
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-01-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 01",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-02.webp",
+            "alt": "Isca Cometinha 90 na Cor 02",
+            "width": 984,
+            "height": 738
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-02-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 02",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-04",
+          "label": "Cor 04",
+          "officialNumber": "04",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-04.webp",
+            "alt": "Isca Cometinha 90 na Cor 04",
+            "width": 1008,
+            "height": 756
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-04-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 04",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-06",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-06.webp",
+            "alt": "Isca Cometinha 90 na Cor 06",
+            "width": 984,
+            "height": 738
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-06-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 06",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-07",
+          "label": "Cor 07",
+          "officialNumber": "07",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-07.webp",
+            "alt": "Isca Cometinha 90 na Cor 07",
+            "width": 980,
+            "height": 735
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-07-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 07",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-10",
+          "label": "Cor 10",
+          "officialNumber": "10",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-10.webp",
+            "alt": "Isca Cometinha 90 na Cor 10",
+            "width": 984,
+            "height": 738
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-10-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 10",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-23",
+          "label": "Cor 23",
+          "officialNumber": "23",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-23.webp",
+            "alt": "Isca Cometinha 90 na Cor 23",
+            "width": 984,
+            "height": 738
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-23-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 23",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-28",
+          "label": "Cor 28",
+          "officialNumber": "28",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-28.webp",
+            "alt": "Isca Cometinha 90 na Cor 28",
+            "width": 868,
+            "height": 651
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-28-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 28",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-29",
+          "label": "Cor 29",
+          "officialNumber": "29",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-29.webp",
+            "alt": "Isca Cometinha 90 na Cor 29",
+            "width": 1056,
+            "height": 792
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-29-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 29",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-30",
+          "label": "Cor 30",
+          "officialNumber": "30",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-30.webp",
+            "alt": "Isca Cometinha 90 na Cor 30",
+            "width": 988,
+            "height": 741
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-30-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 30",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-35",
+          "label": "Cor 35",
+          "officialNumber": "35",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-35.webp",
+            "alt": "Isca Cometinha 90 na Cor 35",
+            "width": 1044,
+            "height": 783
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-35-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 35",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-60",
+          "label": "Cor 60",
+          "officialNumber": "60",
+          "image": {
+            "src": "assets/produtos/cometinha-90/cor-60.webp",
+            "alt": "Isca Cometinha 90 na Cor 60",
+            "width": 1200,
+            "height": 900
+          },
+          "thumbnail": {
+            "src": "assets/produtos/cometinha-90/cor-60-thumb.webp",
+            "alt": "Isca Cometinha 90 na Cor 60",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
+          "variants": [
+            {
+              "weight": 14,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "vyper",
       "name": "Vyper",
       "status": "pending"

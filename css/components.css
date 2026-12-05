@@ -438,6 +438,10 @@ a.line-link:hover, a.line-link:focus-visible, .line-link[aria-current="location"
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
+.form-options > .form-field:only-child {
+  grid-column: 1 / -1;
+}
+
 .form-field {
   display: grid;
   align-content: start;

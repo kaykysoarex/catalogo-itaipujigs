@@ -1,6 +1,6 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.13';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.15';
 import { isQuantity } from './storage.js?v=0.0.12';
-import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js';
+import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js?v=0.0.15';
 
 const noHookValue = 'sem-anzol';
 const pendingCode = 'Código comercial aguardando confirmação.';
@@ -13,10 +13,12 @@ function productVariants({ line, color, version }) {
   return color.available && (!line.versions || version) ? color.variants.filter(variant => variant.available) : [];
 }
 
-function weightOptions(line, variants, placeholder = 'Selecione a gramatura') {
-  return option('', placeholder) + line.specs.weights
-    .filter(weight => variants.some(variant => variant.weight === weight))
-    .map(weight => option(weight, `${weight} g`)).join('');
+function weightsForVariants(line, variants) {
+  return line.specs.weights.filter(weight => variants.some(variant => variant.weight === weight));
+}
+
+function weightOptions(weights, placeholder) {
+  return option('', placeholder) + weights.map(weight => option(weight, `${weight} g`)).join('');
 }
 
 function productMedia(color, colorReference) {
@@ -27,12 +29,12 @@ function productMedia(color, colorReference) {
   </button>${colorReference ? '<p class="product-photo-status product-media__note">Foto de referência da cor.</p>' : ''}`;
 }
 
-function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) {
-  const { lengthCm, material, trebleHooks } = line.specs;
+function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook }) {
+  const { hooks, lengthCm, material, trebleHooks, blade } = line.specs;
   const { versions } = line;
-  const ready = availableVariants.length > 0;
+  const ready = weights.length > 0;
   const weightPlaceholder = versions ? 'Selecione a versão' : ready ? 'Selecione a gramatura' : 'A confirmar';
-  const pendingDetails = fixedHook ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
+  const pendingDetails = fixedHook || !hooks.length ? 'Gramaturas e código desta cor' : 'Gramaturas, anzóis e código desta cor';
   return `${dialogHeader({ id: 'product-title', title: colorLabel(color), kicker: `Linha ${line.name}`, closeLabel: 'Fechar detalhes da isca' })}
     <div class="dialog-body product-layout${color.image ? '' : ' product-layout--without-photo'}" data-product-layout>
       <div class="product-media" data-product-media>${productMedia(color, Boolean(versions))}</div>
@@ -48,17 +50,20 @@ function renderProduct({ line, color, canDraft, availableVariants, fixedHook }) 
         </label>` : ''}
         <div class="form-options${fixedHook ? ' form-options--fixed-hook' : ''}">
           <label class="form-field"><span>Gramatura</span>
-            <select name="weight" ${ready ? 'required' : 'disabled'}>
-              ${weightOptions(line, availableVariants, weightPlaceholder)}
-            </select>
+            ${fixedWeight !== null
+              ? `<input name="weight" type="text" value="${escapeHtml(fixedWeight)} g" readonly>`
+              : `<select name="weight" ${ready ? 'required' : 'disabled'}>
+                ${weightOptions(weights, weightPlaceholder)}
+              </select>`}
           </label>
-          <label class="form-field" data-hook-field><span>Anzol</span>
+          ${hooks.length ? `<label class="form-field" data-hook-field><span>Anzol</span>
             ${fixedHook
               ? `<input name="hook" type="text" value="${escapeHtml(fixedHook)}" readonly>`
               : `<select name="hook" disabled>${option('', ready ? 'Selecione a gramatura' : 'A confirmar')}</select>`}
-          </label>
+          </label>` : ''}
         </div>
-        ${trebleHooks?.length ? `<p><strong>Garateias disponíveis</strong> <span data-product-treble>${escapeHtml(trebleHooks.join(' · '))}</span></p>` : ''}
+        ${trebleHooks?.length ? `<p><strong>${trebleHooks.length === 1 ? 'Garateia' : 'Garateias disponíveis'}</strong> <span data-product-treble>${escapeHtml(trebleHooks.join(' · '))}</span></p>` : ''}
+        ${blade ? `<p><strong>Colher</strong> ${escapeHtml(blade)}</p>` : ''}
         ${lengthCm ? `<p class="product-length"><strong>Comprimento aproximado:</strong> ${escapeHtml(lengthCm)} cm</p>` : ''}
         ${material ? `<p><strong>Material</strong> ${escapeHtml(material)}</p>` : ''}
         <div class="form-field">
@@ -84,13 +89,15 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     const { line, color } = product;
     let selectedProduct = product;
     let availableVariants = productVariants(selectedProduct);
+    const weights = weightsForVariants(line, availableVariants);
+    const fixedWeight = !line.versions && weights.length === 1 ? weights[0] : null;
     const canDraft = !line.versions && color.available && !color.variants.length;
     const defaultHook = soleHook(line);
     const hasOtherHook = variant => variant.available && variant.hook !== defaultHook;
     const multipleHooks = color.available && (color.variants.some(hasOtherHook) ||
       color.versionOverrides?.some(override => override.variants?.some(hasOtherHook)));
     const fixedHook = multipleHooks ? null : defaultHook;
-    productContent.innerHTML = renderProduct({ line, color, canDraft, availableVariants, fixedHook });
+    productContent.innerHTML = renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook });
 
     const form = productContent.querySelector('[data-product-form]');
     const { version: versionControl, weight, hook, quantity } = form.elements;
@@ -106,9 +113,11 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     const treble = form.querySelector('[data-product-treble]');
     let variant = null;
 
+    const selectedWeight = () => fixedWeight ?? Number(weight.value);
+
     function updateSelection() {
-      const chosenWeight = Number(weight.value);
-      const chosenHook = hook.value === noHookValue ? null : hook.value;
+      const chosenWeight = selectedWeight();
+      const chosenHook = hook && hook.value !== noHookValue ? hook.value : null;
       variant = availableVariants.find(item => item.weight === chosenWeight && item.hook === chosenHook);
 
       if (!canDraft) {
@@ -128,7 +137,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     }
 
     function updateHooks() {
-      const options = availableVariants.filter(item => item.weight === Number(weight.value));
+      const options = availableVariants.filter(item => item.weight === selectedWeight());
       const previousHook = hook.value;
       hook.disabled = !options.length;
       hookField.hidden = options.length === 1 && options[0].hook === null;
@@ -140,17 +149,18 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       updateSelection();
     }
 
-    const updateWeightSelection = fixedHook ? updateSelection : updateHooks;
+    const updateWeightSelection = hook && !fixedHook ? updateHooks : updateSelection;
 
     versionControl?.addEventListener('change', () => {
       const previousImage = selectedProduct.color.image;
       const previousWeight = weight.value;
       selectedProduct = productForVersion(product, versionControl.value);
       availableVariants = productVariants(selectedProduct);
-      const ready = availableVariants.length > 0;
+      const versionWeights = weightsForVariants(line, availableVariants);
+      const ready = versionWeights.length > 0;
       const placeholder = selectedProduct.version ? (ready ? 'Selecione a gramatura' : 'Indisponível') : 'Selecione a versão';
-      weight.innerHTML = weightOptions(line, availableVariants, placeholder);
-      weight.value = availableVariants.some(item => String(item.weight) === previousWeight) ? previousWeight : '';
+      weight.innerHTML = weightOptions(versionWeights, placeholder);
+      weight.value = versionWeights.includes(Number(previousWeight)) ? previousWeight : '';
       weight.disabled = quantity.disabled = !ready;
       weight.required = ready;
 
@@ -167,7 +177,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       updateWeightSelection();
     });
     weight.addEventListener('change', updateWeightSelection);
-    hook.addEventListener('change', updateSelection);
+    hook?.addEventListener('change', updateSelection);
     quantity.addEventListener('input', updateSelection);
     for (const button of [minus, plus]) {
       button.addEventListener('click', () => {
@@ -205,7 +215,8 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       }
     });
 
-    updateSelection();
+    if (fixedWeight !== null) updateWeightSelection();
+    else updateSelection();
     openProduct(trigger);
   };
 }
