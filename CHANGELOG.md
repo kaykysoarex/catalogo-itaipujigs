@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.19 — Rodapé e atalho da Fury
+
+- Integrada a fotografia panorâmica à seção Fury com o componente de rodapé do Micro Pérola.
+- Aplicada a logo oficial no atalho da Fury em “Nossas linhas” e no cabeçalho da seção.
+
 ## v0.0.18 — Logomarca Fury e banner de encerramento
 
 - Aplicada a logomarca oficial no cabeçalho da Fury e exibidas duas cores pendentes de identificação e fotografia junto às dez já fotografadas.

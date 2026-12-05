@@ -1,4 +1,4 @@
-import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.18';
+import { colorLabel, resolveSelection, soleHook } from './catalog.js?v=0.0.19';
 import { isQuantity, loadDraft, saveDraft, selectionKey } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog, unitsLabel } from './ui.js?v=0.0.15';
 import { prepareWhatsApp } from './whatsapp.js?v=0.0.17';

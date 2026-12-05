@@ -128,7 +128,7 @@
   background: var(--white);
 }
 
-#linha-perola {
+.catalog-line:has(> .line-photo) {
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
@@ -342,10 +342,6 @@
   aspect-ratio: 2.65;
   object-fit: cover;
   object-position: center 33%;
-}
-
-.catalog-closing img {
-  inline-size: 100%;
 }
 
 .site-footer {

@@ -2621,11 +2621,17 @@
       "id": "fury",
       "name": "Fury",
       "status": "available",
-      "bannerLogo": {
+      "logo": {
         "src": "assets/logos/fury.webp",
         "alt": "Logotipo Fury Itaipu Jigs",
         "width": 600,
         "height": 400
+      },
+      "showcase": {
+        "src": "assets/banners/encerramento.webp",
+        "alt": "Três fotografias de pesca esportiva com iscas da Itaipu Jigs",
+        "width": 1280,
+        "height": 548
       },
       "specs": {
         "weights": [
