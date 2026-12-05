@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.25 — Primeiras cinco cores da Croma
+
+- Cadastradas as fotos das cores 01, 02, 05, 07 e 23 da Croma e habilitadas suas gramaturas no rascunho. Três variações aguardam identificação.
+
 ## v0.0.24 — Banner da Croma
 
 - Retirada a marca d’água do banner da Croma.

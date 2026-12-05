@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.24 — Banner da Croma**
+**v0.0.25 — Primeiras cinco cores da Croma**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas e a Vyper tem cinco. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
 
@@ -35,7 +35,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 Os banners compartilham a mesma ficha técnica, renderizada a partir do cadastro de cada linha. As linhas com `specs.byWeight` exibem grupos por gramatura.
 
-A Croma aparece entre Apelação e Cometinha 90. Os oito cards da Croma aguardam identificação. Cada card reserva uma combinação para cada peso confirmado (8, 10, 12 e 15 g), com anzol 5/0. Ao receber os dados oficiais, preencha `officialNumber`, cadastre a foto, habilite a cor e as variantes confirmadas com `available: true` e inclua o `commercialCode` de cada combinação quando informado.
+A Croma aparece entre Apelação e Cometinha 90. As cores 01, 02, 05, 07 e 23 têm foto e podem ser adicionadas ao rascunho. Três vagas aguardam identificação. Cada cor aceita 8, 10, 12 e 15 g, com anzol 5/0. Ao receber os dados oficiais, preencha `officialNumber`, cadastre a foto, habilite a cor e as variantes confirmadas com `available: true` e inclua o `commercialCode` de cada combinação quando informado.
 
 ## Cadastrar linhas e cores
 

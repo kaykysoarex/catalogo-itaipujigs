@@ -2305,172 +2305,222 @@
       },
       "colors": [
         {
-          "id": "pendente-a",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
+          "id": "cor-01",
+          "label": "Cor 01",
+          "officialNumber": "01",
+          "image": {
+            "src": "assets/produtos/croma/cor-01.webp",
+            "alt": "Isca Croma na Cor 01",
+            "width": 1672,
+            "height": 941
+          },
+          "thumbnail": {
+            "src": "assets/produtos/croma/cor-01-thumb.webp",
+            "alt": "Isca Croma na Cor 01",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
           "variants": [
             {
               "weight": 8,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 10,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 12,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 15,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             }
           ]
         },
         {
-          "id": "pendente-b",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
+          "id": "cor-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
+          "image": {
+            "src": "assets/produtos/croma/cor-02.webp",
+            "alt": "Isca Croma na Cor 02",
+            "width": 1672,
+            "height": 941
+          },
+          "thumbnail": {
+            "src": "assets/produtos/croma/cor-02-thumb.webp",
+            "alt": "Isca Croma na Cor 02",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
           "variants": [
             {
               "weight": 8,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 10,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 12,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 15,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             }
           ]
         },
         {
-          "id": "pendente-c",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
+          "id": "cor-05",
+          "label": "Cor 05",
+          "officialNumber": "05",
+          "image": {
+            "src": "assets/produtos/croma/cor-05.webp",
+            "alt": "Isca Croma na Cor 05",
+            "width": 1672,
+            "height": 941
+          },
+          "thumbnail": {
+            "src": "assets/produtos/croma/cor-05-thumb.webp",
+            "alt": "Isca Croma na Cor 05",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
           "variants": [
             {
               "weight": 8,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 10,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 12,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 15,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             }
           ]
         },
         {
-          "id": "pendente-d",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
+          "id": "cor-07",
+          "label": "Cor 07",
+          "officialNumber": "07",
+          "image": {
+            "src": "assets/produtos/croma/cor-07.webp",
+            "alt": "Isca Croma na Cor 07",
+            "width": 1672,
+            "height": 941
+          },
+          "thumbnail": {
+            "src": "assets/produtos/croma/cor-07-thumb.webp",
+            "alt": "Isca Croma na Cor 07",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
           "variants": [
             {
               "weight": 8,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 10,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 12,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 15,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             }
           ]
         },
         {
-          "id": "pendente-e",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
+          "id": "cor-23",
+          "label": "Cor 23",
+          "officialNumber": "23",
+          "image": {
+            "src": "assets/produtos/croma/cor-23.webp",
+            "alt": "Isca Croma na Cor 23",
+            "width": 1671,
+            "height": 941
+          },
+          "thumbnail": {
+            "src": "assets/produtos/croma/cor-23-thumb.webp",
+            "alt": "Isca Croma na Cor 23",
+            "width": 560,
+            "height": 420
+          },
+          "available": true,
           "variants": [
             {
               "weight": 8,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 10,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 12,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             },
             {
               "weight": 15,
               "hook": "5/0",
               "commercialCode": null,
-              "available": false
+              "available": true
             }
           ]
         },
