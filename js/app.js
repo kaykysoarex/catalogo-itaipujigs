@@ -1,7 +1,7 @@
-import { getColor, hasPendingPhotos, loadCatalog, renderCatalog, resolveSelection } from './catalog.js?v=0.0.30';
-import { initCart } from './cart.js?v=0.0.30';
+import { getColor, hasPendingPhotos, loadCatalog, renderCatalog, resolveSelection } from './catalog.js?v=0.0.31';
+import { initCart } from './cart.js?v=0.0.31';
 import { config } from './config.js?v=0.0.27';
-import { initProductModal } from './product-modal.js?v=0.0.30';
+import { initProductModal } from './product-modal.js?v=0.0.31';
 import { whatsappContact } from './whatsapp.js?v=0.0.27';
 
 function mountHeader() {

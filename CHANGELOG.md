@@ -1,5 +1,9 @@
 # Histórico de versões
 
+## v0.0.31 — Fotografias da Peninha restauradas
+
+- Restaurada a exibição das sete fotografias temporárias da Peninha. O status temporário continua contribuindo para o aviso de atualização, e “Foto em breve” aparece somente nos cards sem foto cadastrada.
+
 ## v0.0.30 — Avisos de atualização das fotografias
 
 - Adicionados o indicador da capa e um aviso expansível antes de “Nossas linhas”, com fechamento durante a sessão da aba.

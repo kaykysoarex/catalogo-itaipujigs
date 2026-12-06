@@ -263,7 +263,7 @@ function canOrderColor(lines, line, color) {
 function productCard(lines, line, color) {
   const label = colorLabel(color);
   const details = `data-product-open data-line-id="${line.id}" data-color-id="${color.id}" aria-haspopup="dialog"`;
-  const photo = hasOfficialPhoto(color) ? color.thumbnail ?? color.image : null;
+  const photo = color.thumbnail ?? color.image;
   const canOpen = openableColor(color);
   const statusId = `foto-${line.id}-${color.id}`;
   const media = photo

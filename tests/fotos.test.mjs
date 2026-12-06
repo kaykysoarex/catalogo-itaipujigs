@@ -4,11 +4,11 @@ import { catalogFromData, hasPendingPhotos, renderCatalog } from '../js/catalog.
 
 const photo = { src: 'foto.webp', alt: 'Fotografia da isca', width: 560, height: 420 };
 
-function createCatalog(image, { prefix = 'S', versionOverrides, versions } = {}) {
+function createCatalog(image, { prefix = 'S', thumbnail, versionOverrides, versions } = {}) {
   return catalogFromData({ schemaVersion: 1, lines: [{
     id: 'croma', name: 'Croma', status: 'available', commercialPrefix: prefix, versions,
     specs: { weights: [8], hooks: [] },
-    colors: [{ id: 'cor-01', label: 'Cor 01', officialNumber: '01', image, available: true,
+    colors: [{ id: 'cor-01', label: 'Cor 01', officialNumber: '01', image, thumbnail, available: true,
       variants: [{ weight: 8, hook: null, commercialCode: null, available: true }], versionOverrides }],
   }] });
 }
@@ -20,15 +20,18 @@ function cards(lines) {
 }
 
 test('calcula o aviso e o placeholder a partir das fotos oficiais, ausentes ou temporárias', () => {
-  for (const image of [null, { ...photo, temporary: true }]) {
-    const catalog = createCatalog(image);
-    assert.equal(hasPendingPhotos(catalog), true);
-    const placeholder = cards(catalog);
-    for (const label of ['Foto em breve', 'Imagem em preparação', 'Disponível para pedido', 'Cor 01']) {
-      assert(placeholder.includes(label));
-    }
-    assert(!placeholder.includes('src="foto.webp"'));
+  const missing = createCatalog(null);
+  assert.equal(hasPendingPhotos(missing), true);
+  const placeholder = cards(missing);
+  for (const label of ['Foto em breve', 'Imagem em preparação', 'Disponível para pedido', 'Cor 01']) {
+    assert(placeholder.includes(label));
   }
+
+  const temporary = createCatalog({ ...photo, temporary: true }, { thumbnail: { ...photo, src: 'miniatura.webp' } });
+  assert.equal(hasPendingPhotos(temporary), true);
+  assert.match(cards(temporary), /src="miniatura\.webp"/);
+  assert.doesNotMatch(cards(temporary), /product-card__photo-status/);
+
   const complete = createCatalog(photo);
   assert.equal(hasPendingPhotos(complete), false);
   assert.match(cards(complete), /src="foto\.webp"/);

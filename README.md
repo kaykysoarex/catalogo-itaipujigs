@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.30 — Avisos de atualização das fotografias**
+**v0.0.31 — Fotografias da Peninha restauradas**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Croma tem oito cores oficiais, e as outras linhas têm 12 cores cada. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada. Cores comercialmente disponíveis que aguardam fotografia exibem “Foto em breve”.
 
@@ -52,7 +52,7 @@ Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9
 
 As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os PNGs recebidos ficam em `assets/originals/peninha/temporarias/`. Para substituí-los pelas fotos definitivas, gere as imagens web em `assets/produtos/peninha/` seguindo os nomes `cor-NN.webp` e `cor-NN-thumb.webp` e atualize `image` e `thumbnail` no cadastro de cada cor.
 
-Use `image: null` enquanto a cor estiver sem fotografia. Se houver uma foto provisória, use `image.temporary: true` para mantê-la identificada no modal. Em ambos os casos, o card exibe “Foto em breve” e indica se existe uma configuração válida para pedido. Ao cadastrar a foto oficial, retire `temporary` do objeto atualizado.
+Use `image: null` enquanto a cor estiver sem fotografia. O card exibirá “Foto em breve” e indicará se existe uma configuração válida para pedido. Uma foto provisória usa `image.temporary: true`, aparece no card e é identificada no modal. Ao cadastrar a foto oficial, retire `temporary` do objeto atualizado.
 
 O indicador da capa e o aviso antes de “Nossas linhas” aparecem enquanto uma cor exibida ou uma de suas versões estiver sem foto oficial. O catálogo calcula o estado a partir do JSON. Fechar o aviso o mantém oculto durante a sessão da aba.
 
