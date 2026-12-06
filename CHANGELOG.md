@@ -1,9 +1,15 @@
 # Histórico de versões
 
+## v0.0.29 — Cadastro comercial completo
+
+- Liberadas 72 referências Z para a Apelação Chavantes, preservando as 72 referências A da Apelação Itaipu.
+- Cadastradas as cores oficiais da Croma, da Fury e da Vyper. As cores ainda sem fotografia exibem “Foto em breve” e aceitam pedidos.
+- Retiradas as referências da antiga Cor 25 na Fury e na Vyper. As fotos permanecem no acervo e as referências de carrinhos antigos são revalidadas. O catálogo totaliza 392 referências válidas.
+
 ## v0.0.28 — Referências da Cometinha 90
 
 - Liberadas as 12 referências V da Cometinha 90 para pedidos pelo WhatsApp, totalizando 288 referências no catálogo.
-- Mantidas as 72 referências A da Apelação Itaipu. A associação entre Chavantes e Carlópolis segue pendente para aplicar o prefixo Z.
+- Mantidas as 72 referências A da Apelação Itaipu. Naquela versão, a aplicação do prefixo Z à Apelação Chavantes ainda aguardava confirmação.
 
 ## v0.0.27 — Referências comerciais e pedidos pelo WhatsApp
 

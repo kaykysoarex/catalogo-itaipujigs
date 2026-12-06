@@ -1652,7 +1652,8 @@
       "versions": [
         {
           "id": "chavantes",
-          "name": "Chavantes"
+          "name": "Chavantes",
+          "commercialPrefix": "Z"
         },
         {
           "id": "itaipu",
@@ -2442,6 +2443,40 @@
           ]
         },
         {
+          "id": "cor-06",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "cor-07",
           "label": "Cor 07",
           "officialNumber": "07",
@@ -2457,6 +2492,74 @@
             "width": 560,
             "height": 420
           },
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-08",
+          "label": "Cor 08",
+          "officialNumber": "08",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 8,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 10,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": "5/0",
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-22",
+          "label": "Cor 22",
+          "officialNumber": "22",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
           "available": true,
           "variants": [
             {
@@ -2526,108 +2629,6 @@
               "hook": "5/0",
               "commercialCode": null,
               "available": true
-            }
-          ]
-        },
-        {
-          "id": "pendente-f",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": [
-            {
-              "weight": 8,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 10,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 12,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 15,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            }
-          ]
-        },
-        {
-          "id": "pendente-g",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": [
-            {
-              "weight": 8,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 10,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 12,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 15,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            }
-          ]
-        },
-        {
-          "id": "pendente-h",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": [
-            {
-              "weight": 8,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 10,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 12,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
-            },
-            {
-              "weight": 15,
-              "hook": "5/0",
-              "commercialCode": null,
-              "available": false
             }
           ]
         }
@@ -3239,21 +3240,11 @@
           ]
         },
         {
-          "id": "cor-25",
-          "label": "Cor 25",
-          "officialNumber": "25",
-          "image": {
-            "src": "assets/produtos/fury/cor-25.webp",
-            "alt": "Isca Fury na Cor 25",
-            "width": 1388,
-            "height": 1041
-          },
-          "thumbnail": {
-            "src": "assets/produtos/fury/cor-25-thumb.webp",
-            "alt": "Isca Fury na Cor 25",
-            "width": 560,
-            "height": 420
-          },
+          "id": "cor-23",
+          "label": "Cor 23",
+          "officialNumber": "23",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
           "available": true,
           "variants": [
             {
@@ -3353,6 +3344,62 @@
           ]
         },
         {
+          "id": "cor-30",
+          "label": "Cor 30",
+          "officialNumber": "30",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-35",
+          "label": "Cor 35",
+          "officialNumber": "35",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 7,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "cor-60",
           "label": "Cor 60",
           "officialNumber": "60",
@@ -3389,24 +3436,6 @@
               "available": true
             }
           ]
-        },
-        {
-          "id": "cor-pendente-a",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
-        },
-        {
-          "id": "cor-pendente-b",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
         }
       ]
     },
@@ -3478,6 +3507,28 @@
           ]
         },
         {
+          "id": "cor-02",
+          "label": "Cor 02",
+          "officialNumber": "02",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
           "id": "cor-04",
           "label": "Cor 04",
           "officialNumber": "04",
@@ -3493,6 +3544,28 @@
             "width": 560,
             "height": 420
           },
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-06",
+          "label": "Cor 06",
+          "officialNumber": "06",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
           "available": true,
           "variants": [
             {
@@ -3542,21 +3615,33 @@
           ]
         },
         {
-          "id": "cor-25",
-          "label": "Cor 25",
-          "officialNumber": "25",
-          "image": {
-            "src": "assets/produtos/vyper/cor-25.webp",
-            "alt": "Isca Vyper na Cor 25",
-            "width": 1086,
-            "height": 1448
-          },
-          "thumbnail": {
-            "src": "assets/produtos/vyper/cor-25-thumb.webp",
-            "alt": "Isca Vyper na Cor 25",
-            "width": 560,
-            "height": 420
-          },
+          "id": "cor-10",
+          "label": "Cor 10",
+          "officialNumber": "10",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
+        },
+        {
+          "id": "cor-23",
+          "label": "Cor 23",
+          "officialNumber": "23",
+          "image": null,
+          "photoPlaceholder": "Foto em breve",
           "available": true,
           "variants": [
             {
@@ -3606,67 +3691,92 @@
           ]
         },
         {
-          "id": "cor-pendente-a",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
+          "id": "cor-29",
+          "label": "Cor 29",
+          "officialNumber": "29",
           "image": null,
           "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
-          "id": "cor-pendente-b",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
+          "id": "cor-30",
+          "label": "Cor 30",
+          "officialNumber": "30",
           "image": null,
           "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
-          "id": "cor-pendente-c",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
+          "id": "cor-35",
+          "label": "Cor 35",
+          "officialNumber": "35",
           "image": null,
           "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         },
         {
-          "id": "cor-pendente-d",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
+          "id": "cor-60",
+          "label": "Cor 60",
+          "officialNumber": "60",
           "image": null,
           "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
-        },
-        {
-          "id": "cor-pendente-e",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
-        },
-        {
-          "id": "cor-pendente-f",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
-        },
-        {
-          "id": "cor-pendente-g",
-          "label": "Cor a confirmar",
-          "officialNumber": null,
-          "image": null,
-          "photoPlaceholder": "Foto em breve",
-          "available": false,
-          "variants": []
+          "available": true,
+          "variants": [
+            {
+              "weight": 12,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            },
+            {
+              "weight": 15,
+              "hook": null,
+              "commercialCode": null,
+              "available": true
+            }
+          ]
         }
       ]
     }

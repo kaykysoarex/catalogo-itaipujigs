@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { catalogFromData, commercialReferences, resolveSelection } from '../js/catalog.js';
+import { catalogFromData, commercialReferences, getColor, resolveSelection } from '../js/catalog.js';
 import { config } from '../js/config.js';
 import { generateReference } from '../js/references.js';
 import { loadDraft, saveDraft } from '../js/storage.js';
@@ -16,6 +16,11 @@ const croma = { lineId: 'croma', colorId: 'cor-05', weight: 12, hook: '5/0', qua
 const vyper = { lineId: 'vyper', colorId: 'cor-04', weight: 15, hook: null, quantity: 20 };
 const apelacao = { lineId: 'apelacao', colorId: 'cor-01', versionId: 'itaipu', weight: 8, hook: '5/0', quantity: 1 };
 const cometinha = { lineId: 'cometinha-90', colorId: 'cor-35', weight: 14, hook: null, quantity: 1 };
+const chavantes = { ...apelacao, versionId: 'chavantes', weight: 10, quantity: 5 };
+const obsolete = [
+  { lineId: 'vyper', colorId: 'cor-25', weight: 12, hook: null, quantity: 7 },
+  { lineId: 'fury', colorId: 'cor-25', weight: 7, hook: null, quantity: 9 },
+];
 const entry = (item, lines = catalog) => ({ item, ...resolveSelection(lines, item) });
 
 test('gera dois dígitos por campo e rejeita gramaturas, prefixos e cores inválidas', () => {
@@ -32,9 +37,9 @@ test('gera dois dígitos por campo e rejeita gramaturas, prefixos e cores invál
 test('reproduz todo o manifesto e resolve cada cor e gramatura pelo cadastro', () => {
   const references = commercialReferences(catalog);
   const expected = manifest.trimEnd().split(/\r?\n/);
-  assert.equal(expected.length, 288);
+  assert.equal(expected.length, 392);
   assert(expected.every(code => /^[A-Z][0-9]{4}$/.test(code)));
-  assert.equal(new Set(expected).size, 288);
+  assert.equal(new Set(expected).size, 392);
   assert.deepEqual([...references.values()].sort(), expected.sort());
 
   const counts = new Map();
@@ -47,14 +52,37 @@ test('reproduz todo o manifesto e resolve cada cor e gramatura pelo cadastro', (
     const group = resolved.version?.commercialPrefix ?? resolved.line.commercialPrefix;
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
-  assert.deepEqual(Object.fromEntries(counts), { F: 48, B: 48, P: 48, A: 72, S: 20, V: 12, U: 30, T: 10 });
+  assert.deepEqual(Object.fromEntries(counts), { F: 48, B: 48, P: 48, A: 72, Z: 72, S: 32, V: 12, U: 36, T: 24 });
   assert.equal(entry({ ...micro, weight: 6 }).reference, 'F0601');
   assert.equal(entry({ ...micro, weight: 12 }).reference, 'F1201');
   assert.equal(entry({ lineId: 'foguetinho', colorId: 'cor-25', weight: 8, hook: '5/0' }).reference, 'B0825');
   assert.equal(entry(apelacao).reference, 'A0801');
-  assert.equal(entry({ ...apelacao, versionId: 'chavantes' }).reference, null);
+  assert.equal(entry(chavantes).reference, 'Z1001');
   assert.equal(entry(cometinha).reference, 'V1435');
-  assert.equal(entry({ ...croma, colorId: 'pendente-f' }).reference, null);
+  assert.equal(entry({ lineId: 'peninha', colorId: 'cor-01', weight: 8, hook: '5/0' }).reference, 'P0801');
+});
+
+test('confere as cores oficiais e a disponibilidade comercial das fotografias pendentes', () => {
+  const shared = ['01', '02', '04', '06', '07', '10', '23', '28', '29', '30', '35', '60'];
+  for (const [lineId, colors, missing] of [
+    ['croma', ['01', '02', '05', '06', '07', '08', '22', '23'], ['06', '08', '22']],
+    ['fury', shared, ['23', '30', '35']],
+    ['vyper', shared, ['02', '06', '10', '23', '29', '30', '35', '60']],
+  ]) {
+    const line = catalog.get(lineId);
+    assert.deepEqual(line.colors.map(color => color.officialNumber).sort(), colors);
+    assert.deepEqual(line.colors.filter(color => !color.image).map(color => color.officialNumber).sort(), missing);
+    for (const color of line.colors) {
+      assert.equal(color.available, true);
+      assert.deepEqual(color.variants.map(variant => variant.weight).sort((a, b) => a - b), line.specs.weights);
+      assert(color.variants.every(variant => variant.available && variant.hook === (lineId === 'croma' ? '5/0' : null)));
+      if (missing.includes(color.officialNumber)) {
+        assert.equal(color.image, null);
+        assert.equal(color.thumbnail, undefined);
+        assert.equal(color.photoPlaceholder, 'Foto em breve');
+      }
+    }
+  }
 });
 
 test('bloqueia referências colidentes em todas as combinações e preserva as demais', () => {
@@ -62,7 +90,7 @@ test('bloqueia referências colidentes em todas as combinações e preserva as d
   const line = modifiedData.lines.find(model => model.id === micro.lineId);
   for (const id of ['outra-linha', 'terceira-linha']) modifiedData.lines.push({ ...structuredClone(line), id });
   const modified = catalogFromData(modifiedData);
-  assert.equal(commercialReferences(modified).size, 288 - 48);
+  assert.equal(commercialReferences(modified).size, 392 - 48);
   for (const lineId of [micro.lineId, 'outra-linha', 'terceira-linha']) {
     assert.equal(entry({ ...micro, lineId }, modified).reference, null);
   }
@@ -118,7 +146,8 @@ test('impede a finalização de um pedido vazio ou com qualquer dado comercial i
   const ready = entry(micro);
   const badEntries = [
     entry({ ...cometinha, weight: 12 }),
-    entry({ ...apelacao, versionId: 'chavantes' }),
+    entry({ ...apelacao, versionId: 'inexistente' }),
+    ...obsolete.map(item => entry(item)),
     entry({ ...micro, weight: 9 }),
     entry({ ...micro, colorId: 'inexistente' }),
     entry({ ...micro, hook: '7/0' }),
@@ -159,33 +188,55 @@ test('libera as 12 combinações da Cometinha e finaliza um pedido com V e A', (
     '*Total: 25 unidades*',
   ].join('\n'));
 
-  const unsupported = entry({ ...itaipu, versionId: 'chavantes' });
-  assert.equal(unsupported.reference, null);
-  assert.equal(prepareWhatsApp([entry(color01), unsupported], whatsappNumber, true).url, null);
+  assert.equal(entry(itaipu).reference, 'A1001');
+  assert.equal(entry(chavantes).reference, 'Z1001');
 });
 
-test('gera pedido com as 288 referências completas sem cortes e recupera rascunho antigo', t => {
+test('reproduz o pedido de exemplo da versão com S, T, U e Z', () => {
+  const entries = [
+    entry({ ...croma, colorId: 'cor-06', weight: 8, quantity: 10 }),
+    entry({ ...vyper, colorId: 'cor-35', weight: 12, quantity: 15 }),
+    entry({ lineId: 'fury', colorId: 'cor-30', weight: 7, hook: null, quantity: 20 }),
+    entry(chavantes),
+  ];
+  const order = prepareWhatsApp(entries, whatsappNumber, config.whatsappVerified);
+  const expected = [
+    '🎣 *Pedido Itaipu Jigs*',
+    '─────────────────────',
+    '10 | S0806 | Croma | 8g | Cor 06',
+    '15 | T1235 | Vyper | 12g | Cor 35',
+    '20 | U0730 | Fury | 7g | Cor 30',
+    '5 | Z1001 | Apelação Chavantes | 10g | Cor 01',
+    '─────────────────────',
+    '*Total: 50 unidades*',
+  ].join('\n');
+  assert.equal(order.message, expected);
+  assert.equal(order.url, `https://wa.me/554591290995?text=${encodeURIComponent(expected)}`);
+});
+
+test('gera pedido com 392 referências e revalida a Cor 25 ao recuperar rascunhos antigos', t => {
   const items = [...commercialReferences(catalog).keys()].map(key => {
     const [lineId, colorId, versionId, weight, hook] = JSON.parse(key);
     return { lineId, colorId, ...(versionId && { versionId }), weight, hook, quantity: 2 };
   });
   const order = prepareWhatsApp(items.map(item => entry(item)), whatsappNumber, true);
   assert.equal(new URL(order.url).searchParams.get('text'), order.message);
-  assert.equal(order.message.split('\n').length, 292);
-  assert(order.message.endsWith('*Total: 576 unidades*'));
+  assert.equal(order.message.split('\n').length, 396);
+  assert(order.message.endsWith('*Total: 784 unidades*'));
 
   const stored = new Map();
   const legacy = [{ ...micro, commercialCode: 'antigo' }, { ...micro, quantity: 5 },
-    { ...cometinha, commercialCode: null }, { ...croma, quantity: 0 }];
+    { ...cometinha, commercialCode: null }, { ...chavantes, commercialCode: null }, ...obsolete, { ...croma, quantity: 0 }];
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
     value: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) },
   });
   t.after(() => { delete globalThis.localStorage; });
   assert(saveDraft(config.storageKey, legacy));
-  const draft = loadDraft(config.storageKey);
-  assert.deepEqual(draft, { items: [{ ...micro, quantity: 15 }, cometinha], persistent: true });
+  const draft = loadDraft(config.storageKey, item => getColor(catalog, item.lineId, item.colorId)?.color.available === true);
+  assert.deepEqual(draft, { items: [{ ...micro, quantity: 15 }, cometinha, chavantes], persistent: true });
   const restored = prepareWhatsApp(draft.items.map(item => entry(item)), whatsappNumber, true);
   assert.match(restored.message, /15 \| F0801/);
   assert.match(restored.message, /1 \| V1435/);
+  assert.match(restored.message, /5 \| Z1001/);
 });

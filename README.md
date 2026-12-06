@@ -1,8 +1,8 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.28 — Referências da Cometinha 90**
+**v0.0.29 — Cadastro comercial completo**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas. A Vyper tem 12 variações, com cinco cores fotografadas e sete a confirmar. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Croma tem oito cores oficiais, e as outras linhas têm 12 cores cada. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada. Cores comercialmente disponíveis que aguardam fotografia exibem “Foto em breve”.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
@@ -37,7 +37,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 Os banners compartilham a mesma ficha técnica, renderizada a partir do cadastro de cada linha. As linhas com `specs.byWeight` exibem grupos por gramatura.
 
-A Croma aparece entre Apelação e Cometinha 90. As cores 01, 02, 05, 07 e 23 têm foto e podem ser incluídas no pedido. Três vagas aguardam identificação. Cada cor aceita 8, 10, 12 e 15 g, com anzol 5/0. Ao receber os dados oficiais, preencha `officialNumber`, cadastre a foto e habilite a cor e as variantes confirmadas com `available: true`.
+A Croma aparece entre Apelação e Cometinha 90. Cada uma das oito cores oficiais aceita 8, 10, 12 e 15 g com anzol 5/0. As cores 06, 08 e 22 já podem ser incluídas no pedido e aguardam fotografia.
 
 ## Cadastrar linhas e cores
 
@@ -50,23 +50,23 @@ Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9
 
 As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os PNGs recebidos ficam em `assets/originals/peninha/temporarias/`. Para substituí-los pelas fotos definitivas, gere as imagens web em `assets/produtos/peninha/` seguindo os nomes `cor-NN.webp` e `cor-NN-thumb.webp` e atualize `image` e `thumbnail` no cadastro de cada cor.
 
-A Apelação oferece as versões Chavantes e Itaipu com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
+A Apelação oferece as versões Chavantes (Z) e Itaipu (A) com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
 
 Cadastre versões em `line.versions`, cada uma com `id` estável e `name` para exibição. Garateias específicas podem ser registradas em `version.trebleHooks` usando opções de `specs.trebleHooks`. Em `color.versionOverrides`, uma entrada com `versionId` pode substituir `variants` ou `image` e `thumbnail` daquela cor na versão indicada. O catálogo usa os dados gerais da cor quando a entrada correspondente estiver ausente. A versão integra a identificação dos itens salvos na mesma chave de armazenamento.
 
 A Cometinha 90 tem uma gramatura de 14 g, preenchida automaticamente, e comprimento aproximado de 9 cm. A garateia Nº 2 — 3X é cadastrada em `specs.trebleHooks` e a colher Nº 2 em `specs.blade`. Use `specs.hooks: []` e `hook: null` nas variantes desse modelo. O cabeçalho e o atalho compartilham a logo com transparência em `assets/logos/cometinha-90-oficial.png`.
 
-A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. A logo oficial aparece no cabeçalho e no atalho em “Nossas linhas”. A linha tem dez cores fotografadas e duas pendentes de identificação e foto.
+A Fury usa `specs.byWeight` para vincular `trebleHook` e `lengthCm` a cada gramatura cadastrada em `specs.weights`. O cadastro associa 7 g à garateia Nº 8 — 3X e 4 cm, 12 g à garateia Nº 8 — 3X e 5 cm, e 15 g à garateia Nº 6 — 3X e 6 cm. A logo oficial aparece no cabeçalho e no atalho em “Nossas linhas”. Das 12 cores oficiais, 23, 30 e 35 aguardam fotografia.
 
 O banner panorâmico da Fury está em `showcase` e usa o mesmo componente de rodapé fotográfico do Micro Pérola.
 
-A Vyper tem as cores 01, 04, 07, 25 e 28. As outras sete variações exibem “Cor a confirmar” e aguardam identificação e foto para entrar no orçamento. Em `specs.byWeight`, associe 12 g à garateia N8 3x e à colher N2, e 15 g à garateia N6 3x e à colher N3. As miniaturas de 560 × 420 px enquadram a isca inteira. As imagens de detalhe e ampliação usam as fotos completas.
+A Vyper tem 12 cores oficiais, com fotos das cores 01, 04, 07 e 28. As demais exibem “Foto em breve” e aceitam pedidos. Em `specs.byWeight`, associe 12 g à garateia N8 3x e à colher N2, e 15 g à garateia N6 3x e à colher N3. As miniaturas de 560 × 420 px enquadram a isca inteira. As imagens de detalhe e ampliação usam as fotos completas.
 
 ## Cadastrar combinações e referências comerciais
 
 Preencha `variants` com as combinações cadastradas de `weight`, `hook` e `available`. `weight` indica a gramatura, `hook` aceita `null` quando o modelo dispensa a seleção de anzol, e `available` indica se a combinação está disponível. Registre o prefixo confirmado como `commercialPrefix` na linha ou na própria versão de uma linha com `versions`. A referência é derivada ao consultar a configuração, com dois dígitos de gramatura e dois de cor. A Micro Pérola de 8 g na Cor 01 gera `F0801`. O campo histórico `commercialCode` pode ficar `null`. Se preenchido, precisa coincidir com a referência calculada. Uma colisão bloqueia todas as combinações que compartilham a referência.
 
-As referências aparecem no modal e no carrinho. A versão atual tem 288 referências confirmadas, incluindo as 12 da Cometinha 90 com prefixo V e as 72 da Apelação Itaipu com prefixo A. A Apelação Chavantes pode ser guardada no rascunho e aguarda confirmação da correspondência com a Carlópolis, cujo prefixo é Z. [Relatório comercial](docs/relatorio-comercial.md)
+As referências aparecem no modal e no carrinho. A versão atual tem 392 referências confirmadas, incluindo 72 da Apelação Chavantes com prefixo Z e 72 da Apelação Itaipu com prefixo A. Ao reabrir o carrinho, as antigas combinações da Cor 25 da Fury e da Vyper ficam fora do pedido. As fotografias dessas duas cores permanecem no acervo para conferência. [Relatório comercial](docs/relatorio-comercial.md)
 
 ## Finalizar pelo WhatsApp
 
