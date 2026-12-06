@@ -120,6 +120,18 @@
   .cart-body {
     overflow: auto;
   }
+
+  .cart-checkout {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+}
+
+@media (width < 42rem) and (min-height: 27rem) {
+  .cart-footer {
+    position: sticky;
+    z-index: 1;
+    inset-block-end: 0;
+  }
 }
 
 @media (min-width: 48rem) {

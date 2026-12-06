@@ -615,6 +615,50 @@ a.line-link:hover, a.line-link:focus-visible, .line-link[aria-current="location"
 .cart-footer {
   display: grid;
   gap: 0.6rem;
+  background: var(--white);
+}
+
+.cart-checkout {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.cart-send:not(:disabled) {
+  background: #166534;
+}
+
+.cart-send:hover:not(:disabled) {
+  background: #14532d;
+}
+
+.cart-copy {
+  margin-block-end: 0.75rem;
+}
+
+.cart-copy textarea {
+  inline-size: 100%;
+  padding: 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.cart-copy-status {
+  text-align: center;
+  color: var(--olive-ink);
+  font-size: 0.875rem;
+}
+
+.cart-copy-status:empty {
+  display: none;
+}
+
+.cart-item input[aria-invalid="true"] {
+  outline: 2px solid #b42318;
+  outline-offset: -2px;
 }
 
 .cart-summary strong {

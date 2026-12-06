@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.27 — Referências comerciais e pedidos pelo WhatsApp
+
+- Cadastrados sete prefixos confirmados e auditadas as 276 referências geradas a partir das combinações do catálogo. Chavantes e Cometinha 90 seguem com referências pendentes.
+- Exibida a referência no modal e no carrinho, com consolidação de quantidades e recálculo dos carrinhos anteriores.
+- Integrado o WhatsApp oficial, com envio confirmado pelo cliente e opção de copiar a mensagem em cinco campos por item.
+
 ## v0.0.26 — Variações da Vyper e foto da Cometinha 90
 
 - Mantidas as cinco cores da Vyper e registradas sete variações como “Cor a confirmar”, totalizando 12.

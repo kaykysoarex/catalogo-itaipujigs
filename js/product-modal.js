@@ -1,4 +1,4 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.26';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.27';
 import { isQuantity } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js?v=0.0.15';
 
@@ -80,7 +80,7 @@ function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook 
             <button type="button" data-quantity-step="1" aria-label="Aumentar quantidade" ${ready || canDraft ? '' : 'disabled'}>${icon('plus')}</button>
           </div>
         </div>
-        <p class="product-code">Código comercial <strong data-product-code aria-live="polite">A confirmar</strong></p>
+        <p class="product-code"><span>Ref.</span> <strong data-product-code aria-live="polite">—</strong></p>
         <p class="dialog-note" data-product-error role="alert" hidden></p>
         <button class="button button--primary" type="submit" data-product-add ${canDraft ? '' : 'disabled'}>Adicionar à solicitação</button>
       </form>
@@ -91,7 +91,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
   const openProduct = mountDialog(productDialog);
   const openZoom = mountDialog(zoomDialog);
 
-  return (product, trigger) => {
+  return (product, trigger, referenceForSelection) => {
     const { line, color } = product;
     let selectedProduct = product;
     let availableVariants = productVariants(selectedProduct);
@@ -124,11 +124,19 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
     let variant = null;
 
     const selectedWeight = () => fixedWeight ?? Number(weight.value);
+    const selection = () => ({
+      lineId: line.id,
+      colorId: color.id,
+      ...(selectedProduct.version ? { versionId: selectedProduct.version.id } : {}),
+      weight: variant?.weight ?? null,
+      hook: variant?.hook ?? null,
+    });
 
     function updateSelection() {
       const chosenWeight = selectedWeight();
       const chosenHook = hook && hook.value !== noHookValue ? hook.value : null;
       variant = availableVariants.find(item => item.weight === chosenWeight && item.hook === chosenHook);
+      const reference = variant ? referenceForSelection(selection()) : null;
 
       if (byWeight) {
         const spec = variant && byWeight[variant.weight];
@@ -144,13 +152,14 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
             ? 'Selecione a gramatura para ver a garateia e o comprimento.'
             : 'Selecione a gramatura para ver as especificações.';
         }
-        else if (variant ? !variant.commercialCode : availableVariants.every(item => !item.commercialCode)) note.textContent = pendingCode;
         else if (!variant) note.textContent = 'Selecione a configuração e a quantidade.';
         else if (!color.officialNumber) {
           note.textContent = 'A identificação da cor ainda aguarda confirmação.';
-        } else note.textContent = 'Confira a quantidade antes de adicionar a isca.';
+        } else if (!reference) note.textContent = pendingCode;
+        else note.textContent = 'Confira a quantidade antes de adicionar a isca.';
       }
-      code.textContent = variant?.commercialCode ?? 'A confirmar';
+      code.textContent = reference ?? (variant || canDraft ? 'A confirmar' : '—');
+      add.textContent = !reference && (variant || canDraft) ? 'Guardar no rascunho' : 'Adicionar ao carrinho';
       add.disabled = (!canDraft && !variant) || !isQuantity(quantity.valueAsNumber);
       minus.disabled = quantity.disabled || !(quantity.valueAsNumber > 1);
       plus.disabled = quantity.disabled || quantity.valueAsNumber >= Number.MAX_SAFE_INTEGER;
@@ -221,14 +230,7 @@ export function initProductModal({ productDialog, productContent, zoomDialog, zo
       event.preventDefault();
       if ((!canDraft && !variant) || !isQuantity(quantity.valueAsNumber)) return;
 
-      const didAdd = addItem({
-        lineId: line.id,
-        colorId: color.id,
-        ...(selectedProduct.version ? { versionId: selectedProduct.version.id } : {}),
-        weight: variant?.weight ?? null,
-        hook: variant?.hook ?? null,
-        quantity: quantity.valueAsNumber,
-      });
+      const didAdd = addItem({ ...selection(), quantity: quantity.valueAsNumber });
       if (didAdd) productDialog.close();
       else {
         error.textContent = 'Confira a quantidade. O total excede o limite da lista.';

@@ -1,4 +1,6 @@
 import { escapeHtml, icon, imageMarkup } from './ui.js?v=0.0.15';
+import { commercialDetails } from './references.js?v=0.0.27';
+import { selectionKey } from './storage.js?v=0.0.12';
 
 const identifierPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const textValue = value => typeof value === 'string' && value.trim().length > 0;
@@ -7,6 +9,7 @@ const measurementValue = value => Number.isFinite(value) && value > 0;
 const optionalText = value => value === null || textValue(value);
 const openableColor = color => Boolean(color?.image || color?.available);
 const listedColor = color => openableColor(color) || Boolean(color?.photoPlaceholder);
+const referenceIndexes = new WeakMap();
 
 function validImage(image) {
   return image && textValue(image.src) && textValue(image.alt) &&
@@ -86,10 +89,12 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.26', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.27', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
+  return catalogFromData(await response.json());
+}
 
-  const data = await response.json();
+export function catalogFromData(data) {
   if (data?.schemaVersion !== 1 || !Array.isArray(data.lines)) throw new Error('Formato de catálogo inválido.');
 
   const lines = new Map();
@@ -147,18 +152,53 @@ export function productForVersion({ line, color }, versionId) {
   return { line, color: versionColor, version };
 }
 
-export function resolveSelection(lines, { lineId, colorId, versionId, weight, hook }) {
+function referenceIndex(lines) {
+  const cached = referenceIndexes.get(lines);
+  if (cached) return cached;
+
+  const selectionsByCode = new Map();
+  for (const line of lines.values()) {
+    if (line.status !== 'available') continue;
+    for (const color of line.colors) {
+      for (const version of line.versions ?? [undefined]) {
+        const product = productForVersion({ line, color }, version?.id);
+        for (const variant of product.color.variants) {
+          const details = commercialDetails({ ...product, variant });
+          if (!details) continue;
+          const key = selectionKey({ lineId: line.id, colorId: color.id, versionId: version?.id,
+            weight: variant.weight, hook: variant.hook });
+          // Keep colliding codes blocked even if a third selection claims the same code.
+          selectionsByCode.set(details.reference, selectionsByCode.has(details.reference) ? null : key);
+        }
+      }
+    }
+  }
+  const index = new Map();
+  for (const [code, key] of selectionsByCode) {
+    if (key !== null) index.set(key, code);
+  }
+  referenceIndexes.set(lines, index);
+  return index;
+}
+
+export function commercialReferences(lines) {
+  return new Map(referenceIndex(lines));
+}
+
+export function resolveSelection(lines, selection) {
+  const { lineId, colorId, versionId, weight, hook } = selection;
   const baseProduct = getColor(lines, lineId, colorId);
-  if (!baseProduct) return { variant: null };
+  if (!baseProduct) return { variant: null, reference: null };
 
   const product = productForVersion(baseProduct, versionId);
-  if (product.line.versions ? !product.version : versionId !== undefined) return { variant: null };
+  if (product.line.versions ? !product.version : versionId !== undefined) return { variant: null, reference: null };
   const variant = product.color.available && weight !== null
     ? product.color.variants.find(candidate =>
       candidate.available && candidate.weight === weight && candidate.hook === hook)
     : null;
   const weightSpecs = variant && product.line.specs.byWeight?.[variant.weight];
-  return { ...product, variant, ...(weightSpecs ? { weightSpecs } : {}) };
+  const reference = variant ? referenceIndex(lines).get(selectionKey(selection)) ?? null : null;
+  return { ...product, variant, reference, ...(weightSpecs ? { weightSpecs } : {}) };
 }
 
 function renderSpecRows(rows) {

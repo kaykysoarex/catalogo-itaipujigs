@@ -1,12 +1,12 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.26 — Variações da Vyper e foto da Cometinha 90**
+**v0.0.27 — Referências comerciais e pedidos pelo WhatsApp**
 
-Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas. A Vyper tem 12 variações, com cinco cores fotografadas e sete a confirmar. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente pode preparar um rascunho local por cor e quantidade, com seleção de gramatura, anzol e versão conforme o modelo. A solicitação comercial pelo WhatsApp depende dos dados oficiais de cada item e do número da empresa.
+Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas. A Vyper tem 12 variações, com cinco cores fotografadas e sete a confirmar. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada.
 
 O site usa HTML5, CSS3, JavaScript em módulos ES e JSON. O navegador armazena o rascunho no `localStorage` da origem atual. Não há etapas de instalação ou compilação, servidor de aplicação, integração direta com Excel ou cálculo de preços.
 
-O botão flutuante “Meu carrinho” exibe o mesmo total do cabeçalho quando há itens na solicitação e abre o painel de orçamento existente. Adições, alterações e remoções são salvas automaticamente na chave `itaipu-jigs:quote:v1`. Ao reabrir o catálogo no mesmo navegador, o carrinho agrupa combinações iguais, ignora registros inválidos e produtos descontinuados e indica configurações antigas que precisam de revisão. O rascunho continua salvo ao abrir o WhatsApp. “Limpar carrinho” solicita confirmação.
+O botão flutuante “Meu carrinho” exibe o mesmo total do cabeçalho quando há itens. Adições, alterações e remoções são salvas automaticamente na chave `itaipu-jigs:quote:v1`. Ao reabrir o catálogo, o carrinho recalcula as referências dos registros antigos, soma quantidades da mesma combinação e indica configurações que precisam de revisão. O rascunho continua salvo ao abrir o WhatsApp. “Limpar carrinho” solicita confirmação.
 
 ## Abrir localmente
 
@@ -27,6 +27,8 @@ Use o endereço HTTP para que o navegador carregue os módulos JavaScript e o JS
 | `css/hero.css` | Layout da abertura e faixa de diferenciais |
 | `js/` | Inicialização, catálogo, modal, lista de orçamento, armazenamento, WhatsApp e configuração |
 | `data/produtos.json` | Linhas, especificações gerais, cores, disponibilidade e combinações comerciais |
+| `codigos-comerciais.txt` | Referências confirmadas, uma por linha |
+| `docs/relatorio-comercial.md` | Conferência das referências, combinações e pendências |
 | `assets/originals/` | Acervo bruto local, preservado integralmente e fora do Git |
 | `assets/logos/`, `assets/hero/`, `assets/banners/` | Logotipos, capa e fotografias de encerramento otimizadas para a web |
 | `assets/produtos/` | Fotografias web organizadas por linha de isca |
@@ -35,7 +37,7 @@ Os ícones da interface são SVGs incorporados ao HTML e aos módulos que os uti
 
 Os banners compartilham a mesma ficha técnica, renderizada a partir do cadastro de cada linha. As linhas com `specs.byWeight` exibem grupos por gramatura.
 
-A Croma aparece entre Apelação e Cometinha 90. As cores 01, 02, 05, 07 e 23 têm foto e podem ser adicionadas ao rascunho. Três vagas aguardam identificação. Cada cor aceita 8, 10, 12 e 15 g, com anzol 5/0. Ao receber os dados oficiais, preencha `officialNumber`, cadastre a foto, habilite a cor e as variantes confirmadas com `available: true` e inclua o `commercialCode` de cada combinação quando informado.
+A Croma aparece entre Apelação e Cometinha 90. As cores 01, 02, 05, 07 e 23 têm foto e podem ser incluídas no pedido. Três vagas aguardam identificação. Cada cor aceita 8, 10, 12 e 15 g, com anzol 5/0. Ao receber os dados oficiais, preencha `officialNumber`, cadastre a foto e habilite a cor e as variantes confirmadas com `available: true`.
 
 ## Cadastrar linhas e cores
 
@@ -62,15 +64,20 @@ A Vyper tem as cores 01, 04, 07, 25 e 28. As outras sete variações exibem “C
 
 ## Cadastrar combinações e referências comerciais
 
-Preencha `variants` somente com combinações confirmadas pelo fabricante. Cada entrada contém `weight` como número em gramas, `hook` como texto ou `null` para as combinações que dispensam a seleção de anzol, `commercialCode` como código oficial em texto ou `null` quando estiver pendente, e `available` como booleano. As gramaturas e os anzóis devem corresponder às opções no cadastro da linha. Cada par de gramatura e anzol deve ocorrer uma vez por cor. Se um código oficial servir a mais de um anzol, repita a mesma string apenas nas combinações homologadas para aquele código.
+Preencha `variants` com as combinações cadastradas de `weight`, `hook` e `available`. `weight` indica a gramatura, `hook` aceita `null` quando o modelo dispensa a seleção de anzol, e `available` indica se a combinação está disponível. Registre o prefixo confirmado como `commercialPrefix` na linha ou na própria versão de uma linha com `versions`. A referência é derivada ao consultar a configuração, com dois dígitos de gramatura e dois de cor. A Micro Pérola de 8 g na Cor 01 gera `F0801`. O campo histórico `commercialCode` pode ficar `null`. Se preenchido, precisa coincidir com a referência calculada. Uma colisão bloqueia todas as combinações que compartilham a referência.
 
-Ao revisar um orçamento, o site consulta as variantes e os códigos na versão atual do catálogo. As linhas disponíveis permitem incluir combinações no rascunho com o código ainda pendente. Os itens antigos sem configuração válida podem ter a gramatura confirmada na própria lista, mantendo a quantidade. O WhatsApp fica indisponível enquanto houver item sem numeração oficial, combinação disponível ou código. Valide o formato das referências e das quantidades com a planilha do fabricante antes de liberar o envio comercial.
+As referências aparecem no modal e no carrinho. A versão atual tem 276 referências confirmadas. Apelação Chavantes e Cometinha 90 podem ser guardadas no rascunho e aguardam confirmação para entrar no pedido. Confira as contagens e pendências sempre que editar os dados comerciais. [Relatório comercial](docs/relatorio-comercial.md)
+
+## Finalizar pelo WhatsApp
+
+“Enviar pedido pelo WhatsApp” abre a conversa com a mensagem preenchida. O cliente confirma o envio no WhatsApp. “Copiar pedido” disponibiliza a mesma mensagem, inclusive em pedidos longos. As duas opções exigem que cada item tenha uma configuração disponível e uma referência confirmada.
+
+Cada produto ocupa uma linha no formato `10 | F0801 | Micro Pérola | 8g | Cor 01`. Para separar no Excel, selecione apenas as linhas dos itens e use `|` como delimitador. As duas primeiras colunas são quantidade e referência. O título, os divisores e o total são reservados à mensagem.
 
 ## Configurar canais e capa
 
-- Preencha `whatsappNumber`, `instagramUrl` e `facebookUrl` no objeto `config` de `js/config.js` com os dados oficiais. Use apenas dígitos no telefone, com código do país e DDD. Use URLs HTTPS completas para os perfis. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
+- O número do WhatsApp fica em `whatsappNumber` no arquivo `js/config.js`, com código do país e DDD. Ao trocar o telefone, defina `whatsappVerified` como `false` até conferir no navegador a identidade da conta. Use URLs HTTPS completas em `instagramUrl` e `facebookUrl`. A capa oficial identifica o perfil `@itaipujigs` junto aos ícones das redes sociais.
 - A capa usa a fotografia fornecida pela Itaipu Jigs com o título e a borda gráfica da capa do catálogo. A fotografia avulsa do tucunaré com a isca Micro Pérola encerra a seção de produtos da linha. Ao atualizar as fotografias, ajuste a descrição, as dimensões e o enquadramento conforme os originais.
-- Solicite ao fabricante os códigos comerciais de cada configuração e as fotografias originais das 12 cores da Peninha, da Cor 25 do Foguetinho e das cores pendentes da Apelação. Solicite fotos, logomarca e especificações antes de ativar Vyper.
 
 ## Preparar publicação na Vercel
 
@@ -81,6 +88,7 @@ Ao revisar um orçamento, o site consulta as variantes e os códigos na versão 
 
 ## Roteiro de verificação
 
+- Execute `node --test` para conferir o manifesto comercial, a validação do carrinho, a persistência dos itens antigos e o texto e a codificação dos pedidos.
 - Confira as larguras de 320, 375, 390, 430, 768, 1024, 1280, 1440 e 1920 px. Revise o enquadramento, as áreas de toque, a navegação, o painel e a ausência de rolagem horizontal.
 - Abra cada cor, amplie a imagem e verifique teclado, Escape e retorno de foco. Confira o console e o carregamento do JSON e das fotos.
 - Salve a mesma cor duas vezes, edite a quantidade, recarregue a página, feche e reabra o navegador e remova um item. Cancele e confirme a limpeza em tentativas separadas. Com uma configuração isolada de teste, confira a abertura do WhatsApp e a lista ao voltar ao catálogo.

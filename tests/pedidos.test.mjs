@@ -1,0 +1,163 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+import { catalogFromData, commercialReferences, resolveSelection } from '../js/catalog.js';
+import { config } from '../js/config.js';
+import { generateReference } from '../js/references.js';
+import { loadDraft, saveDraft } from '../js/storage.js';
+import { prepareWhatsApp, whatsappContact } from '../js/whatsapp.js';
+
+const data = JSON.parse(await readFile(new URL('../data/produtos.json', import.meta.url), 'utf8'));
+const catalog = catalogFromData(data);
+const manifest = await readFile(new URL('../codigos-comerciais.txt', import.meta.url), 'utf8');
+const { whatsappNumber } = config;
+const micro = { lineId: 'perola', colorId: 'foto-03', weight: 8, hook: 'MICRO 5/0', quantity: 10 };
+const croma = { lineId: 'croma', colorId: 'cor-05', weight: 12, hook: '5/0', quantity: 15 };
+const vyper = { lineId: 'vyper', colorId: 'cor-04', weight: 15, hook: null, quantity: 20 };
+const apelacao = { lineId: 'apelacao', colorId: 'cor-01', versionId: 'itaipu', weight: 8, hook: '5/0', quantity: 1 };
+const cometinha = { lineId: 'cometinha-90', colorId: 'cor-35', weight: 14, hook: null, quantity: 1 };
+const entry = (item, lines = catalog) => ({ item, ...resolveSelection(lines, item) });
+
+test('gera dois dígitos por campo e rejeita gramaturas, prefixos e cores inválidas', () => {
+  assert.equal(generateReference('F', 8, '1'), 'F0801');
+  assert.equal(generateReference('U', 7, '01'), 'U0701');
+  assert.equal(generateReference('A', 20, '55'), 'A2055');
+  for (const args of [[null, 8, '01'], ['ZQ', 8, '01'], ['f', 8, '01'], ['F ', 8, '01'],
+    ['F', '8', '01'], ['F', 8.5, '01'], ['F', 0, '01'], ['F', -8, '01'], ['F', 100, '01'],
+    ['F', 8, 1], ['F', 8, null], ['F', 8, '01\n'], ['F', 8, ' 01'], ['F', 8, '001']]) {
+    assert.equal(generateReference(...args), null);
+  }
+});
+
+test('reproduz todo o manifesto e resolve cada cor e gramatura pelo cadastro', () => {
+  const references = commercialReferences(catalog);
+  const expected = manifest.trimEnd().split(/\r?\n/);
+  assert.equal(expected.length, 276);
+  assert(expected.every(code => /^[A-Z][0-9]{4}$/.test(code)));
+  assert.equal(new Set(expected).size, 276);
+  assert.deepEqual([...references.values()].sort(), expected.sort());
+
+  const counts = new Map();
+  for (const [key, reference] of references) {
+    const [lineId, colorId, versionId, weight, hook] = JSON.parse(key);
+    const item = { lineId, colorId, ...(versionId === null ? {} : { versionId }), weight, hook };
+    const resolved = resolveSelection(catalog, item);
+    assert.equal(resolved.reference, reference);
+    assert.equal(resolved.color.available && resolved.variant.available, true);
+    const group = resolved.version?.commercialPrefix ?? resolved.line.commercialPrefix;
+    counts.set(group, (counts.get(group) ?? 0) + 1);
+  }
+  assert.deepEqual(Object.fromEntries(counts), { F: 48, B: 48, P: 48, A: 72, S: 20, U: 30, T: 10 });
+  assert.equal(entry({ ...micro, weight: 6 }).reference, 'F0601');
+  assert.equal(entry({ ...micro, weight: 12 }).reference, 'F1201');
+  assert.equal(entry({ lineId: 'foguetinho', colorId: 'cor-25', weight: 8, hook: '5/0' }).reference, 'B0825');
+  assert.equal(entry(apelacao).reference, 'A0801');
+  assert.equal(entry({ ...apelacao, versionId: 'chavantes' }).reference, null);
+  assert.equal(entry(cometinha).reference, null);
+  assert.equal(entry({ ...croma, colorId: 'pendente-f' }).reference, null);
+});
+
+test('bloqueia referências colidentes em todas as combinações e preserva as demais', () => {
+  const modifiedData = structuredClone(data);
+  const line = modifiedData.lines.find(model => model.id === micro.lineId);
+  for (const id of ['outra-linha', 'terceira-linha']) modifiedData.lines.push({ ...structuredClone(line), id });
+  const modified = catalogFromData(modifiedData);
+  assert.equal(commercialReferences(modified).size, 276 - 48);
+  for (const lineId of [micro.lineId, 'outra-linha', 'terceira-linha']) {
+    assert.equal(entry({ ...micro, lineId }, modified).reference, null);
+  }
+  assert.equal(entry(croma, modified).reference, 'S1205');
+});
+
+test('trata colisões entre anzóis da mesma cor, confirma disponibilidade e confere código legado', () => {
+  const modifiedData = structuredClone(data);
+  const line = modifiedData.lines.find(model => model.id === micro.lineId);
+  const color = line.colors.find(color => color.id === micro.colorId);
+  const variant = weight => color.variants.find(option => option.weight === weight);
+  color.variants.push({ ...variant(8), hook: null });
+  variant(10).available = false;
+  variant(12).commercialCode = 'F1202';
+  const modified = catalogFromData(modifiedData);
+  assert.equal(entry(micro, modified).reference, null);
+  assert.equal(entry({ ...micro, hook: null }, modified).reference, null);
+  assert.equal(entry({ ...micro, weight: 10 }, modified).reference, null);
+  assert.equal(entry({ ...micro, weight: 12 }, modified).reference, null);
+  assert.equal(entry({ ...micro, weight: 6 }, modified).reference, 'F0601');
+});
+
+test('gera a mensagem exata para Excel, com quantidade somada e URL codificada', () => {
+  const expected = [
+    '🎣 *Pedido Itaipu Jigs*',
+    '─────────────────────',
+    '10 | F0801 | Micro Pérola | 8g | Cor 01',
+    '15 | S1205 | Croma | 12g | Cor 05',
+    '20 | T1504 | Vyper | 15g | Cor 04',
+    '─────────────────────',
+    '*Total: 45 unidades*',
+  ].join('\n');
+  const entries = [entry({ ...micro, quantity: 5 }), entry(croma), entry({ ...micro, quantity: 5 }), entry(vyper)];
+  const order = prepareWhatsApp(entries, whatsappNumber, true);
+  assert.equal(order.message, expected);
+  assert.equal(order.url, `https://wa.me/554591290995?text=${encodeURIComponent(expected)}`);
+  assert.equal(new URL(order.url).searchParams.get('text'), expected);
+  for (const row of order.message.split('\n').slice(2, -2)) {
+    const cells = row.split('|').map(cell => cell.trim());
+    assert.equal(cells.length, 5);
+    assert.match(cells[0], /^[0-9]+$/);
+    assert.match(cells[1], /^[A-Z][0-9]{4}$/);
+  }
+  assert.match(prepareWhatsApp([entry(apelacao)], whatsappNumber, true).message, /1 \| A0801 \| Apelação Itaipu \| 8g \| Cor 01/);
+  assert.equal(whatsappContact(whatsappNumber, true), 'https://wa.me/554591290995');
+  assert.equal(whatsappContact('+55 45 9129-0995', true), null);
+  const unverified = prepareWhatsApp(entries, whatsappNumber, false);
+  assert.equal(unverified.url, null);
+  assert.equal(unverified.message, expected);
+});
+
+test('impede a finalização de um pedido vazio ou com qualquer dado comercial inválido', () => {
+  const ready = entry(micro);
+  const badEntries = [
+    entry(cometinha),
+    entry({ ...apelacao, versionId: 'chavantes' }),
+    entry({ ...micro, weight: 9 }),
+    entry({ ...micro, colorId: 'inexistente' }),
+    entry({ ...micro, hook: '7/0' }),
+    ...[0, -1, 1.5, NaN, '2', Number.MAX_SAFE_INTEGER].map(quantity => entry({ ...micro, quantity })),
+    { ...ready, reference: 'F0802' },
+    { ...ready, color: { ...ready.color, available: false } },
+    { ...ready, variant: { ...ready.variant, available: false } },
+    { ...ready, line: { ...ready.line, name: 'Micro | Pérola' } },
+    { ...ready, line: { ...ready.line, name: 'Micro\nPérola' } },
+    { ...ready, item: { ...micro, colorId: 'outro' }, color: { ...ready.color, id: 'outro' } },
+  ];
+  assert.equal(prepareWhatsApp([], whatsappNumber, true).url, null);
+  for (const bad of badEntries) {
+    const order = prepareWhatsApp([ready, bad], whatsappNumber, true);
+    assert.equal(order.url, null);
+    assert.equal(order.message, null);
+    assert(order.reason);
+  }
+});
+
+test('gera pedido com as 276 referências completas sem cortes e recupera rascunho antigo', t => {
+  const items = [...commercialReferences(catalog).keys()].map(key => {
+    const [lineId, colorId, versionId, weight, hook] = JSON.parse(key);
+    return { lineId, colorId, ...(versionId && { versionId }), weight, hook, quantity: 2 };
+  });
+  const order = prepareWhatsApp(items.map(item => entry(item)), whatsappNumber, true);
+  assert.equal(new URL(order.url).searchParams.get('text'), order.message);
+  assert.equal(order.message.split('\n').length, 280);
+  assert(order.message.endsWith('*Total: 552 unidades*'));
+
+  const stored = new Map();
+  const legacy = [{ ...micro, commercialCode: 'antigo' }, { ...micro, quantity: 5 }, { ...croma, quantity: 0 }];
+  Object.defineProperty(globalThis, 'localStorage', {
+    configurable: true,
+    value: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) },
+  });
+  t.after(() => { delete globalThis.localStorage; });
+  assert(saveDraft(config.storageKey, legacy));
+  const draft = loadDraft(config.storageKey);
+  assert.deepEqual(draft, { items: [{ ...micro, quantity: 15 }], persistent: true });
+  assert.match(prepareWhatsApp(draft.items.map(item => entry(item)), whatsappNumber, true).message, /15 \| F0801/);
+});

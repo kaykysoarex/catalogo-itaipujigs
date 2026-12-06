@@ -4,6 +4,7 @@
     {
       "id": "perola",
       "name": "Micro Pérola",
+      "commercialPrefix": "F",
       "status": "available",
       "logo": {
         "src": "assets/logos/perola.webp",
@@ -566,6 +567,7 @@
     {
       "id": "foguetinho",
       "name": "Foguetinho",
+      "commercialPrefix": "B",
       "status": "available",
       "logo": {
         "src": "assets/logos/foguetinho.png",
@@ -1110,6 +1112,7 @@
     {
       "id": "peninha",
       "name": "Peninha",
+      "commercialPrefix": "P",
       "status": "available",
       "logo": {
         "src": "assets/logos/peninha.webp",
@@ -1653,7 +1656,8 @@
         },
         {
           "id": "itaipu",
-          "name": "Itaipu"
+          "name": "Itaipu",
+          "commercialPrefix": "A"
         }
       ],
       "colors": [
@@ -2284,6 +2288,7 @@
     {
       "id": "croma",
       "name": "Croma",
+      "commercialPrefix": "S",
       "status": "available",
       "logo": {
         "src": "assets/logos/croma.webp",
@@ -2967,6 +2972,7 @@
     {
       "id": "fury",
       "name": "Fury",
+      "commercialPrefix": "U",
       "status": "available",
       "logo": {
         "src": "assets/logos/fury.webp",
@@ -3406,6 +3412,7 @@
     {
       "id": "vyper",
       "name": "Vyper",
+      "commercialPrefix": "T",
       "status": "available",
       "logo": {
         "src": "assets/logos/vyper.webp",

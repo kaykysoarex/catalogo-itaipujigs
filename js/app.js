@@ -1,8 +1,8 @@
-import { getColor, loadCatalog, renderCatalog } from './catalog.js?v=0.0.26';
-import { initCart } from './cart.js?v=0.0.26';
-import { config } from './config.js';
-import { initProductModal } from './product-modal.js?v=0.0.26';
-import { whatsappContact } from './whatsapp.js?v=0.0.21';
+import { getColor, loadCatalog, renderCatalog, resolveSelection } from './catalog.js?v=0.0.27';
+import { initCart } from './cart.js?v=0.0.27';
+import { config } from './config.js?v=0.0.27';
+import { initProductModal } from './product-modal.js?v=0.0.27';
+import { whatsappContact } from './whatsapp.js?v=0.0.27';
 
 function mountHeader() {
   const header = document.querySelector('.site-header');
@@ -70,7 +70,7 @@ function httpsUrl(value) {
 
 function mountContacts() {
   const links = {
-    whatsapp: whatsappContact(config.whatsappNumber),
+    whatsapp: whatsappContact(config.whatsappNumber, config.whatsappVerified),
     instagram: httpsUrl(config.instagramUrl),
     facebook: httpsUrl(config.facebookUrl),
   };
@@ -129,12 +129,13 @@ async function startCatalog(sections, cart, showProduct) {
     mountLineNavigation(navigation, sections);
     cart.setLines(lines);
     status.hidden = true;
+    const referenceForSelection = selection => resolveSelection(lines, selection).reference;
     sections.addEventListener('click', event => {
       const trigger = event.target.closest('[data-product-open]');
       if (!trigger) return;
       const { lineId, colorId } = trigger.dataset;
       const product = getColor(lines, lineId, colorId);
-      if (product) showProduct(product, trigger);
+      if (product) showProduct(product, trigger, referenceForSelection);
     });
   } catch (error) {
     cart.setLines(null);
