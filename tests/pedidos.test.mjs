@@ -32,9 +32,9 @@ test('gera dois dígitos por campo e rejeita gramaturas, prefixos e cores invál
 test('reproduz todo o manifesto e resolve cada cor e gramatura pelo cadastro', () => {
   const references = commercialReferences(catalog);
   const expected = manifest.trimEnd().split(/\r?\n/);
-  assert.equal(expected.length, 276);
+  assert.equal(expected.length, 288);
   assert(expected.every(code => /^[A-Z][0-9]{4}$/.test(code)));
-  assert.equal(new Set(expected).size, 276);
+  assert.equal(new Set(expected).size, 288);
   assert.deepEqual([...references.values()].sort(), expected.sort());
 
   const counts = new Map();
@@ -47,13 +47,13 @@ test('reproduz todo o manifesto e resolve cada cor e gramatura pelo cadastro', (
     const group = resolved.version?.commercialPrefix ?? resolved.line.commercialPrefix;
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
-  assert.deepEqual(Object.fromEntries(counts), { F: 48, B: 48, P: 48, A: 72, S: 20, U: 30, T: 10 });
+  assert.deepEqual(Object.fromEntries(counts), { F: 48, B: 48, P: 48, A: 72, S: 20, V: 12, U: 30, T: 10 });
   assert.equal(entry({ ...micro, weight: 6 }).reference, 'F0601');
   assert.equal(entry({ ...micro, weight: 12 }).reference, 'F1201');
   assert.equal(entry({ lineId: 'foguetinho', colorId: 'cor-25', weight: 8, hook: '5/0' }).reference, 'B0825');
   assert.equal(entry(apelacao).reference, 'A0801');
   assert.equal(entry({ ...apelacao, versionId: 'chavantes' }).reference, null);
-  assert.equal(entry(cometinha).reference, null);
+  assert.equal(entry(cometinha).reference, 'V1435');
   assert.equal(entry({ ...croma, colorId: 'pendente-f' }).reference, null);
 });
 
@@ -62,7 +62,7 @@ test('bloqueia referências colidentes em todas as combinações e preserva as d
   const line = modifiedData.lines.find(model => model.id === micro.lineId);
   for (const id of ['outra-linha', 'terceira-linha']) modifiedData.lines.push({ ...structuredClone(line), id });
   const modified = catalogFromData(modifiedData);
-  assert.equal(commercialReferences(modified).size, 276 - 48);
+  assert.equal(commercialReferences(modified).size, 288 - 48);
   for (const lineId of [micro.lineId, 'outra-linha', 'terceira-linha']) {
     assert.equal(entry({ ...micro, lineId }, modified).reference, null);
   }
@@ -117,7 +117,7 @@ test('gera a mensagem exata para Excel, com quantidade somada e URL codificada',
 test('impede a finalização de um pedido vazio ou com qualquer dado comercial inválido', () => {
   const ready = entry(micro);
   const badEntries = [
-    entry(cometinha),
+    entry({ ...cometinha, weight: 12 }),
     entry({ ...apelacao, versionId: 'chavantes' }),
     entry({ ...micro, weight: 9 }),
     entry({ ...micro, colorId: 'inexistente' }),
@@ -139,18 +139,44 @@ test('impede a finalização de um pedido vazio ou com qualquer dado comercial i
   }
 });
 
-test('gera pedido com as 276 referências completas sem cortes e recupera rascunho antigo', t => {
+test('libera as 12 combinações da Cometinha e finaliza um pedido com V e A', () => {
+  const references = [...commercialReferences(catalog).values()].filter(code => code.startsWith('V'));
+  assert.deepEqual(references.sort(), [
+    'V1401', 'V1402', 'V1404', 'V1406', 'V1407', 'V1410',
+    'V1423', 'V1428', 'V1429', 'V1430', 'V1435', 'V1460',
+  ]);
+  const color01 = { ...cometinha, colorId: 'cor-01', quantity: 5 };
+  const itaipu = { ...apelacao, weight: 10, quantity: 15 };
+  const order = prepareWhatsApp([entry(color01), entry(color01), entry(itaipu)], whatsappNumber, config.whatsappVerified);
+  const url = new URL(order.url);
+  assert.equal(url.origin + url.pathname, 'https://wa.me/554591290995');
+  assert.equal(url.searchParams.get('text'), [
+    '🎣 *Pedido Itaipu Jigs*',
+    '─────────────────────',
+    '10 | V1401 | Cometinha 90 | 14g | Cor 01',
+    '15 | A1001 | Apelação Itaipu | 10g | Cor 01',
+    '─────────────────────',
+    '*Total: 25 unidades*',
+  ].join('\n'));
+
+  const unsupported = entry({ ...itaipu, versionId: 'chavantes' });
+  assert.equal(unsupported.reference, null);
+  assert.equal(prepareWhatsApp([entry(color01), unsupported], whatsappNumber, true).url, null);
+});
+
+test('gera pedido com as 288 referências completas sem cortes e recupera rascunho antigo', t => {
   const items = [...commercialReferences(catalog).keys()].map(key => {
     const [lineId, colorId, versionId, weight, hook] = JSON.parse(key);
     return { lineId, colorId, ...(versionId && { versionId }), weight, hook, quantity: 2 };
   });
   const order = prepareWhatsApp(items.map(item => entry(item)), whatsappNumber, true);
   assert.equal(new URL(order.url).searchParams.get('text'), order.message);
-  assert.equal(order.message.split('\n').length, 280);
-  assert(order.message.endsWith('*Total: 552 unidades*'));
+  assert.equal(order.message.split('\n').length, 292);
+  assert(order.message.endsWith('*Total: 576 unidades*'));
 
   const stored = new Map();
-  const legacy = [{ ...micro, commercialCode: 'antigo' }, { ...micro, quantity: 5 }, { ...croma, quantity: 0 }];
+  const legacy = [{ ...micro, commercialCode: 'antigo' }, { ...micro, quantity: 5 },
+    { ...cometinha, commercialCode: null }, { ...croma, quantity: 0 }];
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
     value: { getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value) },
@@ -158,6 +184,8 @@ test('gera pedido com as 276 referências completas sem cortes e recupera rascun
   t.after(() => { delete globalThis.localStorage; });
   assert(saveDraft(config.storageKey, legacy));
   const draft = loadDraft(config.storageKey);
-  assert.deepEqual(draft, { items: [{ ...micro, quantity: 15 }], persistent: true });
-  assert.match(prepareWhatsApp(draft.items.map(item => entry(item)), whatsappNumber, true).message, /15 \| F0801/);
+  assert.deepEqual(draft, { items: [{ ...micro, quantity: 15 }, cometinha], persistent: true });
+  const restored = prepareWhatsApp(draft.items.map(item => entry(item)), whatsappNumber, true);
+  assert.match(restored.message, /15 \| F0801/);
+  assert.match(restored.message, /1 \| V1435/);
 });

@@ -1,5 +1,10 @@
 # Histórico de versões
 
+## v0.0.28 — Referências da Cometinha 90
+
+- Liberadas as 12 referências V da Cometinha 90 para pedidos pelo WhatsApp, totalizando 288 referências no catálogo.
+- Mantidas as 72 referências A da Apelação Itaipu. A associação entre Chavantes e Carlópolis segue pendente para aplicar o prefixo Z.
+
 ## v0.0.27 — Referências comerciais e pedidos pelo WhatsApp
 
 - Cadastrados sete prefixos confirmados e auditadas as 276 referências geradas a partir das combinações do catálogo. Chavantes e Cometinha 90 seguem com referências pendentes.

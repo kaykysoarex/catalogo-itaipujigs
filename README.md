@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.27 — Referências comerciais e pedidos pelo WhatsApp**
+**v0.0.28 — Referências da Cometinha 90**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. Micro Pérola, Foguetinho, Peninha, Apelação e Cometinha 90 têm 12 cores cada. A Fury tem dez cores fotografadas. A Vyper tem 12 variações, com cinco cores fotografadas e sete a confirmar. A Micro Pérola e a Cometinha 90 têm as 12 cores fotografadas. O Foguetinho tem 11, a Apelação tem sete e a Peninha tem sete fotos temporárias. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada.
 
@@ -66,7 +66,7 @@ A Vyper tem as cores 01, 04, 07, 25 e 28. As outras sete variações exibem “C
 
 Preencha `variants` com as combinações cadastradas de `weight`, `hook` e `available`. `weight` indica a gramatura, `hook` aceita `null` quando o modelo dispensa a seleção de anzol, e `available` indica se a combinação está disponível. Registre o prefixo confirmado como `commercialPrefix` na linha ou na própria versão de uma linha com `versions`. A referência é derivada ao consultar a configuração, com dois dígitos de gramatura e dois de cor. A Micro Pérola de 8 g na Cor 01 gera `F0801`. O campo histórico `commercialCode` pode ficar `null`. Se preenchido, precisa coincidir com a referência calculada. Uma colisão bloqueia todas as combinações que compartilham a referência.
 
-As referências aparecem no modal e no carrinho. A versão atual tem 276 referências confirmadas. Apelação Chavantes e Cometinha 90 podem ser guardadas no rascunho e aguardam confirmação para entrar no pedido. Confira as contagens e pendências sempre que editar os dados comerciais. [Relatório comercial](docs/relatorio-comercial.md)
+As referências aparecem no modal e no carrinho. A versão atual tem 288 referências confirmadas, incluindo as 12 da Cometinha 90 com prefixo V e as 72 da Apelação Itaipu com prefixo A. A Apelação Chavantes pode ser guardada no rascunho e aguarda confirmação da correspondência com a Carlópolis, cujo prefixo é Z. [Relatório comercial](docs/relatorio-comercial.md)
 
 ## Finalizar pelo WhatsApp
 

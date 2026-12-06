@@ -2636,6 +2636,7 @@
     {
       "id": "cometinha-90",
       "name": "Cometinha 90",
+      "commercialPrefix": "V",
       "status": "available",
       "logo": {
         "src": "assets/logos/cometinha-90-oficial.png",
