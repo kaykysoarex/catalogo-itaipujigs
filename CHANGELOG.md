@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## v0.0.30 — Avisos de atualização das fotografias
+
+- Adicionados o indicador da capa e um aviso expansível antes de “Nossas linhas”, com fechamento durante a sessão da aba.
+- Atualizados os cards de cores sem foto oficial. A indicação de disponibilidade usa as referências comerciais do catálogo, e as fotos temporárias seguem identificadas no modal.
+- Os avisos somem quando todas as fotos oficiais são cadastradas. As animações respeitam a preferência por movimento reduzido.
+
 ## v0.0.29 — Cadastro comercial completo
 
 - Liberadas 72 referências Z para a Apelação Chavantes, preservando as 72 referências A da Apelação Itaipu.

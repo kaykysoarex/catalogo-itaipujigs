@@ -46,7 +46,8 @@ function validVersions(versions, trebleHooks) {
 
 function validColorPhotos(image, thumbnail) {
   if (image === null) return thumbnail == null;
-  return validImage(image) && (thumbnail == null || validImage(thumbnail));
+  return validImage(image) && (image.temporary === undefined || typeof image.temporary === 'boolean') &&
+    (thumbnail == null || validImage(thumbnail));
 }
 
 function validVersionOverrides(overrides, specs, versions) {
@@ -89,7 +90,7 @@ function validColors(colors, specs, versions) {
 }
 
 export async function loadCatalog() {
-  const response = await fetch(new URL('../data/produtos.json?v=0.0.29', import.meta.url));
+  const response = await fetch(new URL('../data/produtos.json?v=0.0.30', import.meta.url));
   if (!response.ok) throw new Error(`Não foi possível ler o catálogo (${response.status}).`);
   return catalogFromData(await response.json());
 }
@@ -150,6 +151,18 @@ export function productForVersion({ line, color }, versionId) {
   const versionPhotos = override?.image !== undefined ? { image: override.image, thumbnail: override.thumbnail } : {};
   const versionColor = override ? { ...color, ...versionPhotos, variants: override.variants ?? color.variants } : color;
   return { line, color: versionColor, version };
+}
+
+function hasOfficialPhoto(color) {
+  return Boolean(color.image && !color.image.temporary);
+}
+
+export function hasPendingPhotos(lines) {
+  return [...lines.values()].some(line => {
+    if (line.status !== 'available') return false;
+    return line.colors.filter(listedColor).some(color => !hasOfficialPhoto(color) ||
+      line.versions?.some(version => !hasOfficialPhoto(productForVersion({ line, color }, version.id).color)));
+  });
 }
 
 function referenceIndex(lines) {
@@ -237,18 +250,34 @@ function renderSpecs({ specs: { weights, hooks, trebleHooks, blade, lengthCm, ma
   ]);
 }
 
-function productCard(line, color) {
+function canOrderColor(lines, line, color) {
+  const references = referenceIndex(lines);
+  return (line.versions ?? [undefined]).some(version => {
+    const product = productForVersion({ line, color }, version?.id);
+    return product.color.variants.some(({ weight, hook }) => references.has(selectionKey({
+      lineId: line.id, colorId: color.id, versionId: version?.id, weight, hook,
+    })));
+  });
+}
+
+function productCard(lines, line, color) {
   const label = colorLabel(color);
   const details = `data-product-open data-line-id="${line.id}" data-color-id="${color.id}" aria-haspopup="dialog"`;
-  const photo = color.thumbnail ?? color.image;
+  const photo = hasOfficialPhoto(color) ? color.thumbnail ?? color.image : null;
   const canOpen = openableColor(color);
+  const statusId = `foto-${line.id}-${color.id}`;
   const media = photo
     ? imageMarkup(photo, { lazy: true })
-    : `<span class="product-card__photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto em preparação')}</span>`;
+    : `<span class="product-card__photo-status" id="${statusId}">
+        <svg class="icon" aria-hidden="true"><use href="#icon-camera"/></svg>
+        <strong>Foto em breve</strong>
+        <span>Imagem em preparação</span>
+        ${canOrderColor(lines, line, color) ? '<span class="product-card__order-status">Disponível para pedido</span>' : ''}
+      </span>`;
 
   return `<article class="product-card">
     ${canOpen
-      ? `<button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}">${media}</button>`
+      ? `<button type="button" class="product-card__image" ${details} aria-label="${photo ? 'Ver foto de' : 'Configurar'} ${escapeHtml(label)}"${photo ? '' : ` aria-describedby="${statusId}"`}>${media}</button>`
       : `<div class="product-card__image">${media}</div>`}
     <div class="product-card__footer">
       <h4 class="product-card__title">${escapeHtml(label)}</h4>
@@ -257,7 +286,7 @@ function productCard(line, color) {
   </article>`;
 }
 
-function lineSection(line) {
+function lineSection(lines, line) {
   const colors = line.colors.filter(listedColor);
   const count = colors.length;
   const { logo, bannerLogo = logo, materialBadge } = line;
@@ -285,7 +314,7 @@ function lineSection(line) {
         </div>
         <p class="line-colors__count">${count} ${count === 1 ? 'variação' : 'variações'}${pendingColors ? (count === 1 ? ' prevista' : ' previstas') : ''}</p>
       </header>
-      <div class="product-grid">${colors.map(color => productCard(line, color)).join('')}</div>
+      <div class="product-grid">${colors.map(color => productCard(lines, line, color)).join('')}</div>
     </div>
     ${line.showcase ? `<figure class="line-photo">
       ${imageMarkup(line.showcase, { lazy: true })}
@@ -310,5 +339,5 @@ function lineShortcut(line) {
 export function renderCatalog(lines, navigation, sections) {
   const lineList = [...lines.values()];
   navigation.innerHTML = lineList.map(lineShortcut).join('');
-  sections.innerHTML = lineList.filter(line => line.status === 'available').map(lineSection).join('');
+  sections.innerHTML = lineList.filter(line => line.status === 'available').map(line => lineSection(lines, line)).join('');
 }

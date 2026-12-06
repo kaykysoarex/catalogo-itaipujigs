@@ -19,10 +19,10 @@
   <link rel="stylesheet" href="./css/variables.css?v=0.0.4">
   <link rel="stylesheet" href="./css/base.css?v=0.0.2-header">
   <link rel="stylesheet" href="./css/layout.css?v=0.0.23">
-  <link rel="stylesheet" href="./css/components.css?v=0.0.27">
+  <link rel="stylesheet" href="./css/components.css?v=0.0.30">
   <link rel="stylesheet" href="./css/responsive.css?v=0.0.27">
-  <link rel="stylesheet" href="./css/hero.css?v=0.0.1-primeira-dobra">
-  <script type="module" src="./js/app.js?v=0.0.29"></script>
+  <link rel="stylesheet" href="./css/hero.css?v=0.0.30">
+  <script type="module" src="./js/app.js?v=0.0.30"></script>
 </head>
 <body id="inicio">
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -47,6 +47,13 @@
       <rect x="14" y="3" width="7" height="7" rx="1.4"/>
       <rect x="3" y="14" width="7" height="7" rx="1.4"/>
       <rect x="14" y="14" width="7" height="7" rx="1.4"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 10a8 8 0 0 0-13.5-4.4L4 8m0-4v4h4m-4 6a8 8 0 0 0 13.5 4.4L20 16m0 4v-4h-4"/>
+    </symbol>
+    <symbol id="icon-camera" viewBox="0 0 24 24">
+      <path d="M3 8a2 2 0 0 1 2-2h3l1.5-2h5L16 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <circle cx="12" cy="13" r="3.3"/>
     </symbol>
     <symbol id="icon-hand" viewBox="0 0 24 24">
       <path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V11m0-4.5v-3a1.5 1.5 0 0 1 3 0v7m0-5a1.5 1.5 0 0 1 3 0V11m0-3a1.5 1.5 0 0 1 3 0v6a8 8 0 0 1-8 8h-1c-2.2 0-4-1.2-5-3l-2.6-4.6a1.7 1.7 0 0 1 2.8-1.9L8 15"/>
@@ -104,6 +111,7 @@
               <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"/></svg>
             </a>
           </div>
+          <p class="hero-photo-update" data-photo-update-indicator hidden>Catálogo em atualização</p>
         </div>
         <svg class="hero-divider" viewBox="0 0 1440 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path class="hero-divider-fill" d="M0 2C235 5 430 17 720 17S1205 5 1440 2V20H0Z"/>
@@ -134,8 +142,22 @@
     </div>
 
     <div class="catalog shell" id="catalogo">
+      <aside class="photo-notice" data-photo-update-notice aria-labelledby="photo-notice-title" hidden>
+        <svg class="icon photo-notice__icon" aria-hidden="true"><use href="#icon-refresh"/></svg>
+        <div class="photo-notice__content">
+          <h2 id="photo-notice-title">Catálogo em atualização</h2>
+          <p>Estamos atualizando as imagens de nossos produtos. Você já pode consultar as referências e realizar seus pedidos normalmente.</p>
+          <details class="photo-notice__details">
+            <summary>Saiba mais</summary>
+            <p>Algumas variações ainda estão aguardando suas fotografias oficiais. As referências comerciais já cadastradas continuam disponíveis para pedidos.</p>
+          </details>
+        </div>
+        <button type="button" class="photo-notice__close" data-photo-update-close aria-label="Fechar aviso de atualização">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </aside>
       <section class="catalog-navigation" id="nossas-linhas" aria-labelledby="line-nav-title">
-        <h2 id="line-nav-title">Nossas linhas</h2>
+        <h2 id="line-nav-title" tabindex="-1">Nossas linhas</h2>
         <nav class="line-nav" id="line-nav" aria-label="Linhas de iscas"></nav>
       </section>
       <p class="catalog-status" id="catalog-status" role="status" hidden></p>

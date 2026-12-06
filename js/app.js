@@ -1,7 +1,7 @@
-import { getColor, loadCatalog, renderCatalog, resolveSelection } from './catalog.js?v=0.0.29';
-import { initCart } from './cart.js?v=0.0.29';
+import { getColor, hasPendingPhotos, loadCatalog, renderCatalog, resolveSelection } from './catalog.js?v=0.0.30';
+import { initCart } from './cart.js?v=0.0.30';
 import { config } from './config.js?v=0.0.27';
-import { initProductModal } from './product-modal.js?v=0.0.29';
+import { initProductModal } from './product-modal.js?v=0.0.30';
 import { whatsappContact } from './whatsapp.js?v=0.0.27';
 
 function mountHeader() {
@@ -120,12 +120,37 @@ function mountLineNavigation(navigation, sections) {
   window.addEventListener('resize', observeLines, { passive: true });
 }
 
+function mountPhotoUpdate(lines) {
+  if (!hasPendingPhotos(lines)) return;
+
+  document.querySelector('[data-photo-update-indicator]').hidden = false;
+  const notice = document.querySelector('[data-photo-update-notice]');
+  const key = 'itaipu-jigs:photo-notice:dismissed';
+  try {
+    if (sessionStorage.getItem(key)) return;
+  } catch {
+    // The notice can still be closed on this page if storage is unavailable.
+  }
+
+  notice.hidden = false;
+  notice.querySelector('[data-photo-update-close]').addEventListener('click', () => {
+    notice.hidden = true;
+    document.querySelector('#line-nav-title').focus({ preventScroll: true });
+    try {
+      sessionStorage.setItem(key, '1');
+    } catch {
+      // Closing remains effective until this page is reloaded.
+    }
+  });
+}
+
 async function startCatalog(sections, cart, showProduct) {
   const status = document.querySelector('#catalog-status');
   try {
     const lines = await loadCatalog();
     const navigation = document.querySelector('#line-nav');
     renderCatalog(lines, navigation, sections);
+    mountPhotoUpdate(lines);
     mountLineNavigation(navigation, sections);
     cart.setLines(lines);
     status.hidden = true;

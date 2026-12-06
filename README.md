@@ -1,6 +1,6 @@
 # Itaipu Jigs — Catálogo Digital
 
-**v0.0.29 — Cadastro comercial completo**
+**v0.0.30 — Avisos de atualização das fotografias**
 
 Catálogo comercial da Itaipu Jigs para lojistas de pesca esportiva. A Croma tem oito cores oficiais, e as outras linhas têm 12 cores cada. O cliente seleciona cor, quantidade e configuração, e pode finalizar pelo WhatsApp quando todos os itens têm referência comercial confirmada. Cores comercialmente disponíveis que aguardam fotografia exibem “Foto em breve”.
 
@@ -48,7 +48,15 @@ A Croma aparece entre Apelação e Cometinha 90. Cada uma das oito cores oficiai
 
 Micro Pérola usa 6, 8, 10 e 12 g, anzol MICRO 5/0 e comprimento aproximado de 9 cm. Foguetinho usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 9 cm e material sintético. Peninha usa 8, 10, 12 e 15 g, anzol 5/0, comprimento aproximado de 10 cm e Bucktail natural. O banner e os detalhes de cada cor exibem `specs.lengthCm` e `specs.material` quando cadastrados. A Cor 25 do Foguetinho e as cores 01, 23, 25, 28 e 55 da Peninha exibem “Foto em breve” e podem ser adicionadas ao orçamento.
 
+## Atualizar fotografias
+
 As fotos da Peninha nas cores 02, 05, 06, 24, 26, 31 e 36 são temporárias. Os PNGs recebidos ficam em `assets/originals/peninha/temporarias/`. Para substituí-los pelas fotos definitivas, gere as imagens web em `assets/produtos/peninha/` seguindo os nomes `cor-NN.webp` e `cor-NN-thumb.webp` e atualize `image` e `thumbnail` no cadastro de cada cor.
+
+Use `image: null` enquanto a cor estiver sem fotografia. Se houver uma foto provisória, use `image.temporary: true` para mantê-la identificada no modal. Em ambos os casos, o card exibe “Foto em breve” e indica se existe uma configuração válida para pedido. Ao cadastrar a foto oficial, retire `temporary` do objeto atualizado.
+
+O indicador da capa e o aviso antes de “Nossas linhas” aparecem enquanto uma cor exibida ou uma de suas versões estiver sem foto oficial. O catálogo calcula o estado a partir do JSON. Fechar o aviso o mantém oculto durante a sessão da aba.
+
+## Especificações por linha
 
 A Apelação oferece as versões Chavantes (Z) e Itaipu (A) com as mesmas opções cadastradas para a linha. São 8, 10, 12, 15, 18 e 20 g, anzol 5/0, garateias Nº 6 e 1/0, comprimento aproximado de 10 cm e material sintético. As fotos identificam a cor. As cores 01, 06, 25, 36 e 55 exibem “Foto em breve” e podem ser incluídas no orçamento.
 

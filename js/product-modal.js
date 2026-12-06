@@ -1,4 +1,4 @@
-import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.29';
+import { colorLabel, productForVersion, soleHook } from './catalog.js?v=0.0.30';
 import { isQuantity } from './storage.js?v=0.0.12';
 import { dialogHeader, escapeHtml, icon, imageMarkup, mountDialog } from './ui.js?v=0.0.15';
 
@@ -23,10 +23,12 @@ function weightOptions(weights, placeholder) {
 
 function productMedia(color, colorReference) {
   if (!color.image) return `<p class="product-photo-status">${escapeHtml(color.photoPlaceholder ?? 'Foto original em preparação.')}</p>`;
+  const note = color.image.temporary ? 'Foto temporária. Imagem oficial em preparação.' :
+    colorReference ? 'Foto de referência da cor.' : '';
   return `<button class="product-media__zoom" type="button" data-zoom-open aria-haspopup="dialog">
     ${imageMarkup(color.image)}
     <span class="product-media__label">${icon('zoom')} Ampliar foto</span>
-  </button>${colorReference ? '<p class="product-photo-status product-media__note">Foto de referência da cor.</p>' : ''}`;
+  </button>${note ? `<p class="product-photo-status product-media__note">${note}</p>` : ''}`;
 }
 
 function renderProduct({ line, color, canDraft, weights, fixedWeight, fixedHook }) {
